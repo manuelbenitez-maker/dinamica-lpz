@@ -1,0 +1,2407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="figure">
+  <title>Unidad III: Colisiones y Momento — Análisis Lógico y Formulación de Ecuaciones</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Roboto+Mono:wght@100..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Figure) */
+      --background: #ffffff;
+      --surface-container-low: #f7f7f7;
+      --surface-container: #f2f2f2;
+      --surface-container-high: #ececec;
+
+      /* Ink */
+      --on-surface: #121212;
+      --on-surface-variant: #5f5f5f;
+
+      /* Rules */
+      --outline: #8a8a8a;
+      --outline-variant: #e3e3e3;
+
+      /* Accents */
+      --primary: #121212;
+      --on-primary: #ffffff;
+      --primary-container: #e8e8e8;
+      --on-primary-container: #121212;
+      --secondary: #1f5fa8;
+      --tertiary: #b43c0b;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #e8590c;
+      --data-2: #2f6db5;
+      --data-3: #1b8a6b;
+      --data-4: #8e5bb5;
+      --data-context: #c4c4c4;
+
+      /* Fonts */
+      --font-headline: 'Schibsted Grotesk', sans-serif;
+      --font-body: 'Newsreader', serif;
+      --font-label: 'Roboto Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --ink-rule: 1px solid var(--on-surface);
+      --hairline: 1px solid var(--outline-variant);
+      --outline-rule: 1px solid var(--outline);
+      --grid-dash: 2 3;
+      --story-stroke: 3px;
+      --compare-stroke: 2px;
+      --context-stroke: 1.4px;
+      --bar-height: 6px;
+      --highlight-1: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-1) 15%, var(--background)) 60%);
+      --highlight-2: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-2) 15%, var(--background)) 60%);
+      --highlight-3: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-3) 15%, var(--background)) 60%);
+
+      /* Shared tokens */
+      --positive: #1b8a6b;
+      --warning: #b43c0b;
+      --focus: #1f5fa8;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.35rem + 3.6vw, 4rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+    }
+    .page-container * { min-width: 0; }
+
+    /* Flush-left reading column vs full-width figure breakout */
+    .prose-col {
+      max-width: 66ch;
+    }
+
+    /* Typography */
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-sm);
+    }
+
+    h1.doc-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.05;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+    }
+
+    .doc-deck {
+      font-family: var(--font-body);
+      font-style: italic;
+      font-size: calc(var(--body-size) * 1.12);
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-lg);
+      max-width: 62ch;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      padding: var(--space-sm) 0;
+      border-top: var(--ink-rule);
+      border-bottom: var(--hairline);
+      margin-bottom: var(--space-xl);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .meta-strip span strong {
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+
+    /* Navigation index strip (inline, non-sticky) */
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-xl);
+    }
+    .toc-link {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover, .toc-link:focus-visible {
+      background: var(--primary-container);
+      color: var(--on-surface);
+    }
+    .toc-link:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    section.unit-section {
+      margin-top: var(--space-2xl);
+      padding-top: var(--space-xl);
+      border-top: var(--hairline);
+    }
+
+    h2.sec-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin: 0 0 var(--space-md);
+      max-width: 34ch;
+    }
+
+    h3.sub-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      margin: var(--space-lg) 0 var(--space-sm);
+    }
+
+    p {
+      margin: 0 0 var(--space-md);
+    }
+
+    /* Color-keyed prose highlights */
+    .hl-1 { background: var(--highlight-1); color: var(--tertiary); font-weight: 500; padding: 0 0.15em; }
+    .hl-2 { background: var(--highlight-2); color: var(--secondary); font-weight: 500; padding: 0 0.15em; }
+    .hl-3 { background: var(--highlight-3); color: var(--positive); font-weight: 500; padding: 0 0.15em; }
+
+    /* Ink-ruled stat blocks */
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin: var(--space-lg) 0;
+    }
+    .stat {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-sm);
+      border-radius: var(--rounded-lg);
+    }
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .stat-value {
+      font-family: var(--font-label);
+      font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+      line-height: 1.2;
+    }
+    .stat-delta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      margin-top: var(--space-xs);
+    }
+    .stat-delta.blue { color: var(--secondary); }
+    .stat-delta.green { color: var(--positive); }
+    .stat-bar {
+      height: var(--bar-height);
+      background: var(--surface-container-high);
+      margin-top: var(--space-sm);
+      overflow: hidden;
+    }
+    .stat-bar > span {
+      display: block;
+      height: 100%;
+      background: var(--data-1);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .stat-bar.blue > span { background: var(--data-2); }
+    .stat-bar.green > span { background: var(--data-3); }
+
+    /* Equation display strip */
+    .formula-band {
+      border-left: 3px solid var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      margin: var(--space-lg) 0;
+      background: var(--surface-container-low);
+      max-width: 66ch;
+      overflow-x: auto;
+    }
+    .formula-band .formula-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Figure / Chart containers */
+    figure.viz-block {
+      margin: var(--space-xl) 0;
+      padding: var(--space-lg) 0;
+      border-top: var(--ink-rule);
+      border-bottom: var(--hairline);
+      container-type: inline-size;
+    }
+    .chart-header {
+      margin-bottom: var(--space-md);
+    }
+    .chart-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    .chart-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+    }
+
+    /* Controls & Interactive Grid */
+    .viz-split {
+      display: grid;
+      grid-template-columns: minmax(250px, 310px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .controls-panel {
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      border-top: var(--ink-rule);
+    }
+    .control-group {
+      margin-bottom: var(--space-md);
+    }
+    .control-group:last-child { margin-bottom: 0; }
+
+    label.field-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    label.field-label .unit {
+      color: var(--on-surface-variant);
+    }
+
+    .dual-input {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 82px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      min-height: 28px;
+    }
+    input[type="number"], select, input[type="text"] {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      background: var(--background);
+      border: var(--outline-rule);
+      border-radius: var(--rounded);
+      padding: 0.45rem 0.55rem;
+      min-height: 36px;
+      width: 100%;
+    }
+    input[type="number"]:focus-visible, select:focus-visible, input[type="text"]:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+      border-color: var(--on-surface);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+
+    button.btn {
+      font-family: var(--font-headline);
+      font-size: 0.875rem;
+      font-weight: 600;
+      border-radius: var(--rounded);
+      padding: 0.5rem 0.9rem;
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border: var(--outline-rule);
+      background: var(--background);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    button.btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--on-surface);
+    }
+    button.btn.primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    button.btn.primary:hover:not(:disabled) {
+      background: var(--on-surface-variant);
+      border-color: var(--on-surface-variant);
+    }
+    button.btn.active-tab {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    button.btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    button.btn:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* SVG & Canvas Wells */
+    .plot-well {
+      width: 100%;
+      min-height: 300px;
+      background: var(--background);
+      position: relative;
+    }
+    .plot-well svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    canvas.sim-canvas {
+      width: 100%;
+      height: 320px;
+      display: block;
+      border-bottom: var(--ink-rule);
+      background: var(--background);
+    }
+
+    /* SVG styles matching Figure */
+    .gridline { stroke: var(--outline-variant); stroke-width: 1; stroke-dasharray: var(--grid-dash); }
+    .baseline { stroke: var(--on-surface); stroke-width: 1.25; }
+    .series-context { stroke: var(--data-context); stroke-width: var(--context-stroke); fill: none; }
+    .series-compare { stroke: var(--data-2); stroke-width: var(--compare-stroke); fill: none; }
+    .series-story { stroke: var(--data-1); stroke-width: var(--story-stroke); fill: none; stroke-linejoin: round; }
+    .series-story-end { fill: var(--data-1); }
+    .axis-tick { font-family: var(--font-label); font-size: 11px; fill: var(--on-surface-variant); font-variant-numeric: tabular-nums; }
+    .label-story { fill: var(--tertiary); font-family: var(--font-label); font-size: 12px; font-weight: 500; }
+    .label-compare { fill: var(--secondary); font-family: var(--font-label); font-size: 12px; font-weight: 500; }
+    .label-ink { fill: var(--on-surface); font-family: var(--font-label); font-size: 11px; font-weight: 500; }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: var(--space-lg) 0;
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    table.data-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--ink-rule);
+    }
+    table.data-table td {
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    table.data-table td.num, table.data-table th.num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    /* Practical Equation Formulator Lab */
+    .lab-shell {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-lg);
+      container-type: inline-size;
+    }
+    .case-selector {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .case-btn {
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .case-btn:hover { background: var(--surface-container); }
+    .case-btn.active {
+      background: var(--background);
+      border-color: var(--on-surface);
+      border-top: 3px solid var(--data-1);
+    }
+    .case-btn.solved {
+      border-top-color: var(--positive);
+    }
+    .case-btn:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .case-btn-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .case-btn.solved .case-btn-code { color: var(--positive); }
+    .case-btn-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+    }
+
+    .case-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .case-diagram-box {
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      border-top: var(--ink-rule);
+    }
+    .step-block {
+      border-top: var(--hairline);
+      padding: var(--space-md) 0;
+    }
+    .step-block:first-child { border-top: none; padding-top: 0; }
+    .step-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+    .option-list {
+      display: grid;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+    .option-btn {
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--outline-rule);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.98rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover { background: var(--surface-container-low); }
+    .option-btn.selected {
+      background: var(--primary-container);
+      border-color: var(--on-surface);
+    }
+    .option-btn.correct {
+      background: color-mix(in srgb, var(--positive) 10%, var(--background));
+      border-color: var(--positive);
+    }
+    .option-btn.incorrect {
+      background: color-mix(in srgb, var(--error) 8%, var(--background));
+      border-color: var(--error);
+    }
+    .option-btn:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .feedback-note {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-left: 3px solid var(--outline);
+      background: var(--surface-container-low);
+    }
+    .feedback-note.ok { border-left-color: var(--positive); color: var(--on-surface); }
+    .feedback-note.err { border-left-color: var(--error); color: var(--error); }
+
+    .verify-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+      margin-top: var(--space-sm);
+    }
+    .verify-field {
+      flex: 1 1 160px;
+    }
+
+    details.inline-detail {
+      margin-top: var(--space-md);
+      border-top: var(--hairline);
+      padding-top: var(--space-sm);
+    }
+    details.inline-detail summary {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      cursor: pointer;
+      padding: var(--space-xs) 0;
+    }
+    details.inline-detail summary:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .progress-bar-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @container (max-width: 720px) {
+      .viz-split, .case-workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 820px) {
+      .viz-split, .case-workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-container { padding: var(--space-lg) var(--space-md) var(--space-2xl); }
+      .stat-row { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-container">
+    <header>
+      <p class="kicker">Unidad III · Dinámica Vectorial para Ingenieros · Contenido Práctico</p>
+      <h1 class="doc-title">Colisiones y Momento: análisis lógico de movimientos</h1>
+      <p class="doc-deck">Capacidad: Formula ecuaciones en base de análisis lógicos de movimientos, integrando momento lineal, impulso, sistemas de partículas, conservación y mecánica del impacto.</p>
+      <div class="meta-strip">
+        <span><strong>Ejes de estudio:</strong> 5 núcleos conceptuales y taller práctico</span>
+        <span><strong>Enfoque:</strong> Diagramas de impulso-cantidad de movimiento y criterios de conservación</span>
+      </div>
+      <nav class="toc-nav" aria-label="Índice de la Unidad III">
+        <a class="toc-link" href="#sec-momento">01. Momento e impulso</a>
+        <a class="toc-link" href="#sec-sistemas">02. Sistemas y conservación</a>
+        <a class="toc-link" href="#sec-colisiones">03. Colisiones y restitución</a>
+        <a class="toc-link" href="#sec-taller">04. Formulador lógico práctico</a>
+        <a class="toc-link" href="#sec-sintesis">05. Criterio de decisión</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="prose-col">
+        <p>En cinética, la ecuación fundamental $\Sigma \mathbf{F} = m\mathbf{a}$ exige conocer la aceleración en cada instante. Sin embargo, cuando dos cuerpos chocan o una fuerza actúa durante una fracción de segundo, esa estrategia resulta impráctica: las fuerzas internas alcanzan picos enormes y desconocidos, y parte de la energía mecánica se disipa en deformación, calor y sonido, lo que invalida el método directo de trabajo y energía.</p>
+        <p>Integrar la segunda ley de Newton respecto al tiempo resuelve el problema de raíz: vincula directamente <span class="hl-1">fuerza, masa, velocidad y tiempo</span> sin pasar por la aceleración instantánea. A partir de esta integración emergen las ecuaciones de impulso, la conservación en sistemas de partículas y las leyes que gobiernan los choques directos y oblicuos.</p>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat">
+          <div class="stat-label">Principio Impulso-Momento</div>
+          <div class="stat-value">mv₁ + Σ∫F dt = mv₂</div>
+          <div class="stat-delta">Relación vectorial · unidades N·s = kg·m/s</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Sistema Aislado (ΣF_ext = 0)</div>
+          <div class="stat-value">Σmᵢ(vᵢ)₁ = Σmᵢ(vᵢ)₂</div>
+          <div class="stat-delta blue">El centro de masa mantiene (v_G)₁ = (v_G)₂</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Coeficiente de Restitución</div>
+          <div class="stat-value">e ∈ [0.00 , 1.00]</div>
+          <div class="stat-delta green">0 = choque plástico · 1 = elástico perfecto</div>
+        </div>
+      </div>
+
+      <!-- SECCIÓN 1: MOMENTO LINEAL E IMPULSO -->
+      <section id="sec-momento" class="unit-section reveal">
+        <div class="prose-col">
+          <p class="kicker">01 · Momento lineal e impulso y movimiento</p>
+          <h2 class="sec-title">El impulso acumulado en el tiempo iguala exactamente el cambio del momento lineal</h2>
+          <p>La <strong>cantidad de movimiento lineal</strong> (o momento lineal) de una partícula se define como el vector $\mathbf{L} = m\mathbf{v}$, colineal con la velocidad $\mathbf{v}$ y medido en $\text{kg}\cdot\text{m/s}$ en el Sistema Internacional (o $\text{lb}\cdot\text{s}$ en el sistema de uso común). Si sustituimos $\mathbf{a} = d\mathbf{v}/dt$ en la segunda ley de Newton y multiplicamos por $dt$ entre dos instantes $t_1$ y $t_2$, obtenemos el <strong>principio del impulso y la cantidad de movimiento lineales</strong>:</p>
+        </div>
+
+        <div class="formula-band">
+          $$m\mathbf{v}_1 + \sum \int_{t_1}^{t_2} \mathbf{F}\,dt = m\mathbf{v}_2 \qquad \Longleftrightarrow \qquad m(v_x)_1 + \sum \int_{t_1}^{t_2} F_x\,dt = m(v_x)_2$$
+          <div class="formula-caption">Ecuación vectorial y su proyección escalar en el eje x (análoga para los ejes y, z). El término ∫F dt representa el impulso lineal I₁→₂.</div>
+        </div>
+
+        <div class="prose-col">
+          <p>Gráficamente, la magnitud del impulso es el <span class="hl-1">área bajo la curva fuerza-tiempo</span>. Esta interpretación explica un fenómeno clásico de mecánica: si lanzamos contra un bloque suspendido una <strong>bola de goma</strong> y una <strong>bola de masilla</strong> de igual masa y velocidad inicial, el bloque ascenderá más tras el golpe de la goma. ¿Por qué? El bloque ejerce un impulso de frenado para detener a la masilla; para detener y además hacer rebotar a la goma hacia atrás, el bloque debe aplicar un impulso adicional. Por la tercera ley de Newton, la goma devuelve al bloque un impulso mayor y le transfiere un cambio de momento $\Delta(mv)$ casi doble.</p>
+          <p>Al plantear ecuaciones en problemas de choque o contacto breve $\Delta t$, es indispensable clasificar cada fuerza que aparece en el diagrama de cuerpo libre:</p>
+          <ul>
+            <li><strong>Fuerzas impulsoras:</strong> fuerzas muy intensas que actúan en un intervalo muy corto $\Delta t$ (colisión entre sólidos, golpe de un bate, explosión) y producen un cambio definido en $m\mathbf{v}$.</li>
+            <li><strong>Fuerzas no impulsoras:</strong> fuerzas cuyo impulso $\mathbf{F}\,\Delta t \approx \mathbf{0}$ es despreciable durante un choque breve, como el peso $W$ de una pelota o la fuerza de un resorte levemente deformado.</li>
+            <li><strong>Reacciones en apoyos o pasadores:</strong> no pueden suponerse no impulsoras a priori; si restringen el movimiento durante el choque (como el suelo bajo un carro o un pivote), su impulso $\mathbf{R}\,\Delta t$ debe incluirse.</li>
+          </ul>
+        </div>
+
+        <!-- FIGURA INTERACTIVA 1 -->
+        <figure class="viz-block" aria-labelledby="fig1-title">
+          <div class="chart-header">
+            <h3 id="fig1-title" class="chart-title">Figura 1. Área bajo la curva F(t) y balance de cantidad de movimiento</h3>
+            <p class="chart-sub">Simulación interactiva de impulso lineal I = ∫F(t) dt [N·s] y velocidad resultante v₂ [m/s]</p>
+          </div>
+
+          <div class="viz-split">
+            <div class="controls-panel">
+              <div class="control-group">
+                <label class="field-label" for="imp-mode">Perfil de fuerza aplicada</label>
+                <select id="imp-mode" onchange="updateImpulseChart()">
+                  <option value="pulse">Pulso triangular de impacto</option>
+                  <option value="const">Fuerza constante F_c</option>
+                  <option value="bounce">Comparativa: Goma (rebota) vs. Masilla</option>
+                </select>
+              </div>
+
+              <div class="control-group">
+                <label class="field-label" for="imp-mass">Masa de la partícula m <span class="unit">kg</span></label>
+                <div class="dual-input">
+                  <input type="range" id="imp-mass-slider" min="0.5" max="20" step="0.5" value="2" oninput="syncImpMassFromSlider(this.value)">
+                  <input type="number" id="imp-mass" min="0.5" max="20" step="0.5" value="2" oninput="syncImpMassFromNumber(this.value)">
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label class="field-label" for="imp-v1">Velocidad inicial v₁ <span class="unit">m/s</span></label>
+                <div class="dual-input">
+                  <input type="range" id="imp-v1-slider" min="-15" max="15" step="0.5" value="4" oninput="syncImpV1FromSlider(this.value)">
+                  <input type="number" id="imp-v1" min="-15" max="15" step="0.5" value="4" oninput="syncImpV1FromNumber(this.value)">
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label class="field-label" for="imp-fpeak">Fuerza pico F_máx <span class="unit">N</span></label>
+                <div class="dual-input">
+                  <input type="range" id="imp-fpeak-slider" min="20" max="500" step="10" value="240" oninput="syncImpFFromSlider(this.value)">
+                  <input type="number" id="imp-fpeak" min="20" max="500" step="10" value="240" oninput="syncImpFFromNumber(this.value)">
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label class="field-label" for="imp-dt">Duración del contacto Δt <span class="unit">s</span></label>
+                <div class="dual-input">
+                  <input type="range" id="imp-dt-slider" min="0.02" max="0.50" step="0.02" value="0.10" oninput="syncImpDtFromSlider(this.value)">
+                  <input type="number" id="imp-dt" min="0.02" max="0.50" step="0.02" value="0.10" oninput="syncImpDtFromNumber(this.value)">
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div id="impulse-svg-wrap" class="plot-well" style="min-height: 300px;"></div>
+              <div class="stat-row" style="margin-top: var(--space-md); margin-bottom: 0;">
+                <div class="stat">
+                  <div class="stat-label">Momento inicial mv₁</div>
+                  <div class="stat-value" id="stat-mv1">8.00 N·s</div>
+                  <div class="stat-delta blue" id="stat-v1-note">v₁ = +4.00 m/s</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-label">Impulso aplicado ∫F dt</div>
+                  <div class="stat-value" id="stat-imp">12.00 N·s</div>
+                  <div class="stat-delta" id="stat-imp-note">Área bajo F(t) en Δt</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-label">Momento y rapidez final</div>
+                  <div class="stat-value" id="stat-mv2">20.00 N·s</div>
+                  <div class="stat-delta green" id="stat-v2-note">v₂ = +10.00 m/s</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="source">Fuente: Formulación adaptada de Beer &amp; Johnston (9.ª ed., §13.10), Hibbeler (14.ª ed., §15.1) y comparación goma-masilla.</p>
+        </figure>
+      </section>
+
+      <!-- SECCIÓN 2: SISTEMAS DE PARTÍCULAS Y CONSERVACIÓN -->
+      <section id="sec-sistemas" class="unit-section reveal">
+        <div class="prose-col">
+          <p class="kicker">02 · Sistemas de partículas y conservación del momento</p>
+          <h2 class="sec-title">Las fuerzas internas se anulan por pares; solo los impulsos externos alteran el movimiento del centro de masa</h2>
+          <p>Al estudiar un conjunto de $n$ partículas en interacción mutua —una perspectiva sistémica donde las partes no operan aisladas, sino acopladas—, cada partícula $P_i$ recibe fuerzas externas $\mathbf{F}_i$ y fuerzas internas $\mathbf{f}_{ij}$ ejercidas por las demás partículas. Por la tercera ley de Newton, cada par interno cumple $\mathbf{f}_{ij} + \mathbf{f}_{ji} = \mathbf{0}$ y es colineal, por lo que tanto su suma vectorial como la suma de sus momentos respecto a cualquier punto $O$ se anulan idénticamente:</p>
+        </div>
+
+        <div class="formula-band">
+          $$\mathbf{L} = \sum_{i=1}^{n} m_i \mathbf{v}_i = m\mathbf{v}_G \qquad \Longrightarrow \qquad \mathbf{L}_1 + \sum \int_{t_1}^{t_2} \mathbf{F}_{\text{ext}}\,dt = \mathbf{L}_2$$
+          <div class="formula-caption">Principio del impulso y la cantidad de movimiento para un sistema de partículas. Cuando Σ∫F_ext dt = 0 a lo largo de un eje, se conserva la cantidad de movimiento total en ese eje.</div>
+        </div>
+
+        <div class="prose-col">
+          <p>Esta cancelación exacta de las fuerzas internas tiene una consecuencia práctica poderosa: si proyectamos el sistema sobre un eje donde las fuerzas externas tengan impulso nulo o despreciable, obtenemos la ley de <strong>conservación del momento lineal</strong> ($\Sigma m_i (\mathbf{v}_i)_1 = \Sigma m_i (\mathbf{v}_i)_2$) y la invarianza de la velocidad del centro de masa: $(\mathbf{v}_G)_1 = (\mathbf{v}_G)_2$. Incluso cuando un sistema cambia de configuración o sufre un impacto interno, su centro de masa continúa su trayectoria como si toda la masa y todas las fuerzas externas estuvieran concentradas en él.</p>
+          <p>Sin embargo, conservar el momento en un eje no implica conservarlo en todos los ejes ni conservar la energía mecánica. La siguiente matriz resume los criterios lógicos para decidir qué ecuaciones formular según el sistema físico:</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Sistema físico analizado</th>
+                <th>Fuerzas externas en Δt</th>
+                <th>Eje donde se conserva L</th>
+                <th>Ecuación lógica válida</th>
+                <th class="num">¿Conserva T?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Collarines libres sobre riel liso</strong> (Beer P13.155)</td>
+                <td>Pesos y normales verticales (no impulsoras en $x$).</td>
+                <td>Eje horizontal $x$</td>
+                <td>$m_A v_A + m_B v_B = m_A v'_A + m_B v'_B$</td>
+                <td class="num">Solo si e = 1</td>
+              </tr>
+              <tr>
+                <td><strong>Paquete que cae en carro móvil</strong> (Beer §13.11)</td>
+                <td>Reacción normal del suelo $R\,\Delta t$ es impulsora en $y$.</td>
+                <td>Solo eje horizontal $x$</td>
+                <td>$m_P v_1\cos\theta = (m_P + m_C) v_2$</td>
+                <td class="num">No (plástico)</td>
+              </tr>
+              <tr>
+                <td><strong>Martinete y pilote en choque</strong> (Hibbeler §15.3)</td>
+                <td>Pesos no impulsores en $\Delta t$; choque interno $R\,\Delta t$.</td>
+                <td>Eje vertical $y$ (sistema completo)</td>
+                <td>$m_H (v_H)_1 = (m_H + m_P) v_2$</td>
+                <td class="num">No (e = 0)</td>
+              </tr>
+              <tr>
+                <td><strong>Hombre lanzando caja desde bote</strong> (Hibbeler Ej. 15.7)</td>
+                <td>Empuje hidrostático y peso equilibrados en $y$; fricción agua $\approx 0$.</td>
+                <td>Eje horizontal $x$</td>
+                <td>$0 = m_C v_C + (m_H + m_B) v_B$</td>
+                <td class="num">No (trabajo muscular)</td>
+              </tr>
+              <tr>
+                <td><strong>Discos lisos en impacto oblicuo</strong> (Beer §13.14)</td>
+                <td>Impulso interno $\int F\,dt$ solo sobre la línea de impacto $n$.</td>
+                <td>Eje $n$ (sistema) y eje $t$ (cada cuerpo)</td>
+                <td>$(v_A)_t = (v'_A)_t$, $(v_B)_t = (v'_B)_t$ y $\Sigma m v_n$</td>
+                <td class="num">Solo si e = 1</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 3: COLISIONES -->
+      <section id="sec-colisiones" class="unit-section reveal">
+        <div class="prose-col">
+          <p class="kicker">03 · Mecánica de las colisiones</p>
+          <h2 class="sec-title">El coeficiente de restitución conecta deformación y rebote a lo largo de la línea de impacto</h2>
+          <p>Un <strong>impacto</strong> ocurre cuando dos cuerpos chocan durante un intervalo muy breve y ejercen entre sí fuerzas impulsoras de gran magnitud. Para analizarlo con rigor geométrico se definen dos ejes locales en el punto de contacto: el <strong>plano de contacto</strong> (eje tangencial $t$) y la normal común a las superficies en contacto, denominada <strong>línea de impacto</strong> (eje $n$). Si los centros de masa se ubican sobre esa línea, el impacto es <em>central</em>; si además las velocidades iniciales apuntan a lo largo de $n$, es <em>directo</em>; en caso contrario, es <em>oblicuo</em>.</p>
+          <p>Durante la colisión, las partículas <span class="hl-1">A</span> y <span class="hl-2">B</span> atraviesan primero un periodo de <strong>deformación</strong> (impulso $\int P\,dt$) hasta alcanzar brevemente una velocidad normal común $u$, seguido de un periodo de <strong>restitución</strong> (impulso $\int R\,dt$). La razón entre ambos impulsos define el <strong>coeficiente de restitución $e$</strong>, que relaciona directamente las velocidades relativas a lo largo del eje $n$:</p>
+        </div>
+
+        <div class="formula-band">
+          $$e = \frac{\int R\,dt}{\int P\,dt} = \frac{(v'_B)_n - (v'_A)_n}{(v_A)_n - (v_B)_n} \qquad \text{con} \qquad \begin{cases} e = 1 & \text{impacto perfectamente elástico } (\Delta T = 0) \\ e = 0 & \text{impacto plástico } (v'_A = v'_B = v',\; \Delta T_{\text{máx}}) \end{cases}$$
+          <div class="formula-caption">En impacto central oblicuo sin fricción se suman las ecuaciones tangenciales individuales: (v_A)_t = (v'_A)_t y (v_B)_t = (v'_B)_t.</div>
+        </div>
+
+        <!-- FIGURA INTERACTIVA 2: LABORATORIO DE COLISIONES -->
+        <figure class="viz-block" aria-labelledby="fig2-title">
+          <div class="chart-header">
+            <h3 id="fig2-title" class="chart-title">Figura 2. Laboratorio de Colisiones Centrales (Directa 1D y Oblicua 2D)</h3>
+            <p class="chart-sub">Simulación cinética en tiempo real · Observe el rastro del centro de masa G y la disipación de energía mecánica</p>
+          </div>
+
+          <div class="viz-split">
+            <div class="controls-panel">
+              <div class="control-group">
+                <label class="field-label" for="col-mode">Régimen geométrico del choque</label>
+                <select id="col-mode" onchange="changeCollisionMode()">
+                  <option value="1d">Impacto central directo (eje n)</option>
+                  <option value="2d">Impacto central oblicuo (ejes n y t)</option>
+                </select>
+              </div>
+
+              <div class="control-group">
+                <label class="field-label">Escenarios rápidos (fuentes)</label>
+                <div class="btn-row">
+                  <button type="button" class="btn" onclick="loadCollisionPreset('beer155')">Collarines Beer (e=0.8)</button>
+                  <button type="button" class="btn" onclick="loadCollisionPreset('elastic')">Elástico (e=1)</button>
+                  <button type="button" class="btn" onclick="loadCollisionPreset('plastic')">Plástico (e=0)</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label class="field-label" for="col-ma">Masa A (naranja) <span class="unit">kg</span></label>
+                <div class="dual-input">
+                  <input type="range" id="col-ma-slider" min="1" max="15" step="0.5" value="5" oninput="syncColMaFromSlider(this.value)">
+                  <input type="number" id="col-ma" min="1" max="15" step="0.5" value="5" oninput="syncColMaFromNumber(this.value)">
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label class="field-label" for="col-va">Rapidez inicial v_A <span class="unit">m/s</span></label>
+                <div class="dual-input">
+                  <input type="range" id="col-va-slider" min="0.5" max="10" step="0.5" value="4" oninput="syncColVaFromSlider(this.value)">
+                  <input type="number" id="col-va" min="0.5" max="10" step="0.5" value="4" oninput="syncColVaFromNumber(this.value)">
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label class="field-label" for="col-mb">Masa B (azul) <span class="unit">kg</span></label>
+                <div class="dual-input">
+                  <input type="range" id="col-mb-slider" min="1" max="15" step="0.5" value="3" oninput="syncColMbFromSlider(this.value)">
+                  <input type="number" id="col-mb" min="1" max="15" step="0.5" value="3" oninput="syncColMbFromNumber(this.value)">
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label class="field-label" for="col-vb">Componente normal (v_B)_n <span class="unit">m/s</span></label>
+                <div class="dual-input">
+                  <input type="range" id="col-vb-slider" min="-8" max="2" step="0.5" value="-3" oninput="syncColVbFromSlider(this.value)">
+                  <input type="number" id="col-vb" min="-8" max="2" step="0.5" value="-3" oninput="syncColVbFromNumber(this.value)">
+                </div>
+              </div>
+
+              <div class="control-group" id="col-angle-group" style="display: none;">
+                <label class="field-label" for="col-ang">Ángulo incidencia A (θ_A) <span class="unit">grados</span></label>
+                <div class="dual-input">
+                  <input type="range" id="col-ang-slider" min="0" max="60" step="5" value="30" oninput="syncColAngFromSlider(this.value)">
+                  <input type="number" id="col-ang" min="0" max="60" step="5" value="30" oninput="syncColAngFromNumber(this.value)">
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label class="field-label" for="col-e">Coeficiente de restitución e <span class="unit">adim.</span></label>
+                <div class="dual-input">
+                  <input type="range" id="col-e-slider" min="0" max="1" step="0.05" value="0.80" oninput="syncColEFromSlider(this.value)">
+                  <input type="number" id="col-e" min="0" max="1" step="0.05" value="0.80" oninput="syncColEFromNumber(this.value)">
+                </div>
+              </div>
+
+              <div class="btn-row">
+                <button type="button" class="btn primary" id="btn-col-play" onclick="toggleCollisionSim()">
+                  <i data-lucide="play" style="width:16px;height:16px;" aria-hidden="true"></i>
+                  <span id="btn-col-play-text">Iniciar choque</span>
+                </button>
+                <button type="button" class="btn" onclick="resetCollisionSim()">
+                  <i data-lucide="rotate-ccw" style="width:16px;height:16px;" aria-hidden="true"></i>
+                  Reiniciar
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <canvas id="collision-canvas" class="sim-canvas" aria-label="Simulación física de colisión entre partículas A y B"></canvas>
+
+              <div class="stat-row" style="margin-top: var(--space-md); margin-bottom: 0;">
+                <div class="stat">
+                  <div class="stat-label">Velocidad final A · v'A</div>
+                  <div class="stat-value" id="col-res-va">-0.73 m/s</div>
+                  <div class="stat-delta" id="col-res-va-comp">v'_An = -0.73 · v'_At = 0.00 m/s</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-label">Velocidad final B · v'B</div>
+                  <div class="stat-value" id="col-res-vb">+4.88 m/s</div>
+                  <div class="stat-delta blue" id="col-res-vb-comp">v'_Bn = +4.88 · v'_Bt = 0.00 m/s</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-label">Centro de masa y pérdida ΔT</div>
+                  <div class="stat-value" id="col-res-vg">v_G = +1.38 m/s</div>
+                  <div class="stat-delta green" id="col-res-loss">Pérdida energética: 26.8%</div>
+                  <div class="stat-bar"><span id="col-loss-bar" style="width: 26.8%;"></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="source">Fuente: Mecánica de impacto central directo y oblicuo según Beer &amp; Johnston (§13.13–13.14) e Hibbeler (§15.4).</p>
+        </figure>
+      </section>
+
+      <!-- SECCIÓN 4: CONTENIDO PRÁCTICO — FORMULADOR LÓGICO -->
+      <section id="sec-taller" class="unit-section reveal">
+        <div class="prose-col">
+          <p class="kicker">04 · Contenido práctico · Capacidad procedimental</p>
+          <h2 class="sec-title">Formulador lógico de ecuaciones a partir del movimiento</h2>
+          <p>Formular ecuaciones en Dinámica no consiste en memorizar fórmulas aisladas, sino en deducirlas lógicamente del diagrama físico: primero se identifican las fuerzas impulsoras y los ejes libres de impulso externo; luego se ensamblan las relaciones de momento lineal, impulso individual o coeficiente de restitución; y finalmente se evalúa el resultado numérico.</p>
+        </div>
+
+        <div class="lab-shell">
+          <div class="progress-bar-wrap">
+            <span id="lab-progress-text">Progreso práctico: 0 de 5 casos verificados</span>
+            <button type="button" class="btn" id="btn-reset-lab" onclick="resetLabProgress(this)" style="min-height: 36px; padding: 0.25rem 0.65rem;">Reiniciar progreso</button>
+          </div>
+
+          <div class="case-selector" id="case-selector" role="tablist" aria-label="Casos prácticos de formulación"></div>
+
+          <div class="case-workspace" id="case-workspace">
+            <div class="case-diagram-box">
+              <div class="kicker" id="case-source-label">CASO 01 · BEER P13.155</div>
+              <h3 class="chart-title" id="case-title" style="margin-bottom: var(--space-xs);">Impacto central directo de collarines</h3>
+              <p id="case-statement" style="font-size: 0.98rem; margin-bottom: var(--space-md);"></p>
+              <div id="case-svg" class="plot-well" style="min-height: 210px;"></div>
+              <div class="source" id="case-knowns"></div>
+            </div>
+
+            <div>
+              <!-- Paso 1 -->
+              <div class="step-block">
+                <div class="step-kicker">Paso 1 · Análisis lógico de fuerzas e impulsos</div>
+                <p id="step1-question" style="margin-bottom: var(--space-xs);"></p>
+                <div class="option-list" id="step1-options"></div>
+                <div id="step1-feedback"></div>
+              </div>
+
+              <!-- Paso 2 -->
+              <div class="step-block">
+                <div class="step-kicker">Paso 2 · Formulación del sistema de ecuaciones</div>
+                <p id="step2-question" style="margin-bottom: var(--space-xs);"></p>
+                <div class="option-list" id="step2-options"></div>
+                <div id="step2-feedback"></div>
+              </div>
+
+              <!-- Paso 3 -->
+              <div class="step-block">
+                <div class="step-kicker">Paso 3 · Verificación numérica</div>
+                <p id="step3-question" style="margin-bottom: var(--space-xs);"></p>
+                <div class="verify-row">
+                  <div class="verify-field">
+                    <label class="field-label" for="step3-input" id="step3-label">Resultado calculado</label>
+                    <input type="number" step="0.01" id="step3-input" placeholder="Ej: 2.44">
+                  </div>
+                  <button type="button" class="btn primary" onclick="checkStep3()">Comprobar</button>
+                </div>
+                <div id="step3-feedback"></div>
+
+                <details class="inline-detail" id="step3-solution-details">
+                  <summary>Ver desarrollo algebraico completo</summary>
+                  <div id="step3-solution-body" style="padding-top: var(--space-sm); font-size: 0.95rem;"></div>
+                </details>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 5: SÍNTESIS METODOLÓGICA -->
+      <section id="sec-sintesis" class="unit-section reveal">
+        <div class="prose-col">
+          <p class="kicker">05 · Síntesis metodológica</p>
+          <h2 class="sec-title">Ruta lógica para elegir el método cinético correcto</h2>
+          <p>Ante cualquier problema de movimiento o colisión, la formulación correcta depende de las magnitudes conocidas y de las incógnitas buscadas:</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Si el problema relaciona…</th>
+                <th>Método indicado</th>
+                <th>Ecuación rectora</th>
+                <th>Condición crítica de validez</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Fuerza, masa y aceleración en un instante</td>
+                <td><strong>Ecuaciones de movimiento</strong></td>
+                <td>$\Sigma \mathbf{F} = m\mathbf{a}$</td>
+                <td>Requiere DCL completo y diagrama cinético en el instante.</td>
+              </tr>
+              <tr>
+                <td>Fuerza, velocidad y desplazamiento (sin choque)</td>
+                <td><strong>Trabajo y energía</strong></td>
+                <td>$T_1 + \Sigma U_{1\to 2} = T_2$</td>
+                <td>Fallas en choques inelásticos ($e &lt; 1$) por pérdida interna $\Delta T$.</td>
+              </tr>
+              <tr>
+                <td>Fuerza, velocidad y tiempo; o un choque breve</td>
+                <td><strong>Impulso y cantidad de movimiento</strong></td>
+                <td>$\Sigma m\mathbf{v}_1 + \Sigma\int \mathbf{F}\,dt = \Sigma m\mathbf{v}_2$</td>
+                <td>Si $\Sigma \text{Imp}_{\text{ext},x} = 0$, se conserva $\Sigma m v_x$.</td>
+              </tr>
+              <tr>
+                <td>Dos cuerpos que chocan con rebote o acoplamiento</td>
+                <td><strong>Conservación + Restitución</strong></td>
+                <td>$e = \dfrac{(v'_B)_n - (v'_A)_n}{(v_A)_n - (v_B)_n}$</td>
+                <td>Aplica solo sobre la línea de impacto $n$; eje $t$ liso conserva $(v)_t$.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="prose-col">
+          <p class="source" style="margin-top: var(--space-lg); border-top: var(--hairline); padding-top: var(--space-md);">
+            <strong>Fuentes de referencia integradas:</strong> Beer, F. P., Johnston, E. R., Mazurek, D. F., y Cornwell, P. J., <em>Mecánica Vectorial para Ingenieros: Dinámica</em> (9.ª ed., McGraw-Hill, Capítulos 13 y 14); Hibbeler, R. C., <em>Ingeniería Mecánica: Dinámica</em> (14.ª ed., Pearson, Capítulo 15); fundamentos de física universitaria sobre impulso en choques elásticos e inelásticos (comparación bola de goma vs. masilla); y Bertalanffy, L. von, <em>Teoría General de los Sistemas</em> (Fondo de Cultura Económica) para el análisis de sistemas de elementos en interacción mutua.
+          </p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <script>
+    // =========================================================================
+    // 1. UTILIDADES Y TOKENS DE DISEÑO LEÍDOS DESDE :root
+    // =========================================================================
+    function getToken(name, fallback) {
+      const val = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      return val || fallback;
+    }
+
+    function renderMathIn(el) {
+      if (!el || typeof renderMathInElement !== 'function') return;
+      try {
+        renderMathInElement(el, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      } catch (e) {
+        // Fallback silencioso si KaTeX aún carga
+      }
+    }
+
+    // =========================================================================
+    // 2. SECCIÓN 1: EXPLORADOR DE IMPULSO Y CURVA F(t)
+    // =========================================================================
+    function syncImpMassFromSlider(val) {
+      const el = document.getElementById('imp-mass');
+      if (el) el.value = val;
+      updateImpulseChart();
+    }
+    function syncImpMassFromNumber(val) {
+      const el = document.getElementById('imp-mass-slider');
+      if (el) el.value = val;
+      updateImpulseChart();
+    }
+    function syncImpV1FromSlider(val) {
+      const el = document.getElementById('imp-v1');
+      if (el) el.value = val;
+      updateImpulseChart();
+    }
+    function syncImpV1FromNumber(val) {
+      const el = document.getElementById('imp-v1-slider');
+      if (el) el.value = val;
+      updateImpulseChart();
+    }
+    function syncImpFFromSlider(val) {
+      const el = document.getElementById('imp-fpeak');
+      if (el) el.value = val;
+      updateImpulseChart();
+    }
+    function syncImpFFromNumber(val) {
+      const el = document.getElementById('imp-fpeak-slider');
+      if (el) el.value = val;
+      updateImpulseChart();
+    }
+    function syncImpDtFromSlider(val) {
+      const el = document.getElementById('imp-dt');
+      if (el) el.value = val;
+      updateImpulseChart();
+    }
+    function syncImpDtFromNumber(val) {
+      const el = document.getElementById('imp-dt-slider');
+      if (el) el.value = val;
+      updateImpulseChart();
+    }
+
+    function updateImpulseChart() {
+      const modeEl = document.getElementById('imp-mode');
+      const mEl = document.getElementById('imp-mass');
+      const v1El = document.getElementById('imp-v1');
+      const fEl = document.getElementById('imp-fpeak');
+      const dtEl = document.getElementById('imp-dt');
+      const wrap = document.getElementById('impulse-svg-wrap');
+      if (!modeEl || !mEl || !v1El || !fEl || !dtEl || !wrap) return;
+
+      const mode = modeEl.value;
+      const m = Math.max(0.5, parseFloat(mEl.value) || 2);
+      const v1 = parseFloat(v1El.value) || 0;
+      const fPeak = Math.max(10, parseFloat(fEl.value) || 240);
+      const dt = Math.max(0.02, parseFloat(dtEl.value) || 0.1);
+
+      let impulse = 0;
+      let impulsePutty = 0;
+      if (mode === 'const') {
+        impulse = fPeak * dt;
+      } else if (mode === 'pulse') {
+        impulse = 0.5 * fPeak * dt;
+      } else {
+        // Comparativa goma (rebote casi elástico ~ 1.85x área base) vs masilla (frena hasta 0)
+        impulsePutty = 0.5 * fPeak * dt;
+        impulse = 1.85 * impulsePutty;
+      }
+
+      const mv1 = m * v1;
+      const mv2 = mv1 + impulse;
+      const v2 = mv2 / m;
+
+      const sMv1 = document.getElementById('stat-mv1');
+      const sV1n = document.getElementById('stat-v1-note');
+      const sImp = document.getElementById('stat-imp');
+      const sImpn = document.getElementById('stat-imp-note');
+      const sMv2 = document.getElementById('stat-mv2');
+      const sV2n = document.getElementById('stat-v2-note');
+
+      if (sMv1) sMv1.textContent = `${mv1.toFixed(2)} N·s`;
+      if (sV1n) sV1n.textContent = `v₁ = ${v1 >= 0 ? '+' : ''}${v1.toFixed(2)} m/s`;
+      if (sImp) sImp.textContent = `${impulse.toFixed(2)} N·s`;
+      if (sImpn) {
+        sImpn.textContent = mode === 'bounce'
+          ? `Goma ${impulse.toFixed(1)} vs. Masilla ${impulsePutty.toFixed(1)} N·s`
+          : `Área bajo curva F(t) en ${dt.toFixed(2)} s`;
+      }
+      if (sMv2) sMv2.textContent = `${mv2.toFixed(2)} N·s`;
+      if (sV2n) sV2n.textContent = `v₂ = ${v2 >= 0 ? '+' : ''}${v2.toFixed(2)} m/s`;
+
+      // Dibujo SVG estilo Figure
+      const W = 620, H = 290;
+      const padL = 56, padR = 28, padT = 32, padB = 46;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const tTotal = Math.max(0.6, dt * 1.6);
+      const tStart = (tTotal - dt) * 0.35;
+      const tEnd = tStart + dt;
+      const fMaxAxis = Math.max(500, fPeak * 1.25);
+
+      const xOf = (t) => padL + (t / tTotal) * plotW;
+      const yOf = (f) => padT + plotH - (f / fMaxAxis) * plotH;
+
+      const x0 = xOf(tStart);
+      const xMid = xOf(tStart + dt * 0.5);
+      const x1 = xOf(tEnd);
+      const yZero = yOf(0);
+      const yPeak = yOf(fPeak);
+
+      const yGridVals = [0.25, 0.5, 0.75, 1.0].map(k => Math.round(fMaxAxis * k));
+      let gridSvg = '';
+      yGridVals.forEach(val => {
+        const y = yOf(val);
+        gridSvg += `<line class="gridline" x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" />`;
+        gridSvg += `<text class="axis-tick" x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end">${val}</text>`;
+      });
+
+      const tTicks = [0, tStart, tEnd, tTotal];
+      let xTickSvg = '';
+      tTicks.forEach((tv, idx) => {
+        const x = xOf(tv);
+        const label = idx === 1 ? `t₁=${tv.toFixed(2)}s` : (idx === 2 ? `t₂=${tv.toFixed(2)}s` : `${tv.toFixed(2)}s`);
+        xTickSvg += `<text class="axis-tick" x="${x.toFixed(1)}" y="${H - 18}" text-anchor="middle">${label}</text>`;
+      });
+
+      let areaSvg = '';
+      let curveSvg = '';
+      let annotSvg = '';
+
+      if (mode === 'const') {
+        areaSvg = `<rect x="${x0.toFixed(1)}" y="${yPeak.toFixed(1)}" width="${(x1 - x0).toFixed(1)}" height="${(yZero - yPeak).toFixed(1)}" fill="var(--data-1)" fill-opacity="0.16" />`;
+        curveSvg = `<polyline class="series-story" points="${padL},${yZero} ${x0.toFixed(1)},${yZero} ${x0.toFixed(1)},${yPeak.toFixed(1)} ${x1.toFixed(1)},${yPeak.toFixed(1)} ${x1.toFixed(1)},${yZero} ${W - padR},${yZero}" />`;
+        curveSvg += `<circle class="series-story-end" cx="${x1.toFixed(1)}" cy="${yPeak.toFixed(1)}" r="4" />`;
+        annotSvg = `<text class="label-story" x="${xMid.toFixed(1)}" y="${(yPeak - 10).toFixed(1)}" text-anchor="middle">I = F_c·Δt = ${impulse.toFixed(1)} N·s</text>`;
+      } else if (mode === 'pulse') {
+        areaSvg = `<polygon points="${x0.toFixed(1)},${yZero} ${xMid.toFixed(1)},${yPeak.toFixed(1)} ${x1.toFixed(1)},${yZero}" fill="var(--data-1)" fill-opacity="0.18" />`;
+        curveSvg = `<polyline class="series-story" points="${padL},${yZero} ${x0.toFixed(1)},${yZero} ${xMid.toFixed(1)},${yPeak.toFixed(1)} ${x1.toFixed(1)},${yZero} ${W - padR},${yZero}" />`;
+        curveSvg += `<circle class="series-story-end" cx="${xMid.toFixed(1)}" cy="${yPeak.toFixed(1)}" r="4" />`;
+        annotSvg = `<text class="label-story" x="${xMid.toFixed(1)}" y="${(yPeak - 10).toFixed(1)}" text-anchor="middle">I = ½ F_máx·Δt = ${impulse.toFixed(1)} N·s</text>`;
+      } else {
+        // Comparativa goma vs masilla
+        const yPutty = yOf(fPeak * 0.54);
+        const xEndRubber = xOf(tStart + dt * 1.15);
+        const xMidRubber = xOf(tStart + dt * 0.58);
+        areaSvg = `
+          <polygon points="${x0.toFixed(1)},${yZero} ${xMidRubber.toFixed(1)},${yPeak.toFixed(1)} ${xEndRubber.toFixed(1)},${yZero}" fill="var(--data-1)" fill-opacity="0.15" />
+          <polygon points="${x0.toFixed(1)},${yZero} ${xMid.toFixed(1)},${yPutty.toFixed(1)} ${x1.toFixed(1)},${yZero}" fill="var(--data-2)" fill-opacity="0.15" />
+        `;
+        curveSvg = `
+          <polyline class="series-compare" points="${padL},${yZero} ${x0.toFixed(1)},${yZero} ${xMid.toFixed(1)},${yPutty.toFixed(1)} ${x1.toFixed(1)},${yZero} ${W - padR},${yZero}" />
+          <polyline class="series-story" points="${padL},${yZero} ${x0.toFixed(1)},${yZero} ${xMidRubber.toFixed(1)},${yPeak.toFixed(1)} ${xEndRubber.toFixed(1)},${yZero} ${W - padR},${yZero}" />
+          <circle class="series-story-end" cx="${xMidRubber.toFixed(1)}" cy="${yPeak.toFixed(1)}" r="4" />
+        `;
+        annotSvg = `
+          <text class="label-story" x="${xMidRubber.toFixed(1)}" y="${(yPeak - 10).toFixed(1)}" text-anchor="middle">Bola de goma (frenado + rebote): ${impulse.toFixed(1)} N·s</text>
+          <text class="label-compare" x="${(x1 + 14).toFixed(1)}" y="${(yPutty + 4).toFixed(1)}" text-anchor="start">Masilla (solo frena): ${impulsePutty.toFixed(1)} N·s</text>
+        `;
+      }
+
+      wrap.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfica de fuerza en función del tiempo e impulso lineal acumulado">
+          ${gridSvg}
+          ${areaSvg}
+          <line class="baseline" x1="${padL}" y1="${yZero}" x2="${W - padR}" y2="${yZero}" />
+          ${curveSvg}
+          ${annotSvg}
+          ${xTickSvg}
+          <text class="axis-tick" x="14" y="${padT + 8}">F [N]</text>
+          <text class="axis-tick" x="${W - padR}" y="${H - 4}" text-anchor="end">Tiempo t [s]</text>
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // 3. SECCIÓN 3: SIMULADOR DE COLISIONES (1D Y 2D OBLICUA)
+    // =========================================================================
+    let colAnimId = null;
+    let colSimRunning = false;
+    let colTime = 0;
+    const COL_IMPACT_T = 1.1; // segundos hasta contacto
+    const COL_TOTAL_T = 2.4;
+
+    function syncColMaFromSlider(val) {
+      const el = document.getElementById('col-ma');
+      if (el) el.value = val;
+      recomputeCollisionState();
+    }
+    function syncColMaFromNumber(val) {
+      const el = document.getElementById('col-ma-slider');
+      if (el) el.value = val;
+      recomputeCollisionState();
+    }
+    function syncColVaFromSlider(val) {
+      const el = document.getElementById('col-va');
+      if (el) el.value = val;
+      recomputeCollisionState();
+    }
+    function syncColVaFromNumber(val) {
+      const el = document.getElementById('col-va-slider');
+      if (el) el.value = val;
+      recomputeCollisionState();
+    }
+    function syncColMbFromSlider(val) {
+      const el = document.getElementById('col-mb');
+      if (el) el.value = val;
+      recomputeCollisionState();
+    }
+    function syncColMbFromNumber(val) {
+      const el = document.getElementById('col-mb-slider');
+      if (el) el.value = val;
+      recomputeCollisionState();
+    }
+    function syncColVbFromSlider(val) {
+      const el = document.getElementById('col-vb');
+      if (el) el.value = val;
+      recomputeCollisionState();
+    }
+    function syncColVbFromNumber(val) {
+      const el = document.getElementById('col-vb-slider');
+      if (el) el.value = val;
+      recomputeCollisionState();
+    }
+    function syncColAngFromSlider(val) {
+      const el = document.getElementById('col-ang');
+      if (el) el.value = val;
+      recomputeCollisionState();
+    }
+    function syncColAngFromNumber(val) {
+      const el = document.getElementById('col-ang-slider');
+      if (el) el.value = val;
+      recomputeCollisionState();
+    }
+    function syncColEFromSlider(val) {
+      const el = document.getElementById('col-e');
+      if (el) el.value = val;
+      recomputeCollisionState();
+    }
+    function syncColEFromNumber(val) {
+      const el = document.getElementById('col-e-slider');
+      if (el) el.value = val;
+      recomputeCollisionState();
+    }
+
+    function changeCollisionMode() {
+      const mode = document.getElementById('col-mode')?.value || '1d';
+      const angGroup = document.getElementById('col-angle-group');
+      if (angGroup) angGroup.style.display = mode === '2d' ? 'block' : 'none';
+      resetCollisionSim();
+    }
+
+    function loadCollisionPreset(name) {
+      const setPair = (id, val) => {
+        const s = document.getElementById(`${id}-slider`);
+        const n = document.getElementById(id);
+        if (s) s.value = val;
+        if (n) n.value = val;
+      };
+      if (name === 'beer155') {
+        document.getElementById('col-mode').value = '1d';
+        changeCollisionMode();
+        setPair('col-ma', 5);
+        setPair('col-va', 2);
+        setPair('col-mb', 3);
+        setPair('col-vb', -1.5);
+        setPair('col-e', 0.80);
+      } else if (name === 'elastic') {
+        setPair('col-e', 1.0);
+      } else if (name === 'plastic') {
+        setPair('col-e', 0.0);
+      }
+      resetCollisionSim();
+    }
+
+    function getCollisionPhysics() {
+      const mode = document.getElementById('col-mode')?.value || '1d';
+      const mA = Math.max(0.5, parseFloat(document.getElementById('col-ma')?.value) || 5);
+      const vA_mag = Math.max(0.1, parseFloat(document.getElementById('col-va')?.value) || 4);
+      const mB = Math.max(0.5, parseFloat(document.getElementById('col-mb')?.value) || 3);
+      const vBn = parseFloat(document.getElementById('col-vb')?.value) ?? -3;
+      const angDeg = mode === '2d' ? (parseFloat(document.getElementById('col-ang')?.value) || 0) : 0;
+      const e = Math.min(1, Math.max(0, parseFloat(document.getElementById('col-e')?.value) ?? 0.8));
+
+      const rad = (angDeg * Math.PI) / 180;
+      const vAn = vA_mag * Math.cos(rad);
+      const vAt = vA_mag * Math.sin(rad);
+      const vBt = mode === '2d' ? -0.5 * vAt : 0; // B tiene componente tangencial pequeña en 2D para ilustrar conservación individual
+
+      // Garantizar impacto si vAn > vBn; si no, ajustamos nota
+      const willCollide = vAn > vBn;
+      let vAn_post = vAn;
+      let vBn_post = vBn;
+
+      if (willCollide) {
+        // mA*vAn + mB*vBn = mA*vAn_post + mB*vBn_post
+        // vBn_post - vAn_post = e * (vAn - vBn)
+        const P = mA * vAn + mB * vBn;
+        const rel = e * (vAn - vBn);
+        vAn_post = (P - mB * rel) / (mA + mB);
+        vBn_post = vAn_post + rel;
+      }
+
+      const vAt_post = vAt;
+      const vBt_post = vBt;
+
+      const vA_post_mag = Math.hypot(vAn_post, vAt_post);
+      const vB_post_mag = Math.hypot(vBn_post, vBt_post);
+
+      const T1 = 0.5 * mA * (vAn * vAn + vAt * vAt) + 0.5 * mB * (vBn * vBn + vBt * vBt);
+      const T2 = 0.5 * mA * (vAn_post * vAn_post + vAt_post * vAt_post) + 0.5 * mB * (vBn_post * vBn_post + vBt_post * vBt_post);
+      const lossJ = Math.max(0, T1 - T2);
+      const lossPct = T1 > 0.0001 ? (lossJ / T1) * 100 : 0;
+      const vGn = (mA * vAn + mB * vBn) / (mA + mB);
+      const vGt = (mA * vAt + mB * vBt) / (mA + mB);
+
+      return {
+        mode, mA, mB, e, angDeg, willCollide,
+        vAn, vAt, vBn, vBt,
+        vAn_post, vAt_post, vBn_post, vBt_post,
+        vA_post_mag, vB_post_mag,
+        T1, T2, lossJ, lossPct, vGn, vGt
+      };
+    }
+
+    function recomputeCollisionState() {
+      const p = getCollisionPhysics();
+      const elVa = document.getElementById('col-res-va');
+      const elVaC = document.getElementById('col-res-va-comp');
+      const elVb = document.getElementById('col-res-vb');
+      const elVbC = document.getElementById('col-res-vb-comp');
+      const elVg = document.getElementById('col-res-vg');
+      const elLoss = document.getElementById('col-res-loss');
+      const elBar = document.getElementById('col-loss-bar');
+
+      if (!p.willCollide) {
+        if (elVa) elVa.textContent = 'Sin choque';
+        if (elVaC) elVaC.textContent = 'Se requiere (v_A)_n > (v_B)_n';
+        if (elVb) elVb.textContent = 'Sin choque';
+        if (elVbC) elVbC.textContent = 'Aumenta v_A o reduce (v_B)_n';
+      } else {
+        if (elVa) elVa.textContent = p.mode === '1d'
+          ? `${p.vAn_post >= 0 ? '+' : ''}${p.vAn_post.toFixed(2)} m/s`
+          : `${p.vA_post_mag.toFixed(2)} m/s`;
+        if (elVaC) elVaC.textContent = `v'_An = ${p.vAn_post.toFixed(2)} · v'_At = ${p.vAt_post.toFixed(2)} m/s`;
+
+        if (elVb) elVb.textContent = p.mode === '1d'
+          ? `${p.vBn_post >= 0 ? '+' : ''}${p.vBn_post.toFixed(2)} m/s`
+          : `${p.vB_post_mag.toFixed(2)} m/s`;
+        if (elVbC) elVbC.textContent = `v'_Bn = ${p.vBn_post.toFixed(2)} · v'_Bt = ${p.vBt_post.toFixed(2)} m/s`;
+      }
+
+      if (elVg) elVg.textContent = `v_Gn = ${p.vGn >= 0 ? '+' : ''}${p.vGn.toFixed(2)} m/s`;
+      if (elLoss) elLoss.textContent = `Pérdida ΔT: ${p.lossJ.toFixed(1)} J (${p.lossPct.toFixed(1)}%)`;
+      if (elBar) elBar.style.width = `${Math.min(100, p.lossPct).toFixed(1)}%`;
+
+      drawCollisionCanvas();
+    }
+
+    function drawArrow(ctx, x1, y1, dx, dy, color, label) {
+      const len = Math.hypot(dx, dy);
+      if (len < 3) return;
+      const x2 = x1 + dx;
+      const y2 = y1 + dy;
+      const ang = Math.atan2(dy, dx);
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+
+      const head = 7;
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - head * Math.cos(ang - Math.PI / 6), y2 - head * Math.sin(ang - Math.PI / 6));
+      ctx.lineTo(x2 - head * Math.cos(ang + Math.PI / 6), y2 - head * Math.sin(ang + Math.PI / 6));
+      ctx.closePath();
+      ctx.fill();
+
+      if (label) {
+        ctx.font = '500 11px "Roboto Mono", monospace';
+        ctx.fillText(label, x2 + 6 * Math.cos(ang), y2 + 6 * Math.sin(ang) - 4);
+      }
+      ctx.restore();
+    }
+
+    function drawCollisionCanvas() {
+      const canvas = document.getElementById('collision-canvas');
+      if (!canvas) return;
+      const dpr = window.devicePixelRatio || 1;
+      const rectW = canvas.clientWidth || 600;
+      const rectH = 320;
+      if (canvas.width !== Math.round(rectW * dpr) || canvas.height !== Math.round(rectH * dpr)) {
+        canvas.width = Math.round(rectW * dpr);
+        canvas.height = Math.round(rectH * dpr);
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, rectW, rectH);
+
+      const cInk = getToken('--on-surface', 'black');
+      const cOnPrimary = getToken('--on-primary', 'white');
+      const cMuted = getToken('--on-surface-variant', 'gray');
+      const cGrid = getToken('--outline-variant', 'lightgray');
+      const cOrange = getToken('--data-1', 'orangered');
+      const cBlue = getToken('--data-2', 'steelblue');
+      const cGreen = getToken('--data-3', 'seagreen');
+
+      const p = getCollisionPhysics();
+      const rA = 16 + Math.sqrt(p.mA) * 3.2;
+      const rB = 16 + Math.sqrt(p.mB) * 3.2;
+      const cxImpact = rectW * 0.5;
+      const cyImpact = rectH * 0.54;
+      const pxPerMeter = 22;
+
+      // Eje n (línea de impacto) y plano de contacto (eje t)
+      ctx.save();
+      ctx.strokeStyle = cGrid;
+      ctx.setLineDash([4, 4]);
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(20, cyImpact);
+      ctx.lineTo(rectW - 20, cyImpact);
+      ctx.stroke();
+      if (p.mode === '2d') {
+        ctx.beginPath();
+        ctx.moveTo(cxImpact, 26);
+        ctx.lineTo(cxImpact, rectH - 22);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Etiquetas de ejes
+      ctx.fillStyle = cMuted;
+      ctx.font = '500 11px "Roboto Mono", monospace';
+      ctx.fillText('Línea de impacto (eje n)', 20, cyImpact - 8);
+      if (p.mode === '2d') {
+        ctx.fillText('Plano de contacto (eje t)', cxImpact + 8, 36);
+      }
+
+      // Posiciones en el instante colTime
+      const t = colTime;
+      let xA, yA, xB, yB, vxA, vyA, vxB, vyB;
+
+      if (!p.willCollide || t <= COL_IMPACT_T) {
+        const dtPre = t - COL_IMPACT_T; // negativo antes del choque
+        xA = (cxImpact - rA) + p.vAn * pxPerMeter * dtPre;
+        yA = cyImpact - p.vAt * pxPerMeter * dtPre;
+        xB = (cxImpact + rB) + p.vBn * pxPerMeter * dtPre;
+        yB = cyImpact - p.vBt * pxPerMeter * dtPre;
+        vxA = p.vAn; vyA = -p.vAt;
+        vxB = p.vBn; vyB = -p.vBt;
+      } else {
+        const dtPost = t - COL_IMPACT_T;
+        xA = (cxImpact - rA) + p.vAn_post * pxPerMeter * dtPost;
+        yA = cyImpact - p.vAt_post * pxPerMeter * dtPost;
+        xB = (cxImpact + rB) + p.vBn_post * pxPerMeter * dtPost;
+        yB = cyImpact - p.vBt_post * pxPerMeter * dtPost;
+        vxA = p.vAn_post; vyA = -p.vAt_post;
+        vxB = p.vBn_post; vyB = -p.vBt_post;
+      }
+
+      // Centro de masa G
+      const xG = (p.mA * xA + p.mB * xB) / (p.mA + p.mB);
+      const yG = (p.mA * yA + p.mB * yB) / (p.mA + p.mB);
+
+      // Rastro del centro de masa
+      const xG0 = (p.mA * ((cxImpact - rA) - p.vAn * pxPerMeter * COL_IMPACT_T) + p.mB * ((cxImpact + rB) - p.vBn * pxPerMeter * COL_IMPACT_T)) / (p.mA + p.mB);
+      const yG0 = cyImpact + p.vGt * pxPerMeter * COL_IMPACT_T;
+      ctx.save();
+      ctx.strokeStyle = cGreen;
+      ctx.setLineDash([2, 3]);
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(xG0, yG0);
+      ctx.lineTo(xG, yG);
+      ctx.stroke();
+      ctx.restore();
+
+      // Dibujar esfera A
+      ctx.fillStyle = cOrange;
+      ctx.beginPath();
+      ctx.arc(xA, yA, rA, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = cOnPrimary;
+      ctx.font = '600 12px "Roboto Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(`A (${p.mA}kg)`, xA, yA + 4);
+
+      // Dibujar esfera B
+      ctx.fillStyle = cBlue;
+      ctx.beginPath();
+      ctx.arc(xB, yB, rB, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = cOnPrimary;
+      ctx.fillText(`B (${p.mB}kg)`, xB, yB + 4);
+      ctx.textAlign = 'left';
+
+      // Marcador Centro de Masa G
+      ctx.fillStyle = cGreen;
+      ctx.beginPath();
+      ctx.arc(xG, yG, 5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.font = '500 11px "Roboto Mono", monospace';
+      ctx.fillText('G', xG + 7, yG - 6);
+
+      // Vectores de velocidad
+      drawArrow(ctx, xA, yA - rA - 8, vxA * 10, vyA * 10, cOrange, 'v_A');
+      drawArrow(ctx, xB, yB - rB - 8, vxB * 10, vyB * 10, cBlue, 'v_B');
+
+      // Indicador de fase arriba
+      let phaseLabel = 'Fase: Antes del impacto (t < t_c)';
+      if (p.willCollide && Math.abs(t - COL_IMPACT_T) < 0.08) {
+        phaseLabel = 'Fase: Deformación máxima · velocidad normal común u';
+      } else if (p.willCollide && t > COL_IMPACT_T) {
+        phaseLabel = 'Fase: Después de la restitución (t > t_c)';
+      }
+      ctx.fillStyle = cInk;
+      ctx.font = '500 12px "Roboto Mono", monospace';
+      ctx.fillText(`${phaseLabel}   ·   t = ${t.toFixed(2)} s`, 20, 20);
+
+      ctx.restore();
+    }
+
+    function toggleCollisionSim() {
+      const p = getCollisionPhysics();
+      if (!p.willCollide) return;
+      const btnText = document.getElementById('btn-col-play-text');
+      if (colSimRunning) {
+        colSimRunning = false;
+        cancelAnimationFrame(colAnimId);
+        if (btnText) btnText.textContent = 'Reanudar';
+        return;
+      }
+      if (colTime >= COL_TOTAL_T) colTime = 0;
+      colSimRunning = true;
+      if (btnText) btnText.textContent = 'Pausar';
+      let lastTs = performance.now();
+
+      function step(ts) {
+        const dtFrame = Math.min(0.05, (ts - lastTs) / 1000);
+        lastTs = ts;
+        colTime += dtFrame * 0.75;
+        if (colTime >= COL_TOTAL_T) {
+          colTime = COL_TOTAL_T;
+          colSimRunning = false;
+          if (btnText) btnText.textContent = 'Repetir choque';
+          drawCollisionCanvas();
+          return;
+        }
+        drawCollisionCanvas();
+        if (colSimRunning) {
+          colAnimId = requestAnimationFrame(step);
+        }
+      }
+      cancelAnimationFrame(colAnimId);
+      colAnimId = requestAnimationFrame(step);
+    }
+
+    function resetCollisionSim() {
+      colSimRunning = false;
+      cancelAnimationFrame(colAnimId);
+      colTime = 0;
+      const btnText = document.getElementById('btn-col-play-text');
+      if (btnText) btnText.textContent = 'Iniciar choque';
+      recomputeCollisionState();
+    }
+
+    // =========================================================================
+    // 4. SECCIÓN 4: FORMULADOR LÓGICO DE ECUACIONES (CONTENIDO PRÁCTICO)
+    // =========================================================================
+    const PRACTICAL_CASES = [
+      {
+        id: 'beer_13_155',
+        code: 'CASO 01 · BEER P13.155',
+        shortTitle: 'Collarines en impacto directo',
+        title: 'Impacto central directo entre dos collarines (e = 0.80)',
+        statement: `El collarín A de 5 kg se desliza hacia la derecha a 2.0 m/s y choca frontalmente con el collarín B de 3 kg, que viaja hacia la izquierda a 1.5 m/s sobre una barra horizontal lisa. Si el coeficiente de restitución es e = 0.80, formule el sistema y determine la velocidad final v'B del collarín B.`,
+        knowns: `Datos: m_A = 5 kg · v_A = +2.0 m/s · m_B = 3 kg · v_B = -1.5 m/s · e = 0.80`,
+        svgMarkup: `
+          <svg viewBox="0 0 460 175" role="img" aria-label="Dos collarines sobre barra lisa chocando frontalmente">
+            <line x1="25" y1="95" x2="435" y2="95" stroke="var(--outline)" stroke-width="4" />
+            <rect x="100" y="72" width="54" height="46" fill="var(--data-1)" rx="2" />
+            <text x="127" y="99" text-anchor="middle" fill="var(--on-primary)" font-family="Roboto Mono" font-size="12" font-weight="600">A 5kg</text>
+            <line x1="158" y1="95" x2="205" y2="95" stroke="var(--tertiary)" stroke-width="2" />
+            <polygon points="205,95 197,90 197,100" fill="var(--tertiary)" />
+            <text x="180" y="62" text-anchor="middle" class="label-story">v_A = 2.0 m/s</text>
+
+            <rect x="295" y="75" width="48" height="40" fill="var(--data-2)" rx="2" />
+            <text x="319" y="99" text-anchor="middle" fill="var(--on-primary)" font-family="Roboto Mono" font-size="12" font-weight="600">B 3kg</text>
+            <line x1="291" y1="95" x2="245" y2="95" stroke="var(--secondary)" stroke-width="2" />
+            <polygon points="245,95 253,90 253,100" fill="var(--secondary)" />
+            <text x="272" y="62" text-anchor="middle" class="label-compare">v_B = 1.5 m/s</text>
+            <text x="230" y="150" text-anchor="middle" class="axis-tick">e = 0.80 · barra horizontal sin fricción</text>
+          </svg>
+        `,
+        step1Question: `¿Qué fuerzas actúan durante el choque y en qué dirección se conserva el momento lineal total del sistema A+B?`,
+        step1Options: [
+          {
+            text: `Las fuerzas normales del riel y los pesos son verticales (sin fricción); en el eje x solo hay fuerzas internas iguales y opuestas, por lo que Σp_x se conserva.`,
+            correct: true,
+            why: `Correcto. Al no existir fricción en el eje x, las fuerzas impulsivas del choque son internas al sistema A+B y se anulan por pares.`
+          },
+          {
+            text: `Se conservan tanto el momento lineal total en x como la energía cinética total del sistema porque el impacto es central.`,
+            correct: false,
+            why: `Incorrecto. Como e = 0.80 < 1, hay disipación de energía mecánica durante la restitución incompleta; solo se conserva el momento en x.`
+          },
+          {
+            text: `Ninguna cantidad se conserva porque el collarín B retrocede contra el sentido de A.`,
+            correct: false,
+            why: `Incorrecto. El signo opuesto de v_B no impide la conservación de Σm v_x; simplemente entra con signo negativo en la suma algebraica.`
+          }
+        ],
+        step2Question: `Seleccione el par de ecuaciones válidas para despejar v'A y v'B:`,
+        step2Options: [
+          {
+            text: `(5)(2.0) + (3)(-1.5) = 5 v'A + 3 v'B   y   v'B - v'A = 0.80 [2.0 - (-1.5)]`,
+            correct: true,
+            why: `Exacto: conservación del momento con signos consistentes (+ derecha, - izquierda) y definición del coeficiente de restitución e.`
+          },
+          {
+            text: `(5)(2.0) + (3)(1.5) = 5 v'A + 3 v'B   y   v'A - v'B = 0.80 (2.0 - 1.5)`,
+            correct: false,
+            why: `Error de signos: B se mueve hacia la izquierda (-1.5 m/s) y el orden de resta en la relación de restitución debe invertirse tras el choque.`
+          },
+          {
+            text: `½(5)(2)² + ½(3)(1.5)² = ½(5)(v'A)² + ½(3)(v'B)²   y   5 v'A = 3 v'B`,
+            correct: false,
+            why: `No se conserva la energía cinética cuando e = 0.80, ni los momentos finales de A y B tienen por qué ser iguales.`
+          }
+        ],
+        step3Question: `Resuelva el sistema y escriba la velocidad final v'B del collarín B en m/s (positiva hacia la derecha):`,
+        step3Unit: 'm/s',
+        targetValue: 2.4375,
+        tolerance: 0.06,
+        solutionHtml: `
+          <p><strong>1. Conservación en x:</strong> $5(2.0) + 3(-1.5) = 5v'_A + 3v'_B \\implies 5v'_A + 3v'_B = 5.50\\text{ kg}\\cdot\\text{m/s}$.</p>
+          <p><strong>2. Restitución:</strong> $v'_B - v'_A = 0.80(2.0 - (-1.5)) = 2.80 \\implies v'_A = v'_B - 2.80$.</p>
+          <p><strong>3. Sustitución:</strong> $5(v'_B - 2.80) + 3v'_B = 5.50 \\implies 8v'_B = 19.50 \\implies \\mathbf{v'_B = +2.44\\text{ m/s}}$ y $\\mathbf{v'_A = -0.363\\text{ m/s}}$.</p>
+          <p><strong>4. Energía perdida:</strong> $T_1 = 13.38\\text{ J}$, $T_2 = 9.24\\text{ J}$, pérdida $= 4.13\\text{ J}$ ($30.9\\%$).</p>
+        `
+      },
+      {
+        id: 'beer_13_11',
+        code: 'CASO 02 · BEER §13.11',
+        shortTitle: 'Paquete lanzado a carro',
+        title: 'Paquete oblicuo que cae en un carro sobre vía horizontal',
+        statement: `Un paquete de 10 kg se lanza a 3.0 m/s formando 30° bajo la horizontal sobre un carro de 25 kg inicialmente en reposo. El paquete queda en reposo respecto al carro después del impacto. Formule la ecuación correcta y calcule la rapidez común final v₂.`,
+        knowns: `Datos: m_P = 10 kg · v₁ = 3.0 m/s (30°) · m_C = 25 kg · v_C1 = 0`,
+        svgMarkup: `
+          <svg viewBox="0 0 460 175" role="img" aria-label="Paquete cayendo a 30 grados sobre un carro en vía horizontal">
+            <line x1="25" y1="142" x2="435" y2="142" stroke="var(--on-surface)" stroke-width="1.5" />
+            <rect x="200" y="96" width="130" height="32" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="1.5" />
+            <circle cx="225" cy="134" r="8" fill="var(--on-surface)" />
+            <circle cx="305" cy="134" r="8" fill="var(--on-surface)" />
+            <text x="265" y="116" text-anchor="middle" class="label-ink">Carro C (25 kg)</text>
+
+            <rect x="82" y="40" width="36" height="28" fill="var(--data-1)" rx="2" />
+            <text x="100" y="58" text-anchor="middle" fill="var(--on-primary)" font-family="Roboto Mono" font-size="11" font-weight="600">P 10</text>
+            <line x1="122" y1="58" x2="178" y2="90" stroke="var(--tertiary)" stroke-width="2" />
+            <polygon points="178,90 168,89 173,81" fill="var(--tertiary)" />
+            <line x1="122" y1="58" x2="178" y2="58" stroke="var(--outline)" stroke-dasharray="3 3" />
+            <text x="172" y="52" class="label-story">v₁ = 3 m/s (30°)</text>
+          </svg>
+        `,
+        step1Question: `Al considerar el sistema paquete + carro durante el impacto, ¿por qué NO se conserva la cantidad de movimiento en el eje vertical y?`,
+        step1Options: [
+          {
+            text: `Porque el suelo ejerce una reacción impulsiva vertical R·Δt sobre el carro que anula la componente y de velocidad del paquete.`,
+            correct: true,
+            why: `Correcto. La reacción del suelo impide que el carro se hunda, generando un impulso externo vertical neto distinto de cero; en x no hay fricción y sí se conserva.`
+          },
+          {
+            text: `Porque el peso del paquete de 10 kg es mayor que la fricción interna dentro del carro.`,
+            correct: false,
+            why: `Incorrecto. En un choque breve, el peso es no impulsor; lo que rompe la conservación en y es la reacción impulsiva del suelo.`
+          },
+          {
+            text: `En realidad se conserva tanto en x como en y porque la fuerza interna entre paquete y carro es mutua.`,
+            correct: false,
+            why: `Incorrecto. El carro descansa sobre el suelo rígido, de modo que existe un impulso externo vertical R·Δt.`
+          }
+        ],
+        step2Question: `¿Cuál ecuación formula correctamente la conservación de la cantidad de movimiento en el eje x?`,
+        step2Options: [
+          {
+            text: `(10 kg)(3.0 m/s) cos 30° = (10 kg + 25 kg) v₂`,
+            correct: true,
+            why: `Correcto: solo la componente horizontal de v₁ aporta momento en x antes del impacto, y tras acoplarse ambos se mueven a v₂.`
+          },
+          {
+            text: `(10 kg)(3.0 m/s) = (10 kg + 25 kg) v₂`,
+            correct: false,
+            why: `Error de proyección: usaste la magnitud total de v₁ en vez de su proyección horizontal v₁ cos 30°.`
+          },
+          {
+            text: `(10 kg)(3.0 m/s) sen 30° = (25 kg) v₂`,
+            correct: false,
+            why: `Doble error: sen 30° corresponde al eje vertical y omitiste sumar la masa del paquete (10 kg) junto con el carro.`
+          }
+        ],
+        step3Question: `Calcule la velocidad final v₂ del conjunto paquete-carro (en m/s):`,
+        step3Unit: 'm/s',
+        targetValue: 0.7423,
+        tolerance: 0.03,
+        solutionHtml: `
+          <p><strong>1. Conservación en x:</strong> $m_P v_1 \\cos 30^\\circ + 0 = (m_P + m_C) v_2$.</p>
+          <p><strong>2. Cálculo:</strong> $(10)(3.0)(0.8660) = 35 v_2 \\implies 25.981 = 35 v_2 \\implies \\mathbf{v_2 = 0.742\\text{ m/s}\\rightarrow}$.</p>
+          <p><strong>3. Impulso sobre el paquete:</strong> $F_y\\Delta t = m_P v_1 \\sin 30^\\circ = +15.0\\text{ N}\\cdot\\text{s}$ (vertical).</p>
+        `
+      },
+      {
+        id: 'hib_15_3',
+        code: 'CASO 03 · HIBBELER §15.3',
+        shortTitle: 'Martinete y pilote',
+        title: 'Choque plástico de un martinete contra un pilote',
+        statement: `Un martinete H de 300 kg cae e impacta a 3.132 m/s sobre un pilote P de 800 kg en reposo. El martinete no rebota (e = 0) y se desprecia la resistencia inicial del suelo durante el brevísimo impacto. Formule las ecuaciones para la velocidad común v₂ y para el impulso interno ∫R dt sobre el martinete.`,
+        knowns: `Datos: m_H = 300 kg · (v_H)₁ = 3.132 m/s ↓ · m_P = 800 kg · (v_P)₁ = 0 · e = 0`,
+        svgMarkup: `
+          <svg viewBox="0 0 460 175" role="img" aria-label="Martinete impactando verticalmente sobre un pilote">
+            <rect x="195" y="25" width="70" height="44" fill="var(--data-1)" rx="2" />
+            <text x="230" y="51" text-anchor="middle" fill="var(--on-primary)" font-family="Roboto Mono" font-size="11" font-weight="600">H 300kg</text>
+            <line x1="230" y1="73" x2="230" y2="96" stroke="var(--tertiary)" stroke-width="2" />
+            <polygon points="230,96 225,88 235,88" fill="var(--tertiary)" />
+            <text x="242" y="88" class="label-story">3.132 m/s</text>
+
+            <rect x="208" y="102" width="44" height="58" fill="var(--data-2)" rx="2" />
+            <text x="230" y="135" text-anchor="middle" fill="var(--on-primary)" font-family="Roboto Mono" font-size="11" font-weight="600">P 800</text>
+            <line x1="60" y1="160" x2="400" y2="160" stroke="var(--outline)" stroke-dasharray="4 3" />
+          </svg>
+        `,
+        step1Question: `Para hallar primero v₂ y después el impulso interno ∫R dt entre martinete y pilote, ¿qué estrategia de sistemas debe aplicarse?`,
+        step1Options: [
+          {
+            text: `1) Tomar el sistema completo H+P para eliminar ∫R dt y hallar v₂; 2) Aislar solo el martinete H para calcular ∫R dt.`,
+            correct: true,
+            why: `Correcto. En el sistema completo los impulsos internos de acción-reacción se cancelan; una vez conocida v₂, aislar un cuerpo expone el impulso interno.`
+          },
+          {
+            text: `Aplicar conservación de energía potencial gravitatoria antes y después del golpe para obtener ∫R dt directamente.`,
+            correct: false,
+            why: `Incorrecto. El impacto plástico (e = 0) disipa la mayor parte de la energía cinética y la energía no relaciona fuerza por tiempo.`
+          },
+          {
+            text: `Igualar el impulso del peso W_H·Δt a cero y afirmar que R = W_H + W_P.`,
+            correct: false,
+            why: `Incorrecto. La fuerza impulsora R es muchísimo mayor que los pesos estáticos; solo los impulsos de los pesos se desprecian en Δt.`
+          }
+        ],
+        step2Question: `¿Qué pareja de ecuaciones resuelve v₂ y el impulso ∫R dt (positivo hacia abajo para velocidades)?`,
+        step2Options: [
+          {
+            text: `(300)(3.132) = (300 + 800) v₂   y   (300)(3.132) - ∫R dt = (300) v₂`,
+            correct: true,
+            why: `Exacto: la primera conserva el momento del sistema completo y la segunda aplica el principio de impulso-momento al martinete aislado (R actúa hacia arriba sobre H).`
+          },
+          {
+            text: `(300)(3.132) = (800) v₂   y   ∫R dt = (300) v₂`,
+            correct: false,
+            why: `Error: tras el impacto se mueven juntos los 1100 kg, y el impulso neto sobre H equivale al cambio m_H(v₂ - v₁), no a m_H v₂.`
+          },
+          {
+            text: `300(3.132) + 800(3.132) = 1100 v₂   y   ∫R dt = 800(3.132)`,
+            correct: false,
+            why: `Incorrecto: el pilote parte del reposo ((v_P)₁ = 0), por lo que su momento inicial es cero.`
+          }
+        ],
+        step3Question: `Calcule la magnitud del impulso interno ∫R dt que el pilote ejerce sobre el martinete (en N·s):`,
+        step3Unit: 'N·s',
+        targetValue: 683.3,
+        tolerance: 8,
+        solutionHtml: `
+          <p><strong>1. Velocidad común:</strong> $(300)(3.132) + 0 = (300 + 800) v_2 \\implies v_2 = \\frac{939.6}{1100} = 0.8542\\text{ m/s}$.</p>
+          <p><strong>2. Aislar martinete H:</strong> $m_H (v_H)_1 - \\int R\\,dt = m_H v_2 \\implies 939.6 - \\int R\\,dt = 300(0.8542) = 256.26$.</p>
+          <p><strong>3. Resultado:</strong> $\\mathbf{\\int R\\,dt = 683\\text{ N}\\cdot\\text{s}}$ (hacia arriba sobre H, hacia abajo sobre P).</p>
+        `
+      },
+      {
+        id: 'hib_15_7',
+        code: 'CASO 04 · HIBBELER EJ. 15.7',
+        shortTitle: 'Hombre, caja y bote',
+        title: 'Conservación en un sistema desacoplado: hombre sobre bote',
+        statement: `Un hombre de 80 kg está parado sobre un bote de 120 kg en aguas tranquilas (sin resistencia del agua) y lanza horizontalmente hacia la derecha una caja de 20 kg con rapidez absoluta v_C = 4.0 m/s. Todo el sistema parte del reposo. Determine cuánto se desplaza el bote en 3.0 segundos tras el lanzamiento.`,
+        knowns: `Datos: m_H = 80 kg · m_B = 120 kg · m_C = 20 kg · v_C = +4.0 m/s · t = 3.0 s`,
+        svgMarkup: `
+          <svg viewBox="0 0 460 175" role="img" aria-label="Hombre sobre bote lanzando una caja hacia la derecha">
+            <line x1="20" y1="132" x2="440" y2="132" stroke="var(--data-2)" stroke-width="1.5" stroke-dasharray="6 3" />
+            <polygon points="105,112 295,112 275,136 125,136" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="1.5" />
+            <text x="200" y="128" text-anchor="middle" class="label-ink">Bote 120 kg + Hombre 80 kg</text>
+            <rect x="175" y="54" width="16" height="58" fill="var(--on-surface)" rx="2" />
+            <circle cx="183" cy="44" r="8" fill="var(--on-surface)" />
+
+            <rect x="275" y="72" width="32" height="28" fill="var(--data-1)" rx="2" />
+            <text x="291" y="90" text-anchor="middle" fill="var(--on-primary)" font-family="Roboto Mono" font-size="11" font-weight="600">20</text>
+            <line x1="312" y1="86" x2="365" y2="86" stroke="var(--tertiary)" stroke-width="2" />
+            <polygon points="365,86 357,81 357,91" fill="var(--tertiary)" />
+            <text x="342" y="76" class="label-story">v_C = 4 m/s</text>
+
+            <line x1="100" y1="124" x2="55" y2="124" stroke="var(--secondary)" stroke-width="2" />
+            <polygon points="55,124 63,119 63,129" fill="var(--secondary)" />
+            <text x="76" y="106" text-anchor="middle" class="label-compare">v_B = ?</text>
+          </svg>
+        `,
+        step1Question: `¿Por qué es válida la conservación del momento lineal en el eje horizontal para el sistema hombre + bote + caja?`,
+        step1Options: [
+          {
+            text: `Porque la fuerza muscular del lanzamiento es interna al sistema y la resistencia horizontal del agua es nula.`,
+            correct: true,
+            why: `Correcto. Las fuerzas internas de lanzamiento se cancelan y no hay impulsos externos horizontales, por lo que el centro de masa sigue en reposo.`
+          },
+          {
+            text: `Porque el peso total del sistema es compensado por el trabajo mecánico realizado por el hombre.`,
+            correct: false,
+            why: `Incorrecto. El trabajo muscular aumenta la energía cinética total del sistema (antes era cero), pero no altera la cantidad de movimiento total.`
+          },
+          {
+            text: `Solo sería válida si la caja tuviera la misma masa que el bote.`,
+            correct: false,
+            why: `Incorrecto. La conservación se cumple para cualquier combinación de masas siempre que ΣF_ext,x = 0.`
+          }
+        ],
+        step2Question: `Formule la ecuación que relaciona v_B y el desplazamiento Δx en 3 s:`,
+        step2Options: [
+          {
+            text: `0 = (20)(4.0) + (80 + 120) v_B   y   Δx = |v_B| · (3.0 s)`,
+            correct: true,
+            why: `Correcto: el momento inicial nulo exige que el retroceso del conjunto hombre-bote (200 kg) compense al momento de la caja (+80 kg·m/s).`
+          },
+          {
+            text: `0 = (20)(4.0) + (120) v_B   y   Δx = ½ v_B (3.0)²`,
+            correct: false,
+            why: `Dos fallos: olvidaste la masa del hombre (80 kg) sobre el bote, y después del lanzamiento el bote se mueve a velocidad constante (no acelerado).`
+          },
+          {
+            text: `(20 + 80 + 120) v_B = (20)(4.0)   y   Δx = v_B · (3.0 s)`,
+            correct: false,
+            why: `Error de balance: los 20 kg de la caja ya no viajan con el bote sino en sentido contrario.`
+          }
+        ],
+        step3Question: `Calcule la distancia que recorre el bote en 3.0 segundos (magnitud en metros):`,
+        step3Unit: 'm',
+        targetValue: 1.20,
+        tolerance: 0.05,
+        solutionHtml: `
+          <p><strong>1. Conservación en x:</strong> $0 = m_C v_C + (m_H + m_B) v_B \\implies 0 = 20(4.0) + (80 + 120) v_B$.</p>
+          <p><strong>2. Velocidad del bote:</strong> $v_B = -\\frac{80}{200} = -0.40\\text{ m/s}$ (hacia la izquierda).</p>
+          <p><strong>3. Desplazamiento en 3 s:</strong> Como luego del lanzamiento no actúa fuerza horizontal externa, $\\mathbf{\\Delta x = 0.40 \\times 3.0 = 1.20\\text{ m}}$. </p>
+        `
+      },
+      {
+        id: 'oblicuo_15_4',
+        code: 'CASO 05 · IMPACTO OBLICUO',
+        shortTitle: 'Choque oblicuo en ejes n-t',
+        title: 'Impacto central oblicuo entre dos discos lisos (e = 0.65)',
+        statement: `Dos discos lisos A (3 kg) y B (5 kg) chocan oblicuamente sobre una mesa sin fricción. Justo antes del impacto, v_A = 6.0 m/s formando 30° sobre la línea de impacto (+n), y v_B = 4.0 m/s acercándose desde la derecha a 60° respecto a -n (es decir, (v_B)_n = -2.0 m/s y (v_B)_t = +3.464 m/s). Con e = 0.65, determine la rapidez final total v'A de A.`,
+        knowns: `Datos: m_A = 3 kg · (v_A)_n = +5.196 · (v_A)_t = +3.000 · m_B = 5 kg · (v_B)_n = -2.000 · (v_B)_t = +3.464 m/s · e = 0.65`,
+        svgMarkup: `
+          <svg viewBox="0 0 460 175" role="img" aria-label="Dos discos en impacto central oblicuo con ejes n y t">
+            <line x1="25" y1="95" x2="435" y2="95" stroke="var(--outline)" stroke-dasharray="4 3" />
+            <line x1="230" y1="15" x2="230" y2="160" stroke="var(--outline)" stroke-dasharray="4 3" />
+            <text x="415" y="88" text-anchor="end" class="axis-tick">eje n</text>
+            <text x="236" y="25" class="axis-tick">eje t</text>
+
+            <circle cx="204" cy="95" r="24" fill="var(--data-1)" />
+            <text x="204" y="99" text-anchor="middle" fill="var(--on-primary)" font-family="Roboto Mono" font-size="11" font-weight="600">A 3</text>
+            <line x1="138" y1="133" x2="182" y2="108" stroke="var(--tertiary)" stroke-width="2" />
+            <polygon points="182,108 172,108 177,116" fill="var(--tertiary)" />
+            <text x="118" y="148" class="label-story">v_A=6 (30°)</text>
+
+            <circle cx="258" cy="95" r="28" fill="var(--data-2)" />
+            <text x="258" y="99" text-anchor="middle" fill="var(--on-primary)" font-family="Roboto Mono" font-size="11" font-weight="600">B 5</text>
+            <line x1="305" y1="145" x2="275" y2="112" stroke="var(--secondary)" stroke-width="2" />
+            <polygon points="275,112 277,121 284,115" fill="var(--secondary)" />
+            <text x="308" y="152" class="label-compare">v_B=4 (60°)</text>
+          </svg>
+        `,
+        step1Question: `Durante un impacto oblicuo sin fricción, ¿qué ocurre con las componentes de velocidad a lo largo del plano de contacto (eje t)?`,
+        step1Options: [
+          {
+            text: `Las fuerzas impulsivas actúan exclusivamente sobre el eje n, por lo que (v_A)_t y (v_B)_t se conservan por separado para cada disco.`,
+            correct: true,
+            why: `Correcto. Sin fricción en la superficie de contacto, no hay impulso tangencial sobre ningún disco: (v'_A)_t = (v_A)_t y (v'_B)_t = (v_B)_t.`
+          },
+          {
+            text: `Se conserva la suma m_A(v_A)_t + m_B(v_B)_t, pero cada disco cambia su velocidad tangencial según el coeficiente e.`,
+            correct: false,
+            why: `Incorrecto. El coeficiente e solo aplica a la dirección normal n; en t no hay ni siquiera transferencia de momento entre A y B.`
+          },
+          {
+            text: `Las componentes tangenciales se anulan tras el choque porque los discos deslizan uno contra otro.`,
+            correct: false,
+            why: `Incorrecto. El deslizamiento sin fricción mantiene invariables las componentes t.`
+          }
+        ],
+        step2Question: `¿Qué conjunto de ecuaciones permite hallar (v'_A)_n y (v'_B)_n?`,
+        step2Options: [
+          {
+            text: `3(5.196) + 5(-2.0) = 3(v'_A)_n + 5(v'_B)_n   y   (v'_B)_n - (v'_A)_n = 0.65[5.196 - (-2.0)]`,
+            correct: true,
+            why: `Correcto: conservación normal del sistema más la ecuación de restitución proyectada únicamente sobre la línea de impacto n.`
+          },
+          {
+            text: `3(6.0) + 5(-4.0) = 3 v'_A + 5 v'_B   y   v'_B - v'_A = 0.65(6.0 + 4.0)`,
+            correct: false,
+            why: `Incorrecto. Nunca se aplica el coeficiente de restitución ni el momento escalar 1D sobre las magnitudes totales en un choque oblicuo.`
+          },
+          {
+            text: `3(5.196) = 3(v'_A)_n   y   5(-2.0) = 5(v'_B)_n`,
+            correct: false,
+            why: `Incorrecto. Las partículas intercambian impulso normal entre sí; solo la suma del sistema se conserva en n.`
+          }
+        ],
+        step3Question: `Combine las componentes finales (v'_A)_n y (v'_A)_t para calcular la rapidez total v'A del disco A (en m/s):`,
+        step3Unit: 'm/s',
+        targetValue: 3.735,
+        tolerance: 0.08,
+        solutionHtml: `
+          <p><strong>1. Eje t (sin fricción):</strong> $(v'_A)_t = +3.000\\text{ m/s}$ y $(v'_B)_t = +3.464\\text{ m/s}$.</p>
+          <p><strong>2. Sistema en eje n:</strong> $3(5.196) + 5(-2.000) = 5.588 = 3(v'_A)_n + 5(v'_B)_n$, y $(v'_B)_n - (v'_A)_n = 0.65(7.196) = 4.677$.</p>
+          <p><strong>3. Despeje normal:</strong> $8(v'_A)_n = 5.588 - 5(4.677) = -17.797 \\implies (v'_A)_n = -2.225\\text{ m/s}$.</p>
+          <p><strong>4. Magnitud final de A:</strong> $v'_A = \\sqrt{(-2.225)^2 + 3.000^2} = \\mathbf{3.74\\text{ m/s}}$.</p>
+        `
+      }
+    ];
+
+    let appState = {
+      activeCaseIdx: 0,
+      cases: {} // { [caseId]: { s1: idx|null, s2: idx|null, s3Val: string, solved: boolean } }
+    };
+
+    function getCaseProgress(id) {
+      if (!appState.cases[id]) {
+        appState.cases[id] = { s1: null, s2: null, s3Val: '', solved: false };
+      }
+      return appState.cases[id];
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // Ignorar errores de guardado en vista previa sin backend
+        }
+      }
+    }
+
+    function renderCaseSelector() {
+      const wrap = document.getElementById('case-selector');
+      if (!wrap) return;
+      let solvedCount = 0;
+      wrap.innerHTML = '';
+
+      PRACTICAL_CASES.forEach((c, idx) => {
+        const prog = getCaseProgress(c.id);
+        if (prog.solved) solvedCount += 1;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.role = 'tab';
+        btn.setAttribute('aria-selected', idx === appState.activeCaseIdx ? 'true' : 'false');
+        btn.className = 'case-btn'
+          + (idx === appState.activeCaseIdx ? ' active' : '')
+          + (prog.solved ? ' solved' : '');
+        btn.onclick = function () { selectPracticalCase(idx); };
+        btn.innerHTML = `
+          <div class="case-btn-code">
+            <span>${c.code}</span>
+            <span>${prog.solved ? 'VERIFICADO' : 'PENDIENTE'}</span>
+          </div>
+          <div class="case-btn-name">${c.shortTitle}</div>
+        `;
+        wrap.appendChild(btn);
+      });
+
+      const progText = document.getElementById('lab-progress-text');
+      if (progText) {
+        progText.textContent = `Progreso práctico: ${solvedCount} de ${PRACTICAL_CASES.length} casos verificados`;
+      }
+    }
+
+    function selectPracticalCase(idx) {
+      appState.activeCaseIdx = idx;
+      renderCaseSelector();
+      renderActiveCase();
+      persistState();
+    }
+
+    function renderActiveCase() {
+      const c = PRACTICAL_CASES[appState.activeCaseIdx];
+      const prog = getCaseProgress(c.id);
+
+      const srcEl = document.getElementById('case-source-label');
+      const titleEl = document.getElementById('case-title');
+      const stmtEl = document.getElementById('case-statement');
+      const svgEl = document.getElementById('case-svg');
+      const knownsEl = document.getElementById('case-knowns');
+
+      if (srcEl) srcEl.textContent = c.code;
+      if (titleEl) titleEl.textContent = c.title;
+      if (stmtEl) stmtEl.textContent = c.statement;
+      if (svgEl) svgEl.innerHTML = c.svgMarkup;
+      if (knownsEl) knownsEl.textContent = c.knowns;
+
+      // Paso 1
+      const s1Q = document.getElementById('step1-question');
+      const s1Opts = document.getElementById('step1-options');
+      const s1Fb = document.getElementById('step1-feedback');
+      if (s1Q) s1Q.textContent = c.step1Question;
+      if (s1Opts) {
+        s1Opts.innerHTML = '';
+        c.step1Options.forEach((opt, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-btn';
+          if (prog.s1 === i) {
+            btn.classList.add(opt.correct ? 'correct' : 'incorrect');
+          }
+          btn.textContent = opt.text;
+          btn.onclick = function () { answerStep(1, i); };
+          s1Opts.appendChild(btn);
+        });
+      }
+      if (s1Fb) {
+        if (prog.s1 !== null && c.step1Options[prog.s1]) {
+          const chosen = c.step1Options[prog.s1];
+          s1Fb.innerHTML = `<div class="feedback-note ${chosen.correct ? 'ok' : 'err'}">${chosen.why}</div>`;
+        } else {
+          s1Fb.innerHTML = '';
+        }
+      }
+
+      // Paso 2
+      const s2Q = document.getElementById('step2-question');
+      const s2Opts = document.getElementById('step2-options');
+      const s2Fb = document.getElementById('step2-feedback');
+      if (s2Q) s2Q.textContent = c.step2Question;
+      if (s2Opts) {
+        s2Opts.innerHTML = '';
+        c.step2Options.forEach((opt, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-btn';
+          if (prog.s2 === i) {
+            btn.classList.add(opt.correct ? 'correct' : 'incorrect');
+          }
+          btn.textContent = opt.text;
+          btn.onclick = function () { answerStep(2, i); };
+          s2Opts.appendChild(btn);
+        });
+      }
+      if (s2Fb) {
+        if (prog.s2 !== null && c.step2Options[prog.s2]) {
+          const chosen = c.step2Options[prog.s2];
+          s2Fb.innerHTML = `<div class="feedback-note ${chosen.correct ? 'ok' : 'err'}">${chosen.why}</div>`;
+        } else {
+          s2Fb.innerHTML = '';
+        }
+      }
+
+      // Paso 3
+      const s3Q = document.getElementById('step3-question');
+      const s3Lbl = document.getElementById('step3-label');
+      const s3Inp = document.getElementById('step3-input');
+      const s3Fb = document.getElementById('step3-feedback');
+      const s3Sol = document.getElementById('step3-solution-body');
+      const s3Det = document.getElementById('step3-solution-details');
+
+      if (s3Q) s3Q.textContent = c.step3Question;
+      if (s3Lbl) s3Lbl.innerHTML = `Resultado numérico <span class="unit">${c.step3Unit}</span>`;
+      if (s3Inp) s3Inp.value = prog.s3Val || '';
+      if (s3Sol) s3Sol.innerHTML = c.solutionHtml;
+      if (s3Det) s3Det.open = Boolean(prog.solved);
+
+      if (s3Fb) {
+        if (prog.solved) {
+          s3Fb.innerHTML = `<div class="feedback-note ok">Verificado correctamente. Valor esperado: ${c.targetValue.toFixed(2)} ${c.step3Unit}.</div>`;
+        } else {
+          s3Fb.innerHTML = '';
+        }
+      }
+
+      renderMathIn(document.getElementById('case-workspace'));
+    }
+
+    function answerStep(stepNum, optIdx) {
+      const c = PRACTICAL_CASES[appState.activeCaseIdx];
+      const prog = getCaseProgress(c.id);
+      if (stepNum === 1) prog.s1 = optIdx;
+      if (stepNum === 2) prog.s2 = optIdx;
+      renderActiveCase();
+      persistState();
+    }
+
+    function checkStep3() {
+      const c = PRACTICAL_CASES[appState.activeCaseIdx];
+      const prog = getCaseProgress(c.id);
+      const inp = document.getElementById('step3-input');
+      const fb = document.getElementById('step3-feedback');
+      if (!inp || !fb) return;
+
+      const raw = inp.value.trim();
+      if (!raw) {
+        fb.innerHTML = `<div class="feedback-note err">Ingrese un valor numérico antes de comprobar.</div>`;
+        return;
+      }
+      const val = parseFloat(raw);
+      if (Number.isNaN(val)) {
+        fb.innerHTML = `<div class="feedback-note err">El dato ingresado no es un número válido.</div>`;
+        return;
+      }
+
+      prog.s3Val = raw;
+      if (Math.abs(val - c.targetValue) <= c.tolerance) {
+        prog.solved = true;
+        fb.innerHTML = `<div class="feedback-note ok">Correcto (${val.toFixed(2)} ${c.step3Unit}). El planteamiento lógico y la formulación coinciden con la solución exacta (${c.targetValue.toFixed(2)} ${c.step3Unit}).</div>`;
+        const det = document.getElementById('step3-solution-details');
+        if (det) det.open = true;
+      } else {
+        prog.solved = false;
+        fb.innerHTML = `<div class="feedback-note err">El valor ${val.toFixed(2)} ${c.step3Unit} difiere del esperado. Revisa signos de velocidades, proyección trigonométrica o suma de masas y vuelve a intentar.</div>`;
+      }
+      renderCaseSelector();
+      persistState();
+    }
+
+    function resetLabProgress(btn) {
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Confirmar reinicio';
+        setTimeout(() => {
+          if (btn && btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = 'Reiniciar progreso';
+          }
+        }, 3000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = 'Reiniciar progreso';
+      appState = { activeCaseIdx: 0, cases: {} };
+      renderCaseSelector();
+      renderActiveCase();
+      persistState();
+    }
+
+    // =========================================================================
+    // 5. REVELACIÓN AL DESPLAZAMIENTO E INICIALIZACIÓN
+    // =========================================================================
+    function initScrollReveal() {
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(el => el.classList.add('is-visible'));
+        return;
+      }
+      const obs = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      els.forEach(el => obs.observe(el));
+    }
+
+    async function initApp() {
+      // Restaurar estado si existe notebookAppApi
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = {
+              activeCaseIdx: Number.isInteger(saved.activeCaseIdx) ? saved.activeCaseIdx : 0,
+              cases: saved.cases && typeof saved.cases === 'object' ? saved.cases : {}
+            };
+          }
+        } catch (e) {
+          // Continuar con estado por defecto
+        }
+      }
+
+      if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+        lucide.createIcons();
+      }
+
+      renderMathIn(document.body);
+      updateImpulseChart();
+      recomputeCollisionState();
+      renderCaseSelector();
+      renderActiveCase();
+      initScrollReveal();
+
+      window.addEventListener('resize', drawCollisionCanvas);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
