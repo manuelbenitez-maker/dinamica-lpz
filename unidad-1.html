@@ -1,0 +1,3327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>Unidad I: Movimientos de partículas — Atlas interactivo de cinemática</title>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js" defer></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Nocturne: Prussian midnight steps */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Text */
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Fonts */
+      --font-headline: 'EB Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.08), transparent 45%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --mint-tint: color-mix(in srgb, var(--data-3) 12%, transparent);
+      --coral-tint: color-mix(in srgb, var(--data-4) 14%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+
+      /* Shared semantic & focus tokens */
+      --positive: #52d19c;
+      --warning: #dfaa5b;
+      --focus: var(--primary);
+
+      /* Narrative type scale */
+      --display-size: clamp(2.5rem, 1.5rem + 3.8vw, 4.35rem);
+      --headline-size: clamp(1.875rem, 1.25rem + 2vw, 2.5rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.14vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-medium: 300ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero header */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+    }
+    .hero-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.07;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 22ch;
+    }
+    .hero-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0;
+    }
+    .hero-lede {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    .badge-mint {
+      background: var(--mint-tint);
+      color: var(--data-3);
+      border-color: color-mix(in srgb, var(--data-3) 35%, transparent);
+    }
+    .badge-coral {
+      background: var(--coral-tint);
+      color: var(--data-4);
+      border-color: color-mix(in srgb, var(--data-4) 35%, transparent);
+    }
+
+    /* Syllabus index strip */
+    .syllabus-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+    .syllabus-link {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .syllabus-link:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .syllabus-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      letter-spacing: var(--label-tracking);
+    }
+    .syllabus-name {
+      font-size: 0.92rem;
+      font-weight: 500;
+      line-height: 1.3;
+      color: var(--on-surface);
+    }
+
+    /* Sections & typography */
+    .chapter {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-xl);
+      border-top: var(--hairline);
+    }
+    .chapter:first-child {
+      padding-top: 0;
+      border-top: none;
+    }
+    .chapter-head {
+      display: grid;
+      gap: var(--space-xs);
+      max-width: 68ch;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    .subsection-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    p {
+      margin: 0;
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+    .muted {
+      color: var(--on-surface-variant);
+    }
+
+    /* Two-column asymmetric chapter layout */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .split-layout-wide {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.45fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .prose-col {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Midnight panel */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .panel-low {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Recessed observation well */
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      position: relative;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .canvas-stage {
+      width: 100%;
+      min-height: 300px;
+      height: 320px;
+      display: block;
+      border-radius: var(--rounded);
+    }
+    .canvas-stage-tall {
+      width: 100%;
+      min-height: 340px;
+      height: 360px;
+      display: block;
+    }
+    .svg-stage {
+      width: 100%;
+      min-height: 300px;
+      height: auto;
+      display: block;
+    }
+
+    /* Equation display block */
+    .formula-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .formula-card.sky {
+      border-left-color: var(--tertiary);
+    }
+    .formula-card.mint {
+      border-left-color: var(--data-3);
+    }
+    .formula-card.coral {
+      border-left-color: var(--data-4);
+    }
+    .formula-math {
+      font-family: var(--font-label);
+      font-size: 1rem;
+      color: var(--on-surface);
+      overflow-x: auto;
+      padding: var(--space-xs) 0;
+    }
+
+    /* Telemetry readouts */
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(135px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .telemetry-cell {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .telemetry-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .telemetry-val {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: 1.15rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .val-brass { color: var(--primary); }
+    .val-sky { color: var(--tertiary); }
+    .val-mint { color: var(--data-3); }
+    .val-coral { color: var(--data-4); }
+
+    /* Controls & inputs */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+      flex: 1 1 170px;
+    }
+    label.input-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .label-value {
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      background: transparent;
+      margin: 0;
+    }
+    input[type="number"],
+    input[type="text"],
+    select {
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-variant-numeric: tabular-nums;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    select {
+      padding-right: var(--space-xl);
+    }
+    input[type="number"]:hover,
+    select:hover {
+      border-color: var(--primary);
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    button {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: transparent;
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    button:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    button:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+      color: var(--on-primary);
+    }
+    .btn-active {
+      background: var(--brass-tint);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Tables */
+    .data-table-wrap {
+      overflow-x: auto;
+    }
+    table.atlas-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+    .atlas-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline-strong);
+    }
+    .atlas-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    .atlas-table td.num,
+    .atlas-table th.num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Card grid for sign rules & comparison */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Collapsible details (solved problems) */
+    details.solved-box {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    details.solved-box summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      min-height: 44px;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+    details.solved-box summary::-webkit-details-marker {
+      display: none;
+    }
+    .solved-body {
+      padding-top: var(--space-md);
+      margin-top: var(--space-md);
+      border-top: var(--hairline);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Practice workshop */
+    .practice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .exercise-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+    }
+    .exercise-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .feedback-box {
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.92rem;
+      border: var(--hairline);
+      display: none;
+      gap: var(--space-xs);
+    }
+    .feedback-box.visible {
+      display: grid;
+    }
+    .feedback-ok {
+      background: var(--mint-tint);
+      border-color: color-mix(in srgb, var(--positive) 45%, transparent);
+      color: var(--on-surface);
+    }
+    .feedback-err {
+      background: var(--error-tint);
+      border-color: color-mix(in srgb, var(--error) 45%, transparent);
+      color: var(--on-surface);
+    }
+    .progress-bar-track {
+      height: 8px;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Triple chart stack */
+    .triple-charts {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .mini-chart-canvas {
+      width: 100%;
+      min-height: 120px;
+      height: 130px;
+      display: block;
+    }
+
+    /* Legend strip */
+    .legend-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+    .swatch-brass { background: var(--data-1); }
+    .swatch-sky { background: var(--data-2); }
+    .swatch-mint { background: var(--data-3); }
+    .swatch-coral { background: var(--data-4); }
+
+    /* Footer */
+    .atlas-footer {
+      border-top: var(--hairline);
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .split-layout,
+      .split-layout-wide {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .hero-header {
+        padding: var(--space-xl) var(--space-md) var(--space-lg);
+      }
+      .controls-row {
+        gap: var(--space-sm);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero-header">
+    <div class="hero-inner">
+      <div class="hero-meta-row">
+        <span class="coord-label">Unidad I · Cinemática de partículas</span>
+        <span class="badge badge-brass">Teoría + Simuladores + Práctica</span>
+      </div>
+      <h1 class="hero-title">Movimientos de <em>partículas</em> en el espacio-tiempo</h1>
+      <p class="deck-brass">Capacidad: Analiza el desplazamiento de las partículas en el espacio y en el tiempo</p>
+      <p class="hero-lede">
+        La cinemática estudia la geometría del movimiento —posición, velocidad y aceleración— sin atender todavía a las fuerzas que lo provocan. En este recorrido integramos el movimiento rectilíneo en una dimensión con el movimiento curvilíneo en el plano, conectando las ecuaciones diferenciales e integrales con su interpretación gráfica y física.
+      </p>
+
+      <nav class="syllabus-strip" aria-label="Índice de la Unidad I">
+        <a class="syllabus-link" href="#sec-espacio-tiempo">
+          <span class="syllabus-num">01 · Fundamentos</span>
+          <span class="syllabus-name">Espacio-tiempo 1D y plano, desplazamiento y distancia</span>
+        </a>
+        <a class="syllabus-link" href="#sec-velocidad-aceleracion">
+          <span class="syllabus-num">02 · Derivadas</span>
+          <span class="syllabus-name">Velocidad variable: promedio vs. instantánea y aceleración</span>
+        </a>
+        <a class="syllabus-link" href="#sec-mru-mrua">
+          <span class="syllabus-num">03 · Regímenes constantes</span>
+          <span class="syllabus-name">MRU y movimiento uniformemente acelerado (MRUA)</span>
+        </a>
+        <a class="syllabus-link" href="#sec-aceleracion-variable">
+          <span class="syllabus-num">04 · Integración</span>
+          <span class="syllabus-name">Movimiento con aceleración variable: a(t), a(x), a(v)</span>
+        </a>
+        <a class="syllabus-link" href="#sec-caida-libre">
+          <span class="syllabus-num">05 · Gravedad 1D</span>
+          <span class="syllabus-name">Caída libre y lanzamiento vertical estroboscópico</span>
+        </a>
+        <a class="syllabus-link" href="#sec-tiro-parabolico">
+          <span class="syllabus-num">06 · Plano gravitacional</span>
+          <span class="syllabus-name">Tiro parabólico (movimiento de proyectiles)</span>
+        </a>
+        <a class="syllabus-link" href="#sec-mcu">
+          <span class="syllabus-num">07 · Curvatura</span>
+          <span class="syllabus-name">Movimiento circular uniforme y aceleración normal</span>
+        </a>
+        <a class="syllabus-link" href="#sec-practica">
+          <span class="syllabus-num">08 · Contenidos prácticos</span>
+          <span class="syllabus-name">Ejemplos resueltos y taller de evaluación interactiva</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- =========================================================
+         SECCIÓN 1: MOVIMIENTO EN 1D Y EN EL PLANO / DESPLAZAMIENTO
+         ========================================================= -->
+    <section id="sec-espacio-tiempo" class="chapter reveal">
+      <div class="chapter-head">
+        <span class="coord-label">01 · Marco de referencia y geometría del trayecto</span>
+        <h2 class="section-title">Posición y desplazamiento: por qué <em>volver al origen</em> no borra el camino</h2>
+      </div>
+
+      <div class="split-layout">
+        <div class="prose-col">
+          <p>
+            Para describir el movimiento de una partícula —un objeto idealizado cuya dimensión espacial es despreciable frente a la escala de su trayectoria— fijamos primero un origen $O$ y un sistema de coordenadas. En <strong>una dimensión</strong> basta un eje rectilíneo $x$ (o $s$): el signo algebraico indica el sentido respecto a $O$. En <strong>el plano</strong>, la ubicación queda definida por el vector posición $\vec{r}(t) = x(t)\,\hat{i} + y(t)\,\hat{j}$.
+          </p>
+          <p>
+            Es fundamental distinguir entre dos magnitudes que suelen confundirse en el lenguaje cotidiano: el <strong>desplazamiento</strong> (cambio neto de posición, magnitud vectorial con signo o dirección) y la <strong>distancia recorrida</strong> (longitud total de la trayectoria, escalar siempre positivo o nulo).
+          </p>
+
+          <div class="formula-card">
+            <span class="coord-label">Desplazamiento (1D y 2D)</span>
+            <div class="formula-math">$$\Delta x = x_f - x_i \qquad \Delta\vec{r} = \vec{r}(t_f) - \vec{r}(t_i)$$</div>
+            <span class="muted">Depende únicamente de los puntos inicial y final; puede ser positivo, negativo o cero.</span>
+          </div>
+
+          <div class="formula-card sky">
+            <span class="coord-label">Distancia recorrida (longitud de arco)</span>
+            <div class="formula-math">$$s_T = \int_{t_i}^{t_f} \|\vec{v}(t)\|\,dt \ge \|\Delta\vec{r}\|$$</div>
+            <span class="muted">Acumula cada tramo recorrido sin importar los retrocesos ni los cambios de sentido.</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="exercise-header">
+            <span class="coord-label">Laboratorio 01 · Espacio-tiempo 1D y 2D</span>
+            <div class="btn-row">
+              <button type="button" id="btn-s1-1d" class="btn-active" onclick="setSim1Mode('1d')">Rectilíneo 1D</button>
+              <button type="button" id="btn-s1-2d" onclick="setSim1Mode('2d')">Plano 2D</button>
+            </div>
+          </div>
+
+          <div class="observation-well">
+            <canvas id="canvas-sim1" class="canvas-stage" aria-label="Simulador de desplazamiento y distancia recorrida"></canvas>
+            <div class="legend-inline">
+              <span class="legend-item"><span class="swatch swatch-brass"></span>Partícula y trayectoria</span>
+              <span class="legend-item"><span class="swatch swatch-sky"></span>Vector desplazamiento $\Delta x$ / $\Delta\vec{r}$</span>
+              <span class="legend-item"><span class="swatch swatch-mint"></span>Vectores posición $\vec{r}_0, \vec{r}(t)$</span>
+            </div>
+          </div>
+
+          <div class="controls-row">
+            <div class="control-group">
+              <label class="input-label" for="slider-s1-t">
+                <span>Instante de observación t</span>
+                <span class="label-value" id="val-s1-t">0.00 s</span>
+              </label>
+              <input type="range" id="slider-s1-t" min="0" max="10" step="0.05" value="0" oninput="onSim1Time(this.value)">
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn-primary" id="btn-s1-play" onclick="toggleSim1Play()">
+                <i data-lucide="play" aria-hidden="true"></i> Animar
+              </button>
+              <button type="button" onclick="resetSim1()">
+                <i data-lucide="rotate-ccw" aria-hidden="true"></i> Reiniciar
+              </button>
+            </div>
+          </div>
+
+          <div class="telemetry-grid">
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Posición actual</span>
+              <span class="telemetry-val val-mint" id="tel-s1-pos">0.00 m</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Desplazamiento neto</span>
+              <span class="telemetry-val val-sky" id="tel-s1-disp">0.00 m</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Distancia s_T</span>
+              <span class="telemetry-val val-brass" id="tel-s1-dist">0.00 m</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Rapidez prom. vs Vel. prom.</span>
+              <span class="telemetry-val" id="tel-s1-ratio">—</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN 2: VELOCIDAD VARIABLE Y ACELERACIÓN
+         ========================================================= -->
+    <section id="sec-velocidad-aceleracion" class="chapter reveal">
+      <div class="chapter-head">
+        <span class="coord-label">02 · Cinemática diferencial</span>
+        <h2 class="section-title">Velocidad variable y aceleración: de la recta secante a la <em>pendiente instantánea</em></h2>
+      </div>
+
+      <div class="split-layout">
+        <div class="prose-col">
+          <p>
+            Cuando la velocidad cambia durante el trayecto, conocer únicamente el cociente entre el desplazamiento y el tiempo total —la <strong>velocidad promedio</strong>— oculta las paradas, aceleraciones y cambios de sentido ocurridos en el intervalo. Para capturar el movimiento en un instante preciso $t$, tomamos el límite cuando $\Delta t \to 0$: la pendiente de la recta secante en la gráfica $x\text{-}t$ converge a la recta tangente, definiendo la <strong>velocidad instantánea</strong>.
+          </p>
+
+          <div class="formula-card sky">
+            <span class="coord-label">Velocidad promedio e instantánea</span>
+            <div class="formula-math">$$v_{\text{prom}} = \frac{\Delta x}{\Delta t} \qquad v(t) = \lim_{\Delta t \to 0}\frac{\Delta x}{\Delta t} = \frac{dx}{dt}$$</div>
+            <span class="muted">En el plano 2D, $\vec{v}(t) = \frac{d\vec{r}}{dt} = \dot{x}\hat{i} + \dot{y}\hat{j}$ siempre es tangente a la trayectoria.</span>
+          </div>
+
+          <p>
+            De manera análoga, la tasa de cambio temporal de la velocidad define la <strong>aceleración</strong>. Eliminando la diferencial $dt$ entre $v = dx/dt$ y $a = dv/dt$, se obtiene la relación atemporal $a\,dx = v\,dv$, indispensable cuando la aceleración depende de la posición o de la velocidad.
+          </p>
+
+          <div class="formula-card coral">
+            <span class="coord-label">Aceleración promedio, instantánea y relación diferencial</span>
+            <div class="formula-math">$$a_{\text{prom}} = \frac{\Delta v}{\Delta t} \qquad a = \frac{dv}{dt} = \frac{d^2x}{dt^2} \qquad a\,dx = v\,dv$$</div>
+          </div>
+
+          <div class="panel-low">
+            <span class="coord-label">Criterio físico de signos (acelerar vs. desacelerar)</span>
+            <p class="muted">
+              Un valor negativo de $a$ no significa automáticamente que el móvil frene. Si $v$ y $a$ tienen el <strong>mismo signo</strong> ($v&gt;0, a&gt;0$ o $v&lt;0, a&lt;0$), la rapidez $|v|$ aumenta (acelera). Si tienen <strong>signos opuestos</strong>, la rapidez $|v|$ disminuye (desacelera). Además, en un retorno, la partícula puede tener $v = 0$ en un instante y simultáneamente $a \neq 0$.
+            </p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="exercise-header">
+            <span class="coord-label">Laboratorio 02 · Microscopio de la derivada en x(t)</span>
+            <span class="badge">x(t) = 0.5t³ − 3t² + 4.5t + 2</span>
+          </div>
+
+          <div class="observation-well">
+            <svg id="svg-sim2" class="svg-stage" viewBox="0 0 640 330" aria-label="Gráfica interactiva de recta secante y tangente en x(t)"></svg>
+            <div class="legend-inline">
+              <span class="legend-item"><span class="swatch swatch-brass"></span>Recta tangente: $v_{\text{inst}}(t_1)$</span>
+              <span class="legend-item"><span class="swatch swatch-sky"></span>Recta secante: $v_{\text{prom}}$ en $\Delta t$</span>
+              <span class="legend-item"><span class="swatch swatch-mint"></span>Curva posición $x(t)$</span>
+            </div>
+          </div>
+
+          <div class="controls-row">
+            <div class="control-group">
+              <label class="input-label" for="slider-s2-t1">
+                <span>Instante base t₁</span>
+                <span class="label-value" id="val-s2-t1">0.60 s</span>
+              </label>
+              <input type="range" id="slider-s2-t1" min="0.2" max="3.8" step="0.05" value="0.6" oninput="updateSim2()">
+            </div>
+            <div class="control-group">
+              <label class="input-label" for="slider-s2-dt">
+                <span>Intervalo Δt → 0</span>
+                <span class="label-value" id="val-s2-dt">1.60 s</span>
+              </label>
+              <input type="range" id="slider-s2-dt" min="0.05" max="2.2" step="0.05" value="1.6" oninput="updateSim2()">
+            </div>
+          </div>
+
+          <div class="telemetry-grid">
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Vel. promedio (secante)</span>
+              <span class="telemetry-val val-sky" id="tel-s2-vprom">—</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Vel. instantánea (tangente)</span>
+              <span class="telemetry-val val-brass" id="tel-s2-vinst">—</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Aceleración a(t₁)</span>
+              <span class="telemetry-val val-coral" id="tel-s2-acc">—</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Estado dinámico</span>
+              <span class="telemetry-val val-mint" id="tel-s2-state">—</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN 3: MRU Y MRUA
+         ========================================================= -->
+    <section id="sec-mru-mrua" class="chapter reveal">
+      <div class="chapter-head">
+        <span class="coord-label">03 · Regímenes con aceleración nula o constante</span>
+        <h2 class="section-title">Movimiento rectilíneo uniforme y <em>uniformemente acelerado</em></h2>
+      </div>
+
+      <div class="card-grid">
+        <div class="formula-card sky">
+          <span class="coord-label">Movimiento Rectilíneo Uniforme (MRU)</span>
+          <div class="formula-math">$$a = 0 \implies v = v_0 = \text{cte} \qquad x(t) = x_0 + v_0 t$$</div>
+          <p class="muted">Válida exclusivamente cuando la velocidad permanece constante. La gráfica $x\text{-}t$ es una línea recta cuya pendiente es $v_0$.</p>
+        </div>
+        <div class="formula-card">
+          <span class="coord-label">Uniformemente Acelerado (MRUA)</span>
+          <div class="formula-math">$$a = \text{cte} \implies \begin{cases} v = v_0 + at \\ x = x_0 + v_0 t + \tfrac{1}{2}at^2 \\ v^2 = v_0^2 + 2a(x - x_0) \end{cases}$$</div>
+          <p class="muted">Al integrar $dv = a\,dt$ y $dx = v\,dt$ con aceleración constante, $v(t)$ es lineal y $x(t)$ es parabólica.</p>
+        </div>
+        <div class="formula-card mint">
+          <span class="coord-label">Lectura geométrica e integral</span>
+          <div class="formula-math">$$\Delta v = \int_{t_1}^{t_2} a\,dt \qquad \Delta x = \int_{t_1}^{t_2} v\,dt$$</div>
+          <p class="muted">El cambio de velocidad equivale al área bajo la curva $a\text{-}t$; el desplazamiento neto equivale al área neta bajo la curva $v\text{-}t$.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="exercise-header">
+          <span class="coord-label">Laboratorio 03 · Pista cinemática y tríada gráfica (x-t, v-t, a-t)</span>
+          <div class="btn-row">
+            <button type="button" onclick="applySim3Preset('mru')">MRU (a = 0)</button>
+            <button type="button" onclick="applySim3Preset('frenado')">Frenado (v₀ &gt; 0, a &lt; 0)</button>
+            <button type="button" onclick="applySim3Preset('reposo')">Desde reposo</button>
+          </div>
+        </div>
+
+        <div class="split-layout-wide">
+          <div class="prose-col">
+            <div class="controls-row">
+              <div class="control-group">
+                <label class="input-label" for="slider-s3-x0">
+                  <span>Posición inicial x₀</span>
+                  <span class="label-value" id="val-s3-x0">0.0 m</span>
+                </label>
+                <input type="range" id="slider-s3-x0" min="-20" max="20" step="1" value="0" oninput="onSim3Param()">
+              </div>
+              <div class="control-group">
+                <label class="input-label" for="slider-s3-v0">
+                  <span>Velocidad inicial v₀</span>
+                  <span class="label-value" id="val-s3-v0">12.0 m/s</span>
+                </label>
+                <input type="range" id="slider-s3-v0" min="-15" max="15" step="0.5" value="12" oninput="onSim3Param()">
+              </div>
+              <div class="control-group">
+                <label class="input-label" for="slider-s3-a">
+                  <span>Aceleración constante a</span>
+                  <span class="label-value" id="val-s3-a">-3.0 m/s²</span>
+                </label>
+                <input type="range" id="slider-s3-a" min="-5" max="5" step="0.25" value="-3" oninput="onSim3Param()">
+              </div>
+            </div>
+
+            <div class="controls-row">
+              <div class="control-group">
+                <label class="input-label" for="slider-s3-t">
+                  <span>Tiempo t (0 a 8 s)</span>
+                  <span class="label-value" id="val-s3-t">4.00 s</span>
+                </label>
+                <input type="range" id="slider-s3-t" min="0" max="8" step="0.05" value="4" oninput="onSim3Time(this.value)">
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn-primary" id="btn-s3-play" onclick="toggleSim3Play()">
+                  <i data-lucide="play" aria-hidden="true"></i> Animar
+                </button>
+                <button type="button" onclick="resetSim3()">
+                  <i data-lucide="rotate-ccw" aria-hidden="true"></i> t = 0
+                </button>
+              </div>
+            </div>
+
+            <div class="telemetry-grid">
+              <div class="telemetry-cell">
+                <span class="telemetry-label">x(t)</span>
+                <span class="telemetry-val val-brass" id="tel-s3-x">—</span>
+              </div>
+              <div class="telemetry-cell">
+                <span class="telemetry-label">v(t)</span>
+                <span class="telemetry-val val-sky" id="tel-s3-v">—</span>
+              </div>
+              <div class="telemetry-cell">
+                <span class="telemetry-label">a(t)</span>
+                <span class="telemetry-val val-coral" id="tel-s3-a">—</span>
+              </div>
+              <div class="telemetry-cell">
+                <span class="telemetry-label">Área bajo v-t (Δx)</span>
+                <span class="telemetry-val val-mint" id="tel-s3-area">—</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="observation-well">
+            <canvas id="canvas-sim3-track" style="width: 100%; min-height: 92px; height: 96px; display: block;" aria-label="Pista rectilínea de partícula"></canvas>
+            <div class="triple-charts">
+              <canvas id="canvas-sim3-charts" style="width: 100%; min-height: 290px; height: 300px; display: block;" aria-label="Gráficas sincronizadas de posición, velocidad y aceleración"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN 4: ACELERACIÓN VARIABLE
+         ========================================================= -->
+    <section id="sec-aceleracion-variable" class="chapter reveal">
+      <div class="chapter-head">
+        <span class="coord-label">04 · Integración general del movimiento</span>
+        <h2 class="section-title">Aceleración variable: cuando las fórmulas del MRUA <em>dejan de aplicarse</em></h2>
+      </div>
+
+      <div class="split-layout">
+        <div class="prose-col">
+          <p>
+            En la práctica de ingeniería —un cohete que consume combustible, una masa acoplada a un resorte o un cuerpo frenado por un fluido— la aceleración no es constante. Si se emplean las fórmulas del MRUA en estos casos, el resultado es erróneo: es obligatorio regresar a las ecuaciones diferenciales fundamentales e integrar según la variable de la que dependa $a$.
+          </p>
+
+          <div class="data-table-wrap">
+            <table class="atlas-table">
+              <thead>
+                <tr>
+                  <th>Tipo de relación</th>
+                  <th>Ecuación separable</th>
+                  <th>Integración</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Caso 1:</strong> $a = f(t)$</td>
+                  <td>$dv = f(t)\,dt$</td>
+                  <td>$v(t) = v_0 + \int_0^t f(t)\,dt$</td>
+                </tr>
+                <tr>
+                  <td><strong>Caso 2:</strong> $a = f(x)$</td>
+                  <td>$v\,dv = f(x)\,dx$</td>
+                  <td>$\tfrac{1}{2}(v^2 - v_0^2) = \int_{x_0}^x f(x)\,dx$</td>
+                </tr>
+                <tr>
+                  <td><strong>Caso 3:</strong> $a = f(v)$</td>
+                  <td>$dt = \dfrac{dv}{f(v)}$</td>
+                  <td>$t = \int_{v_0}^v \dfrac{dv}{f(v)}$, $x - x_0 = \int_{v_0}^v \dfrac{v\,dv}{f(v)}$</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="muted" id="s4-model-desc">
+            Modelo activo: aceleración lineal decreciente $a(t) = 2 - 0.5t$. Al integrar una vez se obtiene una velocidad parabólica y, al integrar dos veces, una posición cúbica.
+          </p>
+        </div>
+
+        <div class="panel">
+          <div class="exercise-header">
+            <span class="coord-label">Laboratorio 04 · Tres leyes de aceleración variable</span>
+            <div class="btn-row">
+              <button type="button" id="btn-s4-at" class="btn-active" onclick="setSim4Model('at')">a = f(t)</button>
+              <button type="button" id="btn-s4-ax" onclick="setSim4Model('ax')">a = f(x)</button>
+              <button type="button" id="btn-s4-av" onclick="setSim4Model('av')">a = f(v)</button>
+            </div>
+          </div>
+
+          <div class="observation-well">
+            <canvas id="canvas-sim4" class="canvas-stage-tall" aria-label="Comparación entre aceleración variable y MRUA equivalente"></canvas>
+            <div class="legend-inline">
+              <span class="legend-item"><span class="swatch swatch-coral"></span>Aceleración $a(t)$</span>
+              <span class="legend-item"><span class="swatch swatch-sky"></span>Velocidad $v(t)$</span>
+              <span class="legend-item"><span class="swatch swatch-brass"></span>Posición $x(t)$</span>
+            </div>
+          </div>
+
+          <div class="controls-row">
+            <div class="control-group">
+              <label class="input-label" for="slider-s4-t">
+                <span>Evaluar en instante t</span>
+                <span class="label-value" id="val-s4-t">3.00 s</span>
+              </label>
+              <input type="range" id="slider-s4-t" min="0" max="8" step="0.05" value="3" oninput="updateSim4()">
+            </div>
+          </div>
+
+          <div class="telemetry-grid">
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Ley diferencial</span>
+              <span class="telemetry-val val-coral" id="tel-s4-law">a = 2 − 0.5t</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">a(t)</span>
+              <span class="telemetry-val val-coral" id="tel-s4-a">—</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">v(t)</span>
+              <span class="telemetry-val val-sky" id="tel-s4-v">—</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">x(t)</span>
+              <span class="telemetry-val val-brass" id="tel-s4-x">—</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN 5: CAÍDA LIBRE
+         ========================================================= -->
+    <section id="sec-caida-libre" class="chapter reveal">
+      <div class="chapter-head">
+        <span class="coord-label">05 · Gravedad constante cerca de la superficie</span>
+        <h2 class="section-title">Caída libre: espaciado cuadrático y <em>velocidad nula con aceleración activa</em></h2>
+      </div>
+
+      <div class="split-layout">
+        <div class="prose-col">
+          <p>
+            Todo cuerpo que se mueve únicamente bajo la acción de la gravedad —despreciando la resistencia del aire y para alturas pequeñas comparadas con el radio terrestre— experimenta un movimiento rectilíneo uniformemente acelerado con aceleración constante dirigida hacia abajo: $g = 9.81\,\text{m/s}^2$ ($32.2\,\text{ft/s}^2$). En el vacío, una manzana y una pluma soltadas desde el reposo caen exactamente al mismo ritmo, independientemente de su masa.
+          </p>
+
+          <div class="formula-card coral">
+            <span class="coord-label">Ecuaciones con eje +y hacia arriba (a_y = −g)</span>
+            <div class="formula-math">$$v_y = v_{0y} - gt \qquad y = y_0 + v_{0y}t - \tfrac{1}{2}gt^2 \qquad v_y^2 = v_{0y}^2 - 2g(y - y_0)$$</div>
+          </div>
+
+          <p>
+            Cuando un objeto se lanza verticalmente hacia arriba ($v_{0y} &gt; 0$), su velocidad disminuye $9.81\,\text{m/s}$ cada segundo hasta anularse instantáneamente en el vértice ($v_y = 0$). En ese instante exacto la aceleración sigue siendo $a_y = -9.81\,\text{m/s}^2$: si fuera cero, el objeto quedaría suspendido en el aire.
+          </p>
+        </div>
+
+        <div class="panel">
+          <div class="exercise-header">
+            <span class="coord-label">Laboratorio 05 · Cámara estroboscópica (destellos cada 0.30 s)</span>
+            <div class="btn-row">
+              <button type="button" id="btn-s5-earth" class="btn-active" onclick="setSim5Gravity(9.81, 'earth')">Tierra (9.81 m/s²)</button>
+              <button type="button" id="btn-s5-moon" onclick="setSim5Gravity(1.62, 'moon')">Luna (1.62 m/s²)</button>
+            </div>
+          </div>
+
+          <div class="observation-well">
+            <canvas id="canvas-sim5" class="canvas-stage" aria-label="Simulador estroboscópico de caída libre y lanzamiento vertical"></canvas>
+          </div>
+
+          <div class="controls-row">
+            <div class="control-group">
+              <label class="input-label" for="slider-s5-y0">
+                <span>Altura inicial y₀</span>
+                <span class="label-value" id="val-s5-y0">20 m</span>
+              </label>
+              <input type="range" id="slider-s5-y0" min="0" max="40" step="1" value="20" oninput="onSim5Param()">
+            </div>
+            <div class="control-group">
+              <label class="input-label" for="slider-s5-v0">
+                <span>Velocidad inicial v₀y</span>
+                <span class="label-value" id="val-s5-v0">10 m/s</span>
+              </label>
+              <input type="range" id="slider-s5-v0" min="-12" max="20" step="1" value="10" oninput="onSim5Param()">
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn-primary" id="btn-s5-play" onclick="toggleSim5Play()">
+                <i data-lucide="play" aria-hidden="true"></i> Soltar / Lanzar
+              </button>
+              <button type="button" onclick="resetSim5()">
+                <i data-lucide="rotate-ccw" aria-hidden="true"></i> Reiniciar
+              </button>
+            </div>
+          </div>
+
+          <div class="telemetry-grid">
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Altura actual y(t)</span>
+              <span class="telemetry-val val-brass" id="tel-s5-y">—</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Velocidad v_y(t)</span>
+              <span class="telemetry-val val-sky" id="tel-s5-v">—</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Altura máxima y_máx</span>
+              <span class="telemetry-val val-mint" id="tel-s5-ymax">—</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Impacto en suelo (t / v)</span>
+              <span class="telemetry-val val-coral" id="tel-s5-impact">—</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN 6: TIRO PARABÓLICO
+         ========================================================= -->
+    <section id="sec-tiro-parabolico" class="chapter reveal">
+      <div class="chapter-head">
+        <span class="coord-label">06 · Movimiento en el plano bajo gravedad</span>
+        <h2 class="section-title">Tiro parabólico: <em>dos movimientos rectilíneos independientes</em> en simultáneo</h2>
+      </div>
+
+      <div class="split-layout">
+        <div class="prose-col">
+          <p>
+            Si se desprecia la resistencia del aire, un proyectil lanzado con rapidez $v_0$ y ángulo $\theta_0$ permanece en el plano vertical $xy$ sometido exclusivamente a su peso. Su movimiento complejo se descompone en dos movimientos rectilíneos que transcurren al mismo tiempo sin interferirse entre sí:
+          </p>
+
+          <div class="formula-card sky">
+            <span class="coord-label">Componente horizontal (MRU)</span>
+            <div class="formula-math">$$a_x = 0 \qquad v_x = v_0 \cos\theta_0 = \text{cte} \qquad x = (v_0 \cos\theta_0)t$$</div>
+          </div>
+
+          <div class="formula-card coral">
+            <span class="coord-label">Componente vertical (Caída libre / MRUA)</span>
+            <div class="formula-math">$$a_y = -g \qquad v_y = v_0 \operatorname{sen}\theta_0 - gt \qquad y = y_0 + (v_0 \operatorname{sen}\theta_0)t - \tfrac{1}{2}gt^2$$</div>
+          </div>
+
+          <div class="formula-card">
+            <span class="coord-label">Ecuación de la trayectoria parabólica</span>
+            <div class="formula-math">$$y(x) = y_0 + (\tan\theta_0)\,x - \frac{g}{2v_0^2\cos^2\theta_0}\,x^2$$</div>
+            <span class="muted">En el vértice ($v_y = 0$), el proyectil no está detenido: conserva $v_x = v_0\cos\theta_0$ y allí el radio de curvatura alcanza su mínimo $\rho_{\text{mín}} = v_x^2 / g$.</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="exercise-header">
+            <span class="coord-label">Laboratorio 06 · Balística y proyecciones ortogonales</span>
+            <div class="btn-row">
+              <button type="button" id="btn-s6-comp" onclick="toggleSim6Complement()">Comparar 90° − θ₀</button>
+            </div>
+          </div>
+
+          <div class="observation-well">
+            <canvas id="canvas-sim6" class="canvas-stage-tall" aria-label="Simulador de tiro parabólico con descomposición vectorial"></canvas>
+            <div class="legend-inline">
+              <span class="legend-item"><span class="swatch swatch-brass"></span>Trayectoria principal</span>
+              <span class="legend-item"><span class="swatch swatch-sky"></span>Velocidad $\vec{v}$ y sombra $X$ (MRU)</span>
+              <span class="legend-item"><span class="swatch swatch-coral"></span>Gravedad $\vec{g}$ y sombra $Y$ (MRUA)</span>
+            </div>
+          </div>
+
+          <div class="controls-row">
+            <div class="control-group">
+              <label class="input-label" for="slider-s6-v0">
+                <span>Rapidez inicial v₀</span>
+                <span class="label-value" id="val-s6-v0">32 m/s</span>
+              </label>
+              <input type="range" id="slider-s6-v0" min="15" max="55" step="1" value="32" oninput="onSim6Param()">
+            </div>
+            <div class="control-group">
+              <label class="input-label" for="slider-s6-ang">
+                <span>Ángulo θ₀</span>
+                <span class="label-value" id="val-s6-ang">40°</span>
+              </label>
+              <input type="range" id="slider-s6-ang" min="10" max="80" step="1" value="40" oninput="onSim6Param()">
+            </div>
+            <div class="control-group">
+              <label class="input-label" for="slider-s6-y0">
+                <span>Altura y₀</span>
+                <span class="label-value" id="val-s6-y0">0 m</span>
+              </label>
+              <input type="range" id="slider-s6-y0" min="0" max="35" step="1" value="0" oninput="onSim6Param()">
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn-primary" id="btn-s6-play" onclick="toggleSim6Play()">
+                <i data-lucide="play" aria-hidden="true"></i> Lanzar
+              </button>
+              <button type="button" onclick="resetSim6()">
+                <i data-lucide="rotate-ccw" aria-hidden="true"></i> Reiniciar
+              </button>
+            </div>
+          </div>
+
+          <div class="telemetry-grid">
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Alcance horizontal R</span>
+              <span class="telemetry-val val-brass" id="tel-s6-range">—</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Altura máxima h_máx</span>
+              <span class="telemetry-val val-mint" id="tel-s6-hmax">—</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Tiempo de vuelo</span>
+              <span class="telemetry-val val-sky" id="tel-s6-tflight">—</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">ρ_mín en vértice</span>
+              <span class="telemetry-val val-coral" id="tel-s6-rho">—</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN 7: MOVIMIENTO CIRCULAR UNIFORME
+         ========================================================= -->
+    <section id="sec-mcu" class="chapter reveal">
+      <div class="chapter-head">
+        <span class="coord-label">07 · Coordenadas normal-tangencial y hodógrafa</span>
+        <h2 class="section-title">Movimiento circular uniforme: rapidez constante, <em>aceleración centrípeta no nula</em></h2>
+      </div>
+
+      <div class="split-layout">
+        <div class="prose-col">
+          <p>
+            Aunque una partícula recorra una circunferencia de radio $r$ con rapidez constante $v$, su vector velocidad $\vec{v}$ cambia de dirección en cada instante. Como $\vec{a} = d\vec{v}/dt$, todo cambio en la dirección de la velocidad genera una aceleración perpendicular a la trayectoria dirigida hacia el centro de curvatura: la <strong>aceleración normal o centrípeta</strong>.
+          </p>
+
+          <div class="formula-card mint">
+            <span class="coord-label">Cinemática angular y rapidez tangencial</span>
+            <div class="formula-math">$$\theta(t) = \theta_0 + \omega t \qquad \omega = \frac{2\pi}{T} = 2\pi f \qquad v = \omega r$$</div>
+          </div>
+
+          <div class="formula-card coral">
+            <span class="coord-label">Componentes tangencial y normal en MCU</span>
+            <div class="formula-math">$$a_t = \frac{dv}{dt} = 0 \qquad a_n = \frac{v^2}{r} = \omega^2 r \qquad \vec{a} = a_n\,\hat{e}_n$$</div>
+            <span class="muted">En la hodógrafa (plano de velocidades $v_x\text{–}v_y$), el extremo de $\vec{v}$ describe un círculo de radio $v$ con velocidad angular $\omega$; su derivada temporal apunta perpendicularmente hacia el centro de la órbita.</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="exercise-header">
+            <span class="coord-label">Laboratorio 07 · Órbita circular y hodógrafa simultánea</span>
+            <span class="badge badge-mint">a_t = 0 · a_n = v²/r</span>
+          </div>
+
+          <div class="observation-well">
+            <canvas id="canvas-sim7" class="canvas-stage" aria-label="Simulador de movimiento circular uniforme y su hodógrafa"></canvas>
+            <div class="legend-inline">
+              <span class="legend-item"><span class="swatch swatch-brass"></span>Radio vector $\vec{r}$</span>
+              <span class="legend-item"><span class="swatch swatch-sky"></span>Velocidad tangencial $\vec{v}$</span>
+              <span class="legend-item"><span class="swatch swatch-coral"></span>Aceleración centrípeta $\vec{a}_n$</span>
+            </div>
+          </div>
+
+          <div class="controls-row">
+            <div class="control-group">
+              <label class="input-label" for="slider-s7-r">
+                <span>Radio de curvatura r</span>
+                <span class="label-value" id="val-s7-r">2.5 m</span>
+              </label>
+              <input type="range" id="slider-s7-r" min="1.0" max="4.5" step="0.25" value="2.5" oninput="onSim7Param()">
+            </div>
+            <div class="control-group">
+              <label class="input-label" for="slider-s7-w">
+                <span>Velocidad angular ω</span>
+                <span class="label-value" id="val-s7-w">2.0 rad/s</span>
+              </label>
+              <input type="range" id="slider-s7-w" min="0.5" max="4.0" step="0.1" value="2.0" oninput="onSim7Param()">
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn-primary" id="btn-s7-play" onclick="toggleSim7Play()">
+                <i data-lucide="pause" aria-hidden="true"></i> Pausar
+              </button>
+            </div>
+          </div>
+
+          <div class="telemetry-grid">
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Rapidez tangencial v</span>
+              <span class="telemetry-val val-sky" id="tel-s7-v">—</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Acel. centrípeta a_n</span>
+              <span class="telemetry-val val-coral" id="tel-s7-an">—</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Período T = 2π/ω</span>
+              <span class="telemetry-val val-brass" id="tel-s7-T">—</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Frecuencia f = 1/T</span>
+              <span class="telemetry-val val-mint" id="tel-s7-f">—</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN 8: CONTENIDOS PRÁCTICOS (RESUELTOS + TALLER)
+         ========================================================= -->
+    <section id="sec-practica" class="chapter reveal">
+      <div class="chapter-head">
+        <span class="coord-label">08 · Contenidos prácticos</span>
+        <h2 class="section-title">Problemas modelo resueltos y <em>taller de verificación</em></h2>
+        <p class="muted">
+          Revisa primero el método paso a paso en dos problemas clásicos de cinemática y luego comprueba tu dominio en los seis ejercicios del taller práctico. Tu avance queda guardado automáticamente.
+        </p>
+      </div>
+
+      <div class="prose-col" style="max-width: none;">
+        <details class="solved-box" open>
+          <summary>
+            <span>Ejemplo resuelto A · Movimiento 1D con velocidad variable (Beer 11.3 adaptado)</span>
+            <span class="badge badge-brass">Ver desarrollo</span>
+          </summary>
+          <div class="solved-body">
+            <p>
+              <strong>Enunciado:</strong> El movimiento de una partícula está definido por $x = \frac{5}{3}t^3 - \frac{5}{2}t^2 - 30t + 8$, donde $x$ se expresa en pies ($\text{ft}$) y $t$ en segundos ($\text{s}$). Determine el tiempo, la posición y la aceleración cuando $v = 0$.
+            </p>
+            <div class="formula-card sky">
+              <span class="coord-label">Paso 1 · Derivar x(t) para obtener v(t) y a(t)</span>
+              <div class="formula-math">$$v(t) = \frac{dx}{dt} = 5t^2 - 5t - 30 \qquad a(t) = \frac{dv}{dt} = 10t - 5$$</div>
+            </div>
+            <div class="formula-card">
+              <span class="coord-label">Paso 2 · Igualar v(t) = 0 y descartar tiempos negativos</span>
+              <div class="formula-math">$$5(t^2 - t - 6) = 5(t - 3)(t + 2) = 0 \implies t = 3\,\text{s} \quad (t \ge 0)$$</div>
+            </div>
+            <div class="formula-card mint">
+              <span class="coord-label">Paso 3 · Evaluar posición y aceleración en t = 3 s</span>
+              <div class="formula-math">$$x(3) = \tfrac{5}{3}(27) - \tfrac{5}{2}(9) - 30(3) + 8 = 45 - 22.5 - 90 + 8 = -59.5\,\text{ft}$$
+              $$a(3) = 10(3) - 5 = +25\,\text{ft/s}^2$$</div>
+            </div>
+          </div>
+        </details>
+
+        <details class="solved-box">
+          <summary>
+            <span>Ejemplo resuelto B · Tiro parabólico desde un acantilado (Beer Cap. 11)</span>
+            <span class="badge">Ver desarrollo</span>
+          </summary>
+          <div class="solved-body">
+            <p>
+              <strong>Enunciado:</strong> Un proyectil se dispara desde una altura de $150\,\text{m}$ sobre el suelo con una rapidez inicial $v_0 = 180\,\text{m/s}$ formando $30^\circ$ por encima de la horizontal ($g = 9.81\,\text{m/s}^2$). Determine la distancia horizontal $x$ al impactar el suelo y la elevación máxima sobre el suelo.
+            </p>
+            <div class="formula-card sky">
+              <span class="coord-label">Paso 1 · Descomponer la velocidad inicial (origen en el cañón)</span>
+              <div class="formula-math">$$(v_x)_0 = 180\cos 30^\circ = 155.9\,\text{m/s} \qquad (v_y)_0 = 180\operatorname{sen} 30^\circ = +90.0\,\text{m/s}$$</div>
+            </div>
+            <div class="formula-card">
+              <span class="coord-label">Paso 2 · Tiempo de vuelo y alcance horizontal (y = −150 m)</span>
+              <div class="formula-math">$$-150 = 90t - 4.905t^2 \implies t^2 - 18.35t - 30.58 = 0 \implies t = 19.89\,\text{s}$$
+              $$x = 155.9(19.89) \approx 3100\,\text{m}$$</div>
+            </div>
+            <div class="formula-card mint">
+              <span class="coord-label">Paso 3 · Elevación máxima sobre el suelo (v_y = 0)</span>
+              <div class="formula-math">$$0 = 90^2 - 2(9.81)y_{\text{sub}} \implies y_{\text{sub}} = 413\,\text{m} \implies H_{\text{suelo}} = 150 + 413 = 563\,\text{m}$$</div>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="panel">
+        <div class="exercise-header">
+          <div style="display: grid; gap: var(--space-xs);">
+            <span class="coord-label">Evaluación práctica · 6 ejercicios verificables</span>
+            <span class="telemetry-val val-brass" id="quiz-score-label">0 / 6 completados</span>
+          </div>
+          <div class="btn-row">
+            <button type="button" id="btn-reset-quiz" onclick="handleResetQuiz(this)">
+              <i data-lucide="rotate-ccw" aria-hidden="true"></i> Reiniciar progreso
+            </button>
+          </div>
+        </div>
+        <div class="progress-bar-track" aria-label="Progreso del taller práctico">
+          <div class="progress-bar-fill" id="quiz-progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="practice-grid" id="practice-grid"></div>
+    </section>
+
+  </main>
+
+  <footer class="atlas-footer">
+    <span class="coord-label">Referencias bibliográficas y fuentes del cuaderno</span>
+    <p class="muted" style="max-width: 78ch;">
+      Fundamentación teórica y problemas modelo basados en <em>Mecánica Vectorial para Ingenieros: Dinámica</em> (9.ª ed., Ferdinand P. Beer, E. Russell Johnston Jr. y Phillip J. Cornwell — Cap. 11 Cinemática de partículas) e <em>Ingeniería Mecánica: Dinámica</em> (14.ª ed., R. C. Hibbeler — Cap. 12 Cinemática de una partícula), complementados con principios del movimiento unidimensional y caída libre de texto universitario de física clásica.
+    </p>
+  </footer>
+
+  <api-shim></api-shim>
+  <script>
+    /* ================================================================
+       THEME TOKENS READ FROM :root
+       ================================================================ */
+    const cs = getComputedStyle(document.documentElement);
+    function tok(name) {
+      return cs.getPropertyValue(name).trim();
+    }
+    const THEME = {
+      bg: tok('--background'),
+      surfaceLow: tok('--surface-container-low'),
+      surface: tok('--surface-container'),
+      surfaceHigh: tok('--surface-container-high'),
+      ink: tok('--on-surface'),
+      muted: tok('--on-surface-variant'),
+      outline: tok('--outline'),
+      grid: tok('--outline-variant'),
+      brass: tok('--data-1'),
+      sky: tok('--data-2'),
+      mint: tok('--data-3'),
+      coral: tok('--data-4'),
+      context: tok('--data-context'),
+      fontLabel: tok('--font-label'),
+      fontBody: tok('--font-body')
+    };
+
+    /* ================================================================
+       CANVAS DPR HELPER
+       ================================================================ */
+    function setupCanvas(canvas) {
+      if (!canvas) return null;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas.getBoundingClientRect();
+      const w = Math.max(300, Math.round(rect.width));
+      const h = Math.max(90, Math.round(rect.height));
+      if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx: ctx, w: w, h: h };
+    }
+
+    function drawArrow(ctx, x1, y1, x2, y2, color, width, headSize) {
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const len = Math.hypot(dx, dy);
+      if (len < 1.5) return;
+      const hs = headSize || 8;
+      const ang = Math.atan2(dy, dx);
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = width || 2;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - hs * Math.cos(ang - Math.PI / 6), y2 - hs * Math.sin(ang - Math.PI / 6));
+      ctx.lineTo(x2 - hs * Math.cos(ang + Math.PI / 6), y2 - hs * Math.sin(ang + Math.PI / 6));
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    /* ================================================================
+       SIMULADOR 1: ESPACIO-TIEMPO 1D Y 2D
+       ================================================================ */
+    const sim1 = { mode: '1d', t: 0, playing: false, raf: 0, lastTs: 0 };
+
+    function evalSim1_1D(t) {
+      if (t <= 4) {
+        return { x: 2 * t, dist: 2 * t, v: 2 };
+      } else if (t <= 6) {
+        return { x: 8, dist: 8, v: 0 };
+      } else {
+        const dt = t - 6;
+        return { x: 8 - 3 * dt, dist: 8 + 3 * dt, v: -3 };
+      }
+    }
+
+    function evalSim1_2D(t) {
+      const x = 1.25 * t - 0.04 * t * t;
+      const y = 3.8 * Math.sin(0.48 * t);
+      return { x: x, y: y };
+    }
+
+    function arcLength2D(tEnd) {
+      const steps = 120;
+      const dt = tEnd / steps;
+      let total = 0;
+      let prev = evalSim1_2D(0);
+      for (let i = 1; i <= steps; i++) {
+        const cur = evalSim1_2D(i * dt);
+        total += Math.hypot(cur.x - prev.x, cur.y - prev.y);
+        prev = cur;
+      }
+      return total;
+    }
+
+    function drawSim1() {
+      const canvas = document.getElementById('canvas-sim1');
+      const info = setupCanvas(canvas);
+      if (!info) return;
+      const ctx = info.ctx, w = info.w, h = info.h;
+      ctx.clearRect(0, 0, w, h);
+
+      const t = sim1.t;
+      const valEl = document.getElementById('val-s1-t');
+      if (valEl) valEl.textContent = t.toFixed(2) + ' s';
+
+      if (sim1.mode === '1d') {
+        const padX = 48;
+        const axisY = h * 0.56;
+        const minX = -6, maxX = 10;
+        const mapX = (x) => padX + ((x - minX) / (maxX - minX)) * (w - 2 * padX);
+
+        // Grid ticks
+        ctx.strokeStyle = THEME.grid;
+        ctx.lineWidth = 1;
+        ctx.font = '11px ' + THEME.fontLabel;
+        ctx.textAlign = 'center';
+        for (let gx = -6; gx <= 10; gx += 2) {
+          const px = mapX(gx);
+          ctx.beginPath();
+          ctx.moveTo(px, axisY - 10);
+          ctx.lineTo(px, axisY + 10);
+          ctx.stroke();
+          ctx.fillStyle = gx === 0 ? THEME.mint : THEME.muted;
+          ctx.fillText(gx + ' m', px, axisY + 26);
+        }
+
+        // Main axis
+        ctx.strokeStyle = THEME.outline;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(padX - 14, axisY);
+        ctx.lineTo(w - padX + 14, axisY);
+        ctx.stroke();
+
+        // Origin marker
+        const ox = mapX(0);
+        ctx.fillStyle = THEME.mint;
+        ctx.fillText('O', ox, axisY - 18);
+
+        // Breadcrumb trajectory offset slightly above axis to show ida y vuelta
+        const st = evalSim1_1D(t);
+        const curPx = mapX(st.x);
+        ctx.strokeStyle = THEME.brass;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        if (t <= 4) {
+          ctx.moveTo(ox, axisY - 34);
+          ctx.lineTo(curPx, axisY - 34);
+        } else {
+          const turnPx = mapX(8);
+          ctx.moveTo(ox, axisY - 34);
+          ctx.lineTo(turnPx, axisY - 34);
+          if (t > 6) {
+            ctx.lineTo(turnPx, axisY - 52);
+            ctx.lineTo(curPx, axisY - 52);
+          }
+        }
+        ctx.stroke();
+        ctx.fillStyle = THEME.brass;
+        ctx.textAlign = 'left';
+        ctx.fillText('Trayecto recorrido s_T', padX, 28);
+
+        // Net displacement arrow from origin to x(t)
+        if (Math.abs(st.x) > 0.05) {
+          drawArrow(ctx, ox, axisY + 52, curPx, axisY + 52, THEME.sky, 2.5, 8);
+          ctx.fillStyle = THEME.sky;
+          ctx.textAlign = 'center';
+          ctx.fillText('Δx = ' + st.x.toFixed(2) + ' m', (ox + curPx) / 2, axisY + 72);
+        }
+
+        // Particle dot
+        ctx.fillStyle = THEME.brass;
+        ctx.beginPath();
+        ctx.arc(curPx, axisY, 7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = THEME.bg;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Update telemetry
+        const posEl = document.getElementById('tel-s1-pos');
+        const dispEl = document.getElementById('tel-s1-disp');
+        const distEl = document.getElementById('tel-s1-dist');
+        const ratioEl = document.getElementById('tel-s1-ratio');
+        if (posEl) posEl.textContent = st.x.toFixed(2) + ' m';
+        if (dispEl) dispEl.textContent = (st.x >= 0 ? '+' : '') + st.x.toFixed(2) + ' m';
+        if (distEl) distEl.textContent = st.dist.toFixed(2) + ' m';
+        if (ratioEl) {
+          if (t > 0.05) {
+            const vProm = st.x / t;
+            const rapProm = st.dist / t;
+            ratioEl.textContent = rapProm.toFixed(2) + ' / ' + vProm.toFixed(2) + ' m/s';
+          } else {
+            ratioEl.textContent = '0.00 / 0.00 m/s';
+          }
+        }
+      } else {
+        // 2D plane trajectory
+        const pad = 42;
+        const ox = pad + 18;
+        const oy = h * 0.56;
+        const scaleX = (w - 2 * pad - 24) / 10;
+        const scaleY = (h - 2 * pad) / 9;
+
+        // Subtle grid
+        ctx.strokeStyle = THEME.grid;
+        ctx.lineWidth = 1;
+        for (let gx = 0; gx <= 10; gx += 2) {
+          const px = ox + gx * scaleX;
+          ctx.beginPath();
+          ctx.moveTo(px, pad - 10);
+          ctx.lineTo(px, h - pad + 10);
+          ctx.stroke();
+        }
+        for (let gy = -4; gy <= 4; gy += 2) {
+          const py = oy - gy * scaleY;
+          ctx.beginPath();
+          ctx.moveTo(ox - 10, py);
+          ctx.lineTo(w - pad, py);
+          ctx.stroke();
+        }
+
+        // Axes
+        drawArrow(ctx, ox, oy, w - pad + 6, oy, THEME.outline, 1.5, 6);
+        drawArrow(ctx, ox, h - pad + 8, ox, pad - 12, THEME.outline, 1.5, 6);
+        ctx.fillStyle = THEME.muted;
+        ctx.font = '11px ' + THEME.fontLabel;
+        ctx.fillText('x (m)', w - pad - 22, oy + 16);
+        ctx.fillText('y (m)', ox + 8, pad - 4);
+
+        // Full ghost path
+        ctx.strokeStyle = THEME.context;
+        ctx.setLineDash([4, 4]);
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        for (let i = 0; i <= 100; i++) {
+          const pt = evalSim1_2D((i / 100) * 10);
+          const px = ox + pt.x * scaleX;
+          const py = oy - pt.y * scaleY;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Traveled path up to t
+        ctx.strokeStyle = THEME.brass;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        const steps = 80;
+        for (let i = 0; i <= steps; i++) {
+          const pt = evalSim1_2D((i / steps) * t);
+          const px = ox + pt.x * scaleX;
+          const py = oy - pt.y * scaleY;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        const cur = evalSim1_2D(t);
+        const curPx = ox + cur.x * scaleX;
+        const curPy = oy - cur.y * scaleY;
+
+        // Position vector r(t)
+        if (t > 0.05) {
+          drawArrow(ctx, ox, oy, curPx, curPy, THEME.mint, 1.8, 7);
+          // Displacement vector from r(0)=(0,0) coincides here, let's label r(t) and Δr
+          drawArrow(ctx, ox, oy, curPx, curPy, THEME.sky, 2.2, 8);
+        }
+
+        // Particle
+        ctx.fillStyle = THEME.brass;
+        ctx.beginPath();
+        ctx.arc(curPx, curPy, 7, 0, Math.PI * 2);
+        ctx.fill();
+
+        const dispMag = Math.hypot(cur.x, cur.y);
+        const dist = arcLength2D(t);
+
+        const posEl = document.getElementById('tel-s1-pos');
+        const dispEl = document.getElementById('tel-s1-disp');
+        const distEl = document.getElementById('tel-s1-dist');
+        const ratioEl = document.getElementById('tel-s1-ratio');
+        if (posEl) posEl.textContent = '(' + cur.x.toFixed(1) + ', ' + cur.y.toFixed(1) + ') m';
+        if (dispEl) dispEl.textContent = dispMag.toFixed(2) + ' m';
+        if (distEl) distEl.textContent = dist.toFixed(2) + ' m';
+        if (ratioEl) {
+          if (t > 0.05) {
+            ratioEl.textContent = (dist / t).toFixed(2) + ' / ' + (dispMag / t).toFixed(2) + ' m/s';
+          } else {
+            ratioEl.textContent = '0.00 / 0.00 m/s';
+          }
+        }
+      }
+    }
+
+    function setSim1Mode(mode) {
+      sim1.mode = mode;
+      const b1 = document.getElementById('btn-s1-1d');
+      const b2 = document.getElementById('btn-s1-2d');
+      if (b1) b1.classList.toggle('btn-active', mode === '1d');
+      if (b2) b2.classList.toggle('btn-active', mode === '2d');
+      drawSim1();
+    }
+
+    function onSim1Time(val) {
+      sim1.t = parseFloat(val);
+      drawSim1();
+    }
+
+    function resetSim1() {
+      sim1.playing = false;
+      cancelAnimationFrame(sim1.raf);
+      sim1.t = 0;
+      const sl = document.getElementById('slider-s1-t');
+      if (sl) sl.value = '0';
+      const btn = document.getElementById('btn-s1-play');
+      if (btn) btn.innerHTML = `<i data-lucide="play" aria-hidden="true"></i> Animar`;
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+      drawSim1();
+    }
+
+    function toggleSim1Play() {
+      sim1.playing = !sim1.playing;
+      const btn = document.getElementById('btn-s1-play');
+      if (btn) {
+        btn.innerHTML = sim1.playing
+          ? `<i data-lucide="pause" aria-hidden="true"></i> Pausar`
+          : `<i data-lucide="play" aria-hidden="true"></i> Animar`;
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+      }
+      if (sim1.playing) {
+        if (sim1.t >= 9.95) sim1.t = 0;
+        sim1.lastTs = performance.now();
+        cancelAnimationFrame(sim1.raf);
+        sim1.raf = requestAnimationFrame(stepSim1);
+      } else {
+        cancelAnimationFrame(sim1.raf);
+      }
+    }
+
+    function stepSim1(ts) {
+      if (!sim1.playing) return;
+      const dt = Math.min(0.05, (ts - sim1.lastTs) / 1000);
+      sim1.lastTs = ts;
+      sim1.t = Math.min(10, sim1.t + dt);
+      const sl = document.getElementById('slider-s1-t');
+      if (sl) sl.value = sim1.t.toFixed(2);
+      drawSim1();
+      if (sim1.t < 10) {
+        sim1.raf = requestAnimationFrame(stepSim1);
+      } else {
+        sim1.playing = false;
+        const btn = document.getElementById('btn-s1-play');
+        if (btn) {
+          btn.innerHTML = `<i data-lucide="play" aria-hidden="true"></i> Animar`;
+          if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+      }
+    }
+
+    /* ================================================================
+       SIMULADOR 2: SECANTE VS TANGENTE (SVG)
+       ================================================================ */
+    function sim2X(t) { return 0.5 * t * t * t - 3 * t * t + 4.5 * t + 2; }
+    function sim2V(t) { return 1.5 * t * t - 6 * t + 4.5; }
+    function sim2A(t) { return 3 * t - 6; }
+
+    function updateSim2() {
+      const sT1 = document.getElementById('slider-s2-t1');
+      const sDt = document.getElementById('slider-s2-dt');
+      const svg = document.getElementById('svg-sim2');
+      if (!sT1 || !sDt || !svg) return;
+
+      const t1 = parseFloat(sT1.value);
+      const dt = parseFloat(sDt.value);
+      const t2 = Math.min(5.0, t1 + dt);
+      const realDt = t2 - t1;
+
+      const l1 = document.getElementById('val-s2-t1');
+      const l2 = document.getElementById('val-s2-dt');
+      if (l1) l1.textContent = t1.toFixed(2) + ' s';
+      if (l2) l2.textContent = realDt.toFixed(2) + ' s';
+
+      const x1 = sim2X(t1);
+      const x2 = sim2X(t2);
+      const vProm = (x2 - x1) / realDt;
+      const vInst = sim2V(t1);
+      const acc = sim2A(t1);
+
+      const W = 640, H = 330;
+      const padL = 56, padR = 26, padT = 24, padB = 40;
+      const minT = 0, maxT = 5.0;
+      const minX = -2, maxX = 12;
+      const mapT = (t) => padL + ((t - minT) / (maxT - minT)) * (W - padL - padR);
+      const mapY = (x) => H - padB - ((x - minX) / (maxX - minX)) * (H - padT - padB);
+
+      let parts = [];
+      // Gridlines
+      for (let gx = 0; gx <= 5; gx += 1) {
+        const px = mapT(gx);
+        parts.push(`<line x1="${px}" y1="${padT}" x2="${px}" y2="${H - padB}" stroke="${THEME.grid}" stroke-width="1" stroke-dasharray="3 3" />`);
+        parts.push(`<text x="${px}" y="${H - padB + 18}" fill="${THEME.muted}" font-family="${THEME.fontLabel}" font-size="11" text-anchor="middle">${gx} s</text>`);
+      }
+      for (let gy = -2; gy <= 12; gy += 2) {
+        const py = mapY(gy);
+        const isZero = gy === 0;
+        parts.push(`<line x1="${padL}" y1="${py}" x2="${W - padR}" y2="${py}" stroke="${isZero ? THEME.outline : THEME.grid}" stroke-width="${isZero ? 1.5 : 1}" stroke-dasharray="${isZero ? 'none' : '3 3'}" />`);
+        parts.push(`<text x="${padL - 8}" y="${py + 4}" fill="${THEME.muted}" font-family="${THEME.fontLabel}" font-size="11" text-anchor="end">${gy}</text>`);
+      }
+
+      // Curve x(t)
+      let d = '';
+      for (let i = 0; i <= 120; i++) {
+        const tt = (i / 120) * 5;
+        const xx = sim2X(tt);
+        d += (i === 0 ? 'M' : 'L') + mapT(tt).toFixed(1) + ',' + mapY(xx).toFixed(1) + ' ';
+      }
+      parts.push(`<path d="${d}" fill="none" stroke="${THEME.mint}" stroke-width="2.5" />`);
+
+      // Secant line extended slightly
+      const p1x = mapT(t1), p1y = mapY(x1);
+      const p2x = mapT(t2), p2y = mapY(x2);
+      const secT0 = Math.max(0, t1 - 0.5);
+      const secT1 = Math.min(5, t2 + 0.5);
+      const secY0 = x1 + vProm * (secT0 - t1);
+      const secY1 = x1 + vProm * (secT1 - t1);
+
+      // Right triangle legs for Δt and Δx
+      parts.push(`<line x1="${p1x}" y1="${p1y}" x2="${p2x}" y2="${p1y}" stroke="${THEME.sky}" stroke-width="1.2" stroke-dasharray="4 3" />`);
+      parts.push(`<line x1="${p2x}" y1="${p1y}" x2="${p2x}" y2="${p2y}" stroke="${THEME.sky}" stroke-width="1.2" stroke-dasharray="4 3" />`);
+      parts.push(`<line x1="${mapT(secT0)}" y1="${mapY(secY0)}" x2="${mapT(secT1)}" y2="${mapY(secY1)}" stroke="${THEME.sky}" stroke-width="2" />`);
+
+      // Tangent line at t1
+      const tanT0 = Math.max(0, t1 - 0.9);
+      const tanT1 = Math.min(5, t1 + 0.9);
+      const tanY0 = x1 + vInst * (tanT0 - t1);
+      const tanY1 = x1 + vInst * (tanT1 - t1);
+      parts.push(`<line x1="${mapT(tanT0)}" y1="${mapY(tanY0)}" x2="${mapT(tanT1)}" y2="${mapY(tanY1)}" stroke="${THEME.brass}" stroke-width="2.5" />`);
+
+      // Points P and Q
+      parts.push(`<circle cx="${p2x}" cy="${p2y}" r="5" fill="${THEME.sky}" stroke="${THEME.bg}" stroke-width="1.5" />`);
+      parts.push(`<circle cx="${p1x}" cy="${p1y}" r="6" fill="${THEME.brass}" stroke="${THEME.bg}" stroke-width="2" />`);
+      parts.push(`<text x="${p1x - 8}" y="${p1y - 12}" fill="${THEME.brass}" font-family="${THEME.fontLabel}" font-size="11" text-anchor="end">P(${t1.toFixed(1)}, ${x1.toFixed(1)})</text>`);
+      if (realDt >= 0.2) {
+        parts.push(`<text x="${p2x + 8}" y="${p2y - 10}" fill="${THEME.sky}" font-family="${THEME.fontLabel}" font-size="11">Q</text>`);
+      }
+
+      svg.innerHTML = parts.join('');
+
+      const elVp = document.getElementById('tel-s2-vprom');
+      const elVi = document.getElementById('tel-s2-vinst');
+      const elAc = document.getElementById('tel-s2-acc');
+      const elSt = document.getElementById('tel-s2-state');
+      if (elVp) elVp.textContent = vProm.toFixed(2) + ' m/s';
+      if (elVi) elVi.textContent = vInst.toFixed(2) + ' m/s';
+      if (elAc) elAc.textContent = acc.toFixed(2) + ' m/s²';
+      if (elSt) {
+        if (Math.abs(vInst) < 0.08) elSt.textContent = 'Reposo instantáneo (v = 0)';
+        else if (vInst * acc > 0) elSt.textContent = 'Acelerando (mismo signo)';
+        else elSt.textContent = 'Desacelerando (signo opuesto)';
+      }
+    }
+
+    /* ================================================================
+       SIMULADOR 3: MRU Y MRUA (PISTA + 3 GRÁFICAS)
+       ================================================================ */
+    const sim3 = { x0: 0, v0: 12, a: -3, t: 4, playing: false, raf: 0, lastTs: 0 };
+
+    function readSim3Params() {
+      const sx0 = document.getElementById('slider-s3-x0');
+      const sv0 = document.getElementById('slider-s3-v0');
+      const sa = document.getElementById('slider-s3-a');
+      if (sx0) sim3.x0 = parseFloat(sx0.value);
+      if (sv0) sim3.v0 = parseFloat(sv0.value);
+      if (sa) sim3.a = parseFloat(sa.value);
+
+      const lx0 = document.getElementById('val-s3-x0');
+      const lv0 = document.getElementById('val-s3-v0');
+      const la = document.getElementById('val-s3-a');
+      if (lx0) lx0.textContent = sim3.x0.toFixed(1) + ' m';
+      if (lv0) lv0.textContent = sim3.v0.toFixed(1) + ' m/s';
+      if (la) la.textContent = sim3.a.toFixed(2) + ' m/s²';
+    }
+
+    function drawSim3() {
+      const t = sim3.t;
+      const vtEl = document.getElementById('val-s3-t');
+      if (vtEl) vtEl.textContent = t.toFixed(2) + ' s';
+
+      const x = sim3.x0 + sim3.v0 * t + 0.5 * sim3.a * t * t;
+      const v = sim3.v0 + sim3.a * t;
+      const dx = x - sim3.x0;
+
+      const elX = document.getElementById('tel-s3-x');
+      const elV = document.getElementById('tel-s3-v');
+      const elA = document.getElementById('tel-s3-a');
+      const elAr = document.getElementById('tel-s3-area');
+      if (elX) elX.textContent = x.toFixed(2) + ' m';
+      if (elV) elV.textContent = v.toFixed(2) + ' m/s';
+      if (elA) elA.textContent = sim3.a.toFixed(2) + ' m/s²';
+      if (elAr) elAr.textContent = (dx >= 0 ? '+' : '') + dx.toFixed(2) + ' m';
+
+      // Track canvas
+      const track = document.getElementById('canvas-sim3-track');
+      const tInfo = setupCanvas(track);
+      if (tInfo) {
+        const ctx = tInfo.ctx, w = tInfo.w, h = tInfo.h;
+        ctx.clearRect(0, 0, w, h);
+
+        // Compute dynamic range across [0,8]
+        let minP = -20, maxP = 60;
+        for (let i = 0; i <= 40; i++) {
+          const tt = (i / 40) * 8;
+          const xx = sim3.x0 + sim3.v0 * tt + 0.5 * sim3.a * tt * tt;
+          if (xx < minP) minP = Math.floor(xx / 10) * 10 - 10;
+          if (xx > maxP) maxP = Math.ceil(xx / 10) * 10 + 10;
+        }
+        const padX = 28;
+        const mapX = (px) => padX + ((px - minP) / (maxP - minP)) * (w - 2 * padX);
+        const midY = h * 0.54;
+
+        ctx.strokeStyle = THEME.outline;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(padX, midY);
+        ctx.lineTo(w - padX, midY);
+        ctx.stroke();
+
+        // Origin tick
+        if (0 >= minP && 0 <= maxP) {
+          const ox = mapX(0);
+          ctx.strokeStyle = THEME.mint;
+          ctx.beginPath();
+          ctx.moveTo(ox, midY - 12);
+          ctx.lineTo(ox, midY + 12);
+          ctx.stroke();
+          ctx.fillStyle = THEME.mint;
+          ctx.font = '10px ' + THEME.fontLabel;
+          ctx.textAlign = 'center';
+          ctx.fillText('O (0 m)', ox, midY + 24);
+        }
+
+        const px = mapX(x);
+        // Velocity vector
+        if (Math.abs(v) > 0.2) {
+          const vLen = Math.max(-60, Math.min(60, v * 2.5));
+          drawArrow(ctx, px, midY - 18, px + vLen, midY - 18, THEME.sky, 2.2, 7);
+          ctx.fillStyle = THEME.sky;
+          ctx.font = '10px ' + THEME.fontLabel;
+          ctx.textAlign = 'center';
+          ctx.fillText('v', px + vLen / 2, midY - 26);
+        }
+        // Acceleration vector
+        if (Math.abs(sim3.a) > 0.05) {
+          const aLen = Math.max(-45, Math.min(45, sim3.a * 7));
+          drawArrow(ctx, px, midY + 18, px + aLen, midY + 18, THEME.coral, 2, 6);
+        }
+
+        ctx.fillStyle = THEME.brass;
+        ctx.beginPath();
+        ctx.arc(px, midY, 6.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Three stacked charts
+      const charts = document.getElementById('canvas-sim3-charts');
+      const cInfo = setupCanvas(charts);
+      if (cInfo) {
+        const ctx = cInfo.ctx, w = cInfo.w, h = cInfo.h;
+        ctx.clearRect(0, 0, w, h);
+        const padL = 48, padR = 16;
+        const panelH = (h - 24) / 3;
+
+        const specs = [
+          {
+            title: 'x(t) [m]',
+            color: THEME.brass,
+            fn: (tt) => sim3.x0 + sim3.v0 * tt + 0.5 * sim3.a * tt * tt,
+            fillZero: false
+          },
+          {
+            title: 'v(t) [m/s] — Área = Δx',
+            color: THEME.sky,
+            fn: (tt) => sim3.v0 + sim3.a * tt,
+            fillZero: true
+          },
+          {
+            title: 'a(t) [m/s²]',
+            color: THEME.coral,
+            fn: () => sim3.a,
+            fillZero: false
+          }
+        ];
+
+        specs.forEach((sp, idx) => {
+          const top = 6 + idx * (panelH + 6);
+          const bot = top + panelH - 12;
+          let yMin = Infinity, yMax = -Infinity;
+          for (let i = 0; i <= 40; i++) {
+            const val = sp.fn((i / 40) * 8);
+            if (val < yMin) yMin = val;
+            if (val > yMax) yMax = val;
+          }
+          if (yMin > 0) yMin = 0;
+          if (yMax < 0) yMax = 0;
+          if (Math.abs(yMax - yMin) < 2) { yMin -= 2; yMax += 2; }
+          const padSpan = (yMax - yMin) * 0.14;
+          yMin -= padSpan;
+          yMax += padSpan;
+
+          const mapT = (tt) => padL + (tt / 8) * (w - padL - padR);
+          const mapY = (vv) => bot - ((vv - yMin) / (yMax - yMin)) * (bot - top);
+
+          // Zero baseline
+          const zy = mapY(0);
+          ctx.strokeStyle = THEME.grid;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(padL, zy);
+          ctx.lineTo(w - padR, zy);
+          ctx.stroke();
+
+          // Shaded area under v(t) up to t
+          if (sp.fillZero && t > 0.02) {
+            ctx.fillStyle = 'rgba(124, 196, 232, 0.16)';
+            ctx.beginPath();
+            ctx.moveTo(mapT(0), zy);
+            for (let i = 0; i <= 40; i++) {
+              const tt = (i / 40) * t;
+              ctx.lineTo(mapT(tt), mapY(sp.fn(tt)));
+            }
+            ctx.lineTo(mapT(t), zy);
+            ctx.closePath();
+            ctx.fill();
+          }
+
+          // Curve
+          ctx.strokeStyle = sp.color;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          for (let i = 0; i <= 60; i++) {
+            const tt = (i / 60) * 8;
+            const px = mapT(tt);
+            const py = mapY(sp.fn(tt));
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+
+          // Cursor
+          const cx = mapT(t);
+          const cy = mapY(sp.fn(t));
+          ctx.strokeStyle = THEME.outline;
+          ctx.setLineDash([2, 3]);
+          ctx.beginPath();
+          ctx.moveTo(cx, top);
+          ctx.lineTo(cx, bot);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.fillStyle = sp.color;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 4, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Label
+          ctx.fillStyle = THEME.muted;
+          ctx.font = '10px ' + THEME.fontLabel;
+          ctx.textAlign = 'left';
+          ctx.fillText(sp.title, padL + 4, top + 10);
+          ctx.textAlign = 'right';
+          ctx.fillText(sp.fn(t).toFixed(1), padL - 6, cy + 3);
+        });
+      }
+    }
+
+    function onSim3Param() {
+      readSim3Params();
+      drawSim3();
+    }
+
+    function onSim3Time(val) {
+      sim3.t = parseFloat(val);
+      drawSim3();
+    }
+
+    function applySim3Preset(name) {
+      const sx0 = document.getElementById('slider-s3-x0');
+      const sv0 = document.getElementById('slider-s3-v0');
+      const sa = document.getElementById('slider-s3-a');
+      if (!sx0 || !sv0 || !sa) return;
+      if (name === 'mru') {
+        sx0.value = '0'; sv0.value = '6'; sa.value = '0';
+      } else if (name === 'frenado') {
+        sx0.value = '0'; sv0.value = '12'; sa.value = '-3';
+      } else {
+        sx0.value = '0'; sv0.value = '0'; sa.value = '2.5';
+      }
+      readSim3Params();
+      drawSim3();
+    }
+
+    function resetSim3() {
+      sim3.playing = false;
+      cancelAnimationFrame(sim3.raf);
+      sim3.t = 0;
+      const sl = document.getElementById('slider-s3-t');
+      if (sl) sl.value = '0';
+      const btn = document.getElementById('btn-s3-play');
+      if (btn) {
+        btn.innerHTML = `<i data-lucide="play" aria-hidden="true"></i> Animar`;
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+      }
+      drawSim3();
+    }
+
+    function toggleSim3Play() {
+      sim3.playing = !sim3.playing;
+      const btn = document.getElementById('btn-s3-play');
+      if (btn) {
+        btn.innerHTML = sim3.playing
+          ? `<i data-lucide="pause" aria-hidden="true"></i> Pausar`
+          : `<i data-lucide="play" aria-hidden="true"></i> Animar`;
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+      }
+      if (sim3.playing) {
+        if (sim3.t >= 7.95) sim3.t = 0;
+        sim3.lastTs = performance.now();
+        cancelAnimationFrame(sim3.raf);
+        sim3.raf = requestAnimationFrame(stepSim3);
+      } else {
+        cancelAnimationFrame(sim3.raf);
+      }
+    }
+
+    function stepSim3(ts) {
+      if (!sim3.playing) return;
+      const dt = Math.min(0.05, (ts - sim3.lastTs) / 1000);
+      sim3.lastTs = ts;
+      sim3.t = Math.min(8, sim3.t + dt);
+      const sl = document.getElementById('slider-s3-t');
+      if (sl) sl.value = sim3.t.toFixed(2);
+      drawSim3();
+      if (sim3.t < 8) {
+        sim3.raf = requestAnimationFrame(stepSim3);
+      } else {
+        sim3.playing = false;
+        const btn = document.getElementById('btn-s3-play');
+        if (btn) {
+          btn.innerHTML = `<i data-lucide="play" aria-hidden="true"></i> Animar`;
+          if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+      }
+    }
+
+    /* ================================================================
+       SIMULADOR 4: ACELERACIÓN VARIABLE a(t), a(x), a(v)
+       ================================================================ */
+    const sim4 = { model: 'at' };
+
+    function evalSim4(model, t) {
+      if (model === 'at') {
+        return {
+          a: 2 - 0.5 * t,
+          v: 2 * t - 0.25 * t * t,
+          x: t * t - (1 / 12) * t * t * t
+        };
+      } else if (model === 'ax') {
+        // a = -4x with x0 = 3, v0 = 0 => x = 3 cos(2t)
+        const x = 3 * Math.cos(2 * t);
+        const v = -6 * Math.sin(2 * t);
+        const a = -4 * x;
+        return { a: a, v: v, x: x };
+      } else {
+        // a = -0.25 v^2 with v0 = 12, x0 = 0 => v = 12 / (1 + 3t), x = 4 ln(1 + 3t)
+        const v = 12 / (1 + 3 * t);
+        const x = 4 * Math.log(1 + 3 * t);
+        const a = -0.25 * v * v;
+        return { a: a, v: v, x: x };
+      }
+    }
+
+    function setSim4Model(model) {
+      sim4.model = model;
+      const b1 = document.getElementById('btn-s4-at');
+      const b2 = document.getElementById('btn-s4-ax');
+      const b3 = document.getElementById('btn-s4-av');
+      if (b1) b1.classList.toggle('btn-active', model === 'at');
+      if (b2) b2.classList.toggle('btn-active', model === 'ax');
+      if (b3) b3.classList.toggle('btn-active', model === 'av');
+
+      const desc = document.getElementById('s4-model-desc');
+      const law = document.getElementById('tel-s4-law');
+      if (model === 'at') {
+        if (desc) desc.textContent = `Modelo activo: aceleración lineal decreciente a(t) = 2 − 0.5t (x₀ = 0, v₀ = 0). Al integrar una vez resulta una velocidad parabólica y, al integrar dos veces, una posición cúbica.`;
+        if (law) law.textContent = 'a = 2 − 0.5t';
+      } else if (model === 'ax') {
+        if (desc) desc.textContent = `Modelo activo: fuerza elástica restauradora a(x) = −4x (x₀ = 3 m, v₀ = 0). Usando v dv = a(x) dx se obtienen oscilaciones armónicas: x(t) = 3 cos(2t).`;
+        if (law) law.textContent = 'a = −4x';
+      } else {
+        if (desc) desc.textContent = `Modelo activo: resistencia cuadrática en fluido a(v) = −0.25v² (x₀ = 0, v₀ = 12 m/s). Integrando dv/v² = −0.25 dt se obtiene v(t) = 12/(1 + 3t) y x(t) = 4 ln(1 + 3t).`;
+        if (law) law.textContent = 'a = −0.25v²';
+      }
+      updateSim4();
+    }
+
+    function updateSim4() {
+      const sl = document.getElementById('slider-s4-t');
+      const canvas = document.getElementById('canvas-sim4');
+      const info = setupCanvas(canvas);
+      if (!sl || !info) return;
+
+      const t = parseFloat(sl.value);
+      const valEl = document.getElementById('val-s4-t');
+      if (valEl) valEl.textContent = t.toFixed(2) + ' s';
+
+      const cur = evalSim4(sim4.model, t);
+      const elA = document.getElementById('tel-s4-a');
+      const elV = document.getElementById('tel-s4-v');
+      const elX = document.getElementById('tel-s4-x');
+      if (elA) elA.textContent = cur.a.toFixed(2) + ' m/s²';
+      if (elV) elV.textContent = cur.v.toFixed(2) + ' m/s';
+      if (elX) elX.textContent = cur.x.toFixed(2) + ' m';
+
+      const ctx = info.ctx, w = info.w, h = info.h;
+      ctx.clearRect(0, 0, w, h);
+
+      const padL = 48, padR = 18;
+      const panelH = (h - 24) / 3;
+      const series = [
+        { key: 'a', label: 'a(t) [m/s²]', color: THEME.coral },
+        { key: 'v', label: 'v(t) [m/s]', color: THEME.sky },
+        { key: 'x', label: 'x(t) [m]', color: THEME.brass }
+      ];
+
+      series.forEach((s, idx) => {
+        const top = 6 + idx * (panelH + 6);
+        const bot = top + panelH - 12;
+        let yMin = Infinity, yMax = -Infinity;
+        for (let i = 0; i <= 80; i++) {
+          const val = evalSim4(sim4.model, (i / 80) * 8)[s.key];
+          if (val < yMin) yMin = val;
+          if (val > yMax) yMax = val;
+        }
+        if (yMin > 0) yMin = 0;
+        if (yMax < 0) yMax = 0;
+        if (Math.abs(yMax - yMin) < 1) { yMin -= 1; yMax += 1; }
+        const pad = (yMax - yMin) * 0.14;
+        yMin -= pad; yMax += pad;
+
+        const mapT = (tt) => padL + (tt / 8) * (w - padL - padR);
+        const mapY = (vv) => bot - ((vv - yMin) / (yMax - yMin)) * (bot - top);
+
+        const zy = mapY(0);
+        ctx.strokeStyle = THEME.grid;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(padL, zy);
+        ctx.lineTo(w - padR, zy);
+        ctx.stroke();
+
+        ctx.strokeStyle = s.color;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        for (let i = 0; i <= 120; i++) {
+          const tt = (i / 120) * 8;
+          const px = mapT(tt);
+          const py = mapY(evalSim4(sim4.model, tt)[s.key]);
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        const cx = mapT(t);
+        const cy = mapY(cur[s.key]);
+        ctx.strokeStyle = THEME.outline;
+        ctx.setLineDash([2, 3]);
+        ctx.beginPath();
+        ctx.moveTo(cx, top);
+        ctx.lineTo(cx, bot);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = s.color;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = THEME.muted;
+        ctx.font = '10px ' + THEME.fontLabel;
+        ctx.textAlign = 'left';
+        ctx.fillText(s.label, padL + 4, top + 10);
+        ctx.textAlign = 'right';
+        ctx.fillText(cur[s.key].toFixed(1), padL - 6, cy + 3);
+      });
+    }
+
+    /* ================================================================
+       SIMULADOR 5: CAÍDA LIBRE ESTROBOSCÓPICA
+       ================================================================ */
+    const sim5 = { g: 9.81, y0: 20, v0: 10, t: 0, tImpact: 0, playing: false, raf: 0, lastTs: 0 };
+
+    function computeSim5Bounds() {
+      const sy0 = document.getElementById('slider-s5-y0');
+      const sv0 = document.getElementById('slider-s5-v0');
+      if (sy0) sim5.y0 = parseFloat(sy0.value);
+      if (sv0) sim5.v0 = parseFloat(sv0.value);
+
+      const ly0 = document.getElementById('val-s5-y0');
+      const lv0 = document.getElementById('val-s5-v0');
+      if (ly0) ly0.textContent = sim5.y0.toFixed(0) + ' m';
+      if (lv0) lv0.textContent = sim5.v0.toFixed(0) + ' m/s';
+
+      // y(t) = y0 + v0 t - 0.5 g t^2 = 0
+      const disc = sim5.v0 * sim5.v0 + 2 * sim5.g * sim5.y0;
+      sim5.tImpact = (sim5.v0 + Math.sqrt(Math.max(0, disc))) / sim5.g;
+      if (sim5.y0 === 0 && sim5.v0 <= 0) sim5.tImpact = 0.01;
+
+      const tPeak = sim5.v0 > 0 ? sim5.v0 / sim5.g : 0;
+      const yMax = sim5.y0 + sim5.v0 * tPeak - 0.5 * sim5.g * tPeak * tPeak;
+      const vImpact = sim5.v0 - sim5.g * sim5.tImpact;
+
+      const elYmax = document.getElementById('tel-s5-ymax');
+      const elImp = document.getElementById('tel-s5-impact');
+      if (elYmax) elYmax.textContent = yMax.toFixed(2) + ' m';
+      if (elImp) elImp.textContent = sim5.tImpact.toFixed(2) + ' s / ' + Math.abs(vImpact).toFixed(1) + ' m/s';
+
+      return { yMax: yMax };
+    }
+
+    function drawSim5() {
+      const bounds = computeSim5Bounds();
+      const canvas = document.getElementById('canvas-sim5');
+      const info = setupCanvas(canvas);
+      if (!info) return;
+      const ctx = info.ctx, w = info.w, h = info.h;
+      ctx.clearRect(0, 0, w, h);
+
+      const yTop = Math.max(45, Math.ceil(bounds.yMax / 10) * 10 + 5);
+      const padT = 24, padB = 34;
+      const mapY = (yy) => h - padB - (yy / yTop) * (h - padT - padB);
+
+      // Height ruler on left
+      ctx.strokeStyle = THEME.grid;
+      ctx.lineWidth = 1;
+      ctx.font = '10px ' + THEME.fontLabel;
+      ctx.textAlign = 'right';
+      for (let gy = 0; gy <= yTop; gy += 10) {
+        const py = mapY(gy);
+        ctx.beginPath();
+        ctx.moveTo(54, py);
+        ctx.lineTo(w - 24, py);
+        ctx.stroke();
+        ctx.fillStyle = THEME.muted;
+        ctx.fillText(gy + ' m', 46, py + 3);
+      }
+
+      // Ground
+      const groundPy = mapY(0);
+      ctx.strokeStyle = THEME.outline;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(54, groundPy);
+      ctx.lineTo(w - 24, groundPy);
+      ctx.stroke();
+
+      // Strobe snapshots every 0.30 s (split ascending left, descending right)
+      const strobeDt = 0.30;
+      const tCur = Math.min(sim5.t, sim5.tImpact);
+      const xUp = w * 0.36;
+      const xDown = w * 0.56;
+      const tPeak = sim5.v0 > 0 ? sim5.v0 / sim5.g : 0;
+
+      for (let st = 0; st <= tCur + 0.0001; st += strobeDt) {
+        const yy = Math.max(0, sim5.y0 + sim5.v0 * st - 0.5 * sim5.g * st * st);
+        const py = mapY(yy);
+        const px = st <= tPeak ? xUp : xDown;
+        ctx.fillStyle = st === 0 ? THEME.mint : 'rgba(223, 170, 91, 0.45)';
+        ctx.beginPath();
+        ctx.arc(px, py, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = THEME.muted;
+        ctx.textAlign = 'left';
+        ctx.fillText(st.toFixed(1) + 's', px + 10, py + 3);
+      }
+
+      // Current particle
+      const curY = Math.max(0, sim5.y0 + sim5.v0 * tCur - 0.5 * sim5.g * tCur * tCur);
+      const curV = sim5.v0 - sim5.g * tCur;
+      const curPx = tCur <= tPeak ? xUp : xDown;
+      const curPy = mapY(curY);
+
+      // Velocity & gravity vectors
+      if (Math.abs(curV) > 0.2) {
+        const vLen = Math.max(-55, Math.min(55, -curV * 2));
+        drawArrow(ctx, curPx, curPy, curPx, curPy + vLen, THEME.sky, 2.2, 7);
+      }
+      drawArrow(ctx, curPx - 18, curPy, curPx - 18, curPy + 28, THEME.coral, 1.8, 6);
+
+      ctx.fillStyle = THEME.brass;
+      ctx.beginPath();
+      ctx.arc(curPx, curPy, 7, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Right-side y-t mini curve
+      const gx0 = w * 0.72, gx1 = w - 26;
+      ctx.strokeStyle = THEME.outline;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(gx0, padT, gx1 - gx0, groundPy - padT);
+      ctx.strokeStyle = THEME.brass;
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      for (let i = 0; i <= 50; i++) {
+        const tt = (i / 50) * sim5.tImpact;
+        const yy = Math.max(0, sim5.y0 + sim5.v0 * tt - 0.5 * sim5.g * tt * tt);
+        const px = gx0 + (tt / sim5.tImpact) * (gx1 - gx0);
+        const py = mapY(yy);
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      const elY = document.getElementById('tel-s5-y');
+      const elV = document.getElementById('tel-s5-v');
+      if (elY) elY.textContent = curY.toFixed(2) + ' m';
+      if (elV) elV.textContent = curV.toFixed(2) + ' m/s';
+    }
+
+    function setSim5Gravity(gVal, planet) {
+      sim5.g = gVal;
+      const b1 = document.getElementById('btn-s5-earth');
+      const b2 = document.getElementById('btn-s5-moon');
+      if (b1) b1.classList.toggle('btn-active', planet === 'earth');
+      if (b2) b2.classList.toggle('btn-active', planet === 'moon');
+      resetSim5();
+    }
+
+    function onSim5Param() {
+      sim5.playing = false;
+      cancelAnimationFrame(sim5.raf);
+      sim5.t = 0;
+      const btn = document.getElementById('btn-s5-play');
+      if (btn) {
+        btn.innerHTML = `<i data-lucide="play" aria-hidden="true"></i> Soltar / Lanzar`;
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+      }
+      drawSim5();
+    }
+
+    function resetSim5() {
+      onSim5Param();
+    }
+
+    function toggleSim5Play() {
+      sim5.playing = !sim5.playing;
+      const btn = document.getElementById('btn-s5-play');
+      if (btn) {
+        btn.innerHTML = sim5.playing
+          ? `<i data-lucide="pause" aria-hidden="true"></i> Pausar`
+          : `<i data-lucide="play" aria-hidden="true"></i> Soltar / Lanzar`;
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+      }
+      if (sim5.playing) {
+        computeSim5Bounds();
+        if (sim5.t >= sim5.tImpact - 0.01) sim5.t = 0;
+        sim5.lastTs = performance.now();
+        cancelAnimationFrame(sim5.raf);
+        sim5.raf = requestAnimationFrame(stepSim5);
+      } else {
+        cancelAnimationFrame(sim5.raf);
+      }
+    }
+
+    function stepSim5(ts) {
+      if (!sim5.playing) return;
+      const dt = Math.min(0.05, (ts - sim5.lastTs) / 1000);
+      sim5.lastTs = ts;
+      sim5.t = Math.min(sim5.tImpact, sim5.t + dt);
+      drawSim5();
+      if (sim5.t < sim5.tImpact) {
+        sim5.raf = requestAnimationFrame(stepSim5);
+      } else {
+        sim5.playing = false;
+        const btn = document.getElementById('btn-s5-play');
+        if (btn) {
+          btn.innerHTML = `<i data-lucide="play" aria-hidden="true"></i> Soltar / Lanzar`;
+          if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+      }
+    }
+
+    /* ================================================================
+       SIMULADOR 6: TIRO PARABÓLICO
+       ================================================================ */
+    const sim6 = { v0: 32, angDeg: 40, y0: 0, t: 0, tFlight: 0, showComp: false, playing: false, raf: 0, lastTs: 0 };
+
+    function computeSim6(angDeg) {
+      const g = 9.81;
+      const rad = (angDeg * Math.PI) / 180;
+      const vx = sim6.v0 * Math.cos(rad);
+      const vy0 = sim6.v0 * Math.sin(rad);
+      const disc = vy0 * vy0 + 2 * g * sim6.y0;
+      const tFlight = (vy0 + Math.sqrt(Math.max(0, disc))) / g;
+      const range = vx * tFlight;
+      const tPeak = vy0 / g;
+      const hMax = sim6.y0 + vy0 * tPeak - 0.5 * g * tPeak * tPeak;
+      const rhoMin = (vx * vx) / g;
+      return { vx: vx, vy0: vy0, tFlight: tFlight, range: range, hMax: hMax, rhoMin: rhoMin };
+    }
+
+    function readSim6Params() {
+      const sv0 = document.getElementById('slider-s6-v0');
+      const sang = document.getElementById('slider-s6-ang');
+      const sy0 = document.getElementById('slider-s6-y0');
+      if (sv0) sim6.v0 = parseFloat(sv0.value);
+      if (sang) sim6.angDeg = parseFloat(sang.value);
+      if (sy0) sim6.y0 = parseFloat(sy0.value);
+
+      const lv0 = document.getElementById('val-s6-v0');
+      const lang = document.getElementById('val-s6-ang');
+      const ly0 = document.getElementById('val-s6-y0');
+      if (lv0) lv0.textContent = sim6.v0.toFixed(0) + ' m/s';
+      if (lang) lang.textContent = sim6.angDeg.toFixed(0) + '°';
+      if (ly0) ly0.textContent = sim6.y0.toFixed(0) + ' m';
+    }
+
+    function drawSim6() {
+      readSim6Params();
+      const g = 9.81;
+      const p = computeSim6(sim6.angDeg);
+      sim6.tFlight = p.tFlight;
+
+      const elR = document.getElementById('tel-s6-range');
+      const elH = document.getElementById('tel-s6-hmax');
+      const elT = document.getElementById('tel-s6-tflight');
+      const elRho = document.getElementById('tel-s6-rho');
+      if (elR) elR.textContent = p.range.toFixed(1) + ' m';
+      if (elH) elH.textContent = p.hMax.toFixed(1) + ' m';
+      if (elT) elT.textContent = p.tFlight.toFixed(2) + ' s';
+      if (elRho) elRho.textContent = p.rhoMin.toFixed(1) + ' m';
+
+      const canvas = document.getElementById('canvas-sim6');
+      const info = setupCanvas(canvas);
+      if (!info) return;
+      const ctx = info.ctx, w = info.w, h = info.h;
+      ctx.clearRect(0, 0, w, h);
+
+      const comp = sim6.showComp ? computeSim6(90 - sim6.angDeg) : null;
+      const maxX = Math.max(80, p.range, comp ? comp.range : 0) * 1.08;
+      const maxY = Math.max(40, p.hMax, comp ? comp.hMax : 0) * 1.15;
+
+      const padL = 48, padR = 24, padT = 22, padB = 34;
+      const mapX = (x) => padL + (x / maxX) * (w - padL - padR);
+      const mapY = (y) => h - padB - (y / maxY) * (h - padT - padB);
+
+      // Grid
+      ctx.strokeStyle = THEME.grid;
+      ctx.lineWidth = 1;
+      ctx.font = '10px ' + THEME.fontLabel;
+      const stepX = maxX > 200 ? 50 : 25;
+      ctx.textAlign = 'center';
+      for (let gx = 0; gx <= maxX; gx += stepX) {
+        const px = mapX(gx);
+        ctx.beginPath();
+        ctx.moveTo(px, padT);
+        ctx.lineTo(px, h - padB);
+        ctx.stroke();
+        ctx.fillStyle = THEME.muted;
+        ctx.fillText(gx + 'm', px, h - padB + 16);
+      }
+      const stepY = maxY > 100 ? 30 : 15;
+      ctx.textAlign = 'right';
+      for (let gy = 0; gy <= maxY; gy += stepY) {
+        const py = mapY(gy);
+        ctx.beginPath();
+        ctx.moveTo(padL, py);
+        ctx.lineTo(w - padR, py);
+        ctx.stroke();
+        ctx.fillStyle = THEME.muted;
+        ctx.fillText(gy + 'm', padL - 6, py + 3);
+      }
+
+      // Ground
+      ctx.strokeStyle = THEME.outline;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(padL, mapY(0));
+      ctx.lineTo(w - padR, mapY(0));
+      ctx.stroke();
+
+      // Complementary trajectory
+      if (comp) {
+        ctx.strokeStyle = THEME.mint;
+        ctx.setLineDash([5, 4]);
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        for (let i = 0; i <= 80; i++) {
+          const tt = (i / 80) * comp.tFlight;
+          const xx = comp.vx * tt;
+          const yy = Math.max(0, sim6.y0 + comp.vy0 * tt - 0.5 * g * tt * tt);
+          const px = mapX(xx), py = mapY(yy);
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      // Main parabola ghost
+      ctx.strokeStyle = THEME.context;
+      ctx.setLineDash([3, 3]);
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      for (let i = 0; i <= 80; i++) {
+        const tt = (i / 80) * p.tFlight;
+        const xx = p.vx * tt;
+        const yy = Math.max(0, sim6.y0 + p.vy0 * tt - 0.5 * g * tt * tt);
+        if (i === 0) ctx.moveTo(mapX(xx), mapY(yy));
+        else ctx.lineTo(mapX(xx), mapY(yy));
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Active arc up to sim6.t
+      const tCur = Math.min(sim6.t, p.tFlight);
+      ctx.strokeStyle = THEME.brass;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      for (let i = 0; i <= 60; i++) {
+        const tt = (i / 60) * tCur;
+        const xx = p.vx * tt;
+        const yy = Math.max(0, sim6.y0 + p.vy0 * tt - 0.5 * g * tt * tt);
+        if (i === 0) ctx.moveTo(mapX(xx), mapY(yy));
+        else ctx.lineTo(mapX(xx), mapY(yy));
+      }
+      ctx.stroke();
+
+      const curX = p.vx * tCur;
+      const curY = Math.max(0, sim6.y0 + p.vy0 * tCur - 0.5 * g * tCur * tCur);
+      const curVy = p.vy0 - g * tCur;
+      const px = mapX(curX), py = mapY(curY);
+
+      // Shadows on X and Y axes
+      ctx.fillStyle = THEME.sky;
+      ctx.beginPath();
+      ctx.arc(px, mapY(0), 4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = THEME.coral;
+      ctx.beginPath();
+      ctx.arc(mapX(0), py, 4, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Vectors vx, vy, v, g
+      const vScale = 1.25;
+      drawArrow(ctx, px, py, px + p.vx * vScale, py, THEME.sky, 1.5, 6);
+      drawArrow(ctx, px, py, px, py - curVy * vScale, THEME.coral, 1.5, 6);
+      drawArrow(ctx, px, py, px + p.vx * vScale, py - curVy * vScale, THEME.sky, 2.2, 8);
+
+      ctx.fillStyle = THEME.brass;
+      ctx.beginPath();
+      ctx.arc(px, py, 6.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function toggleSim6Complement() {
+      sim6.showComp = !sim6.showComp;
+      const btn = document.getElementById('btn-s6-comp');
+      if (btn) btn.classList.toggle('btn-active', sim6.showComp);
+      drawSim6();
+    }
+
+    function onSim6Param() {
+      sim6.playing = false;
+      cancelAnimationFrame(sim6.raf);
+      sim6.t = 0;
+      const btn = document.getElementById('btn-s6-play');
+      if (btn) {
+        btn.innerHTML = `<i data-lucide="play" aria-hidden="true"></i> Lanzar`;
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+      }
+      drawSim6();
+    }
+
+    function resetSim6() {
+      onSim6Param();
+    }
+
+    function toggleSim6Play() {
+      sim6.playing = !sim6.playing;
+      const btn = document.getElementById('btn-s6-play');
+      if (btn) {
+        btn.innerHTML = sim6.playing
+          ? `<i data-lucide="pause" aria-hidden="true"></i> Pausar`
+          : `<i data-lucide="play" aria-hidden="true"></i> Lanzar`;
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+      }
+      if (sim6.playing) {
+        readSim6Params();
+        sim6.tFlight = computeSim6(sim6.angDeg).tFlight;
+        if (sim6.t >= sim6.tFlight - 0.02) sim6.t = 0;
+        sim6.lastTs = performance.now();
+        cancelAnimationFrame(sim6.raf);
+        sim6.raf = requestAnimationFrame(stepSim6);
+      } else {
+        cancelAnimationFrame(sim6.raf);
+      }
+    }
+
+    function stepSim6(ts) {
+      if (!sim6.playing) return;
+      const dt = Math.min(0.05, (ts - sim6.lastTs) / 1000);
+      sim6.lastTs = ts;
+      sim6.t = Math.min(sim6.tFlight, sim6.t + dt);
+      drawSim6();
+      if (sim6.t < sim6.tFlight) {
+        sim6.raf = requestAnimationFrame(stepSim6);
+      } else {
+        sim6.playing = false;
+        const btn = document.getElementById('btn-s6-play');
+        if (btn) {
+          btn.innerHTML = `<i data-lucide="play" aria-hidden="true"></i> Lanzar`;
+          if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+      }
+    }
+
+    /* ================================================================
+       SIMULADOR 7: MOVIMIENTO CIRCULAR UNIFORME Y HODÓGRAFA
+       ================================================================ */
+    const sim7 = { r: 2.5, w: 2.0, theta: 0.6, playing: true, raf: 0, lastTs: 0 };
+
+    function readSim7Params() {
+      const sr = document.getElementById('slider-s7-r');
+      const sw = document.getElementById('slider-s7-w');
+      if (sr) sim7.r = parseFloat(sr.value);
+      if (sw) sim7.w = parseFloat(sw.value);
+
+      const lr = document.getElementById('val-s7-r');
+      const lw = document.getElementById('val-s7-w');
+      if (lr) lr.textContent = sim7.r.toFixed(2) + ' m';
+      if (lw) lw.textContent = sim7.w.toFixed(1) + ' rad/s';
+
+      const v = sim7.w * sim7.r;
+      const an = sim7.w * sim7.w * sim7.r;
+      const T = (2 * Math.PI) / sim7.w;
+      const f = 1 / T;
+
+      const elV = document.getElementById('tel-s7-v');
+      const elAn = document.getElementById('tel-s7-an');
+      const elT = document.getElementById('tel-s7-T');
+      const elF = document.getElementById('tel-s7-f');
+      if (elV) elV.textContent = v.toFixed(2) + ' m/s';
+      if (elAn) elAn.textContent = an.toFixed(2) + ' m/s²';
+      if (elT) elT.textContent = T.toFixed(2) + ' s';
+      if (elF) elF.textContent = f.toFixed(2) + ' Hz';
+    }
+
+    function drawSim7() {
+      readSim7Params();
+      const canvas = document.getElementById('canvas-sim7');
+      const info = setupCanvas(canvas);
+      if (!info) return;
+      const ctx = info.ctx, w = info.w, h = info.h;
+      ctx.clearRect(0, 0, w, h);
+
+      // Left: Orbit space; Right: Velocity Hodograph
+      const cxL = w * 0.28;
+      const cy = h * 0.52;
+      const maxOrbitR = Math.min(w * 0.20, h * 0.34);
+      const orbitR = (sim7.r / 4.5) * maxOrbitR;
+
+      // Divider
+      ctx.strokeStyle = THEME.grid;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(w * 0.54, 18);
+      ctx.lineTo(w * 0.54, h - 18);
+      ctx.stroke();
+
+      ctx.fillStyle = THEME.muted;
+      ctx.font = '11px ' + THEME.fontLabel;
+      ctx.textAlign = 'center';
+      ctx.fillText('ESPACIO FÍSICO (x, y)', cxL, 22);
+
+      // Orbit circle
+      ctx.strokeStyle = THEME.outline;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(cxL, cy, orbitR, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Particle coords (counterclockwise)
+      const th = sim7.theta;
+      const px = cxL + orbitR * Math.cos(th);
+      const py = cy - orbitR * Math.sin(th);
+
+      // Angle arc
+      ctx.strokeStyle = THEME.mint;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(cxL, cy, Math.min(22, orbitR * 0.45), 0, -(th % (Math.PI * 2)), true);
+      ctx.stroke();
+
+      // Radius vector r
+      drawArrow(ctx, cxL, cy, px, py, THEME.brass, 2, 7);
+
+      // Tangential velocity v (-sin, -cos in canvas y-down)
+      const vMag = sim7.w * sim7.r;
+      const vLen = Math.min(62, Math.max(20, vMag * 4));
+      const vxDir = -Math.sin(th);
+      const vyDir = -Math.cos(th);
+      drawArrow(ctx, px, py, px + vLen * vxDir, py + vLen * vyDir, THEME.sky, 2.2, 7);
+
+      // Centripetal acceleration a_n (towards center)
+      const anMag = sim7.w * sim7.w * sim7.r;
+      const aLen = Math.min(orbitR * 0.85, Math.max(16, anMag * 1.4));
+      drawArrow(ctx, px, py, px - aLen * Math.cos(th), py + aLen * Math.sin(th), THEME.coral, 2.2, 7);
+
+      ctx.fillStyle = THEME.brass;
+      ctx.beginPath();
+      ctx.arc(px, py, 6, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Right: Hodograph (v_x, v_y)
+      const cxR = w * 0.77;
+      const maxHodR = Math.min(w * 0.18, h * 0.32);
+      const hodR = Math.min(maxHodR, Math.max(22, (vMag / 18) * maxHodR));
+
+      ctx.fillStyle = THEME.muted;
+      ctx.fillText('HODÓGRAFA (vₓ, vᵧ)', cxR, 22);
+
+      // Hodograph axes
+      ctx.strokeStyle = THEME.grid;
+      ctx.beginPath();
+      ctx.moveTo(cxR - maxHodR - 14, cy);
+      ctx.lineTo(cxR + maxHodR + 14, cy);
+      ctx.moveTo(cxR, cy - maxHodR - 14);
+      ctx.lineTo(cxR, cy + maxHodR + 14);
+      ctx.stroke();
+
+      ctx.strokeStyle = THEME.outline;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.arc(cxR, cy, hodR, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      const hx = cxR + hodR * vxDir;
+      const hy = cy + hodR * vyDir;
+      drawArrow(ctx, cxR, cy, hx, hy, THEME.sky, 2.2, 7);
+      // Tangent on hodograph is acceleration direction!
+      drawArrow(ctx, hx, hy, hx - 28 * Math.cos(th), hy + 28 * Math.sin(th), THEME.coral, 2, 6);
+    }
+
+    function onSim7Param() {
+      drawSim7();
+    }
+
+    function toggleSim7Play() {
+      sim7.playing = !sim7.playing;
+      const btn = document.getElementById('btn-s7-play');
+      if (btn) {
+        btn.innerHTML = sim7.playing
+          ? `<i data-lucide="pause" aria-hidden="true"></i> Pausar`
+          : `<i data-lucide="play" aria-hidden="true"></i> Reanudar`;
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+      }
+      if (sim7.playing) {
+        sim7.lastTs = performance.now();
+        cancelAnimationFrame(sim7.raf);
+        sim7.raf = requestAnimationFrame(stepSim7);
+      } else {
+        cancelAnimationFrame(sim7.raf);
+      }
+    }
+
+    function stepSim7(ts) {
+      if (!sim7.playing) return;
+      const dt = Math.min(0.05, (ts - sim7.lastTs) / 1000);
+      sim7.lastTs = ts;
+      sim7.theta += sim7.w * dt * 0.7;
+      drawSim7();
+      sim7.raf = requestAnimationFrame(stepSim7);
+    }
+
+    /* ================================================================
+       TALLER PRÁCTICO + PERSISTENCIA CON notebookAppApi
+       ================================================================ */
+    const EXERCISES = [
+      {
+        id: 'ex1',
+        topic: `01 · Desplazamiento vs. distancia`,
+        prompt: `Una partícula parte de x₀ = 4 m, avanza en línea recta hasta x₁ = 16 m y regresa hasta x₂ = −2 m en un tiempo total de 6 s. Calcule su <strong>rapidez promedio</strong> en m/s.`,
+        unit: `m/s`,
+        answer: 5.0,
+        tol: 0.1,
+        hint: `La distancia total recorrida es |16 − 4| + |−2 − 16| = 12 + 18 = 30 m. Divídela entre 6 s (la velocidad promedio sería −1 m/s).`
+      },
+      {
+        id: 'ex2',
+        topic: `02 · MRUA (Frenado)`,
+        prompt: `Un automóvil se desplaza a 15 m/s cuando aplica los frenos con una desaceleración constante de a = −5 m/s² hasta detenerse por completo. ¿Qué distancia recorre durante el frenado (en m)?`,
+        unit: `m`,
+        answer: 22.5,
+        tol: 0.3,
+        hint: `Usa la relación v² = v₀² + 2aΔx con v = 0, v₀ = 15 m/s y a = −5 m/s².`
+      },
+      {
+        id: 'ex3',
+        topic: `03 · Aceleración variable`,
+        prompt: `Una partícula inicia en t = 0 con velocidad v₀ = 2 m/s y experimenta una aceleración a(t) = 6t m/s². Determine su velocidad en el instante t = 3 s (en m/s).`,
+        unit: `m/s`,
+        answer: 29.0,
+        tol: 0.3,
+        hint: `Integra dv = 6t dt entre 0 y 3 s: v(3) = v₀ + [3t²]₀³ = 2 + 27.`
+      },
+      {
+        id: 'ex4',
+        topic: `04 · Caída libre`,
+        prompt: `Se lanza una esfera verticalmente hacia arriba desde el suelo con rapidez inicial v₀ = 19.62 m/s (use g = 9.81 m/s²). ¿Cuál es la altura máxima alcanzada (en m)?`,
+        unit: `m`,
+        answer: 19.62,
+        tol: 0.3,
+        hint: `En la altura máxima v_y = 0, por lo que 0 = v₀² − 2gh.`
+      },
+      {
+        id: 'ex5',
+        topic: `05 · Tiro parabólico`,
+        prompt: `Un proyectil es disparado desde el suelo con v₀ = 40 m/s a un ángulo de 30° sobre la horizontal (g = 9.81 m/s²). ¿Cuánto tiempo permanece en el aire hasta regresar al suelo (en s)?`,
+        unit: `s`,
+        answer: 4.08,
+        tol: 0.1,
+        hint: `De y = v₀ sen(30°)t − ½gt² = 0, despeja t_vuelo = 2 v₀ sen(30°) / g.`
+      },
+      {
+        id: 'ex6',
+        topic: `06 · Movimiento circular uniforme`,
+        prompt: `Una partícula recorre una pista circular de radio r = 2.0 m con rapidez constante v = 6.0 m/s. Calcule la magnitud de su aceleración centrípeta (en m/s²).`,
+        unit: `m/s²`,
+        answer: 18.0,
+        tol: 0.2,
+        hint: `En MCU la aceleración total coincide con la componente normal: a_n = v² / r.`
+      }
+    ];
+
+    let appState = {
+      solved: {},
+      inputs: {}
+    };
+
+    function renderExercises() {
+      const grid = document.getElementById('practice-grid');
+      if (!grid) return;
+
+      grid.innerHTML = EXERCISES.map((ex, idx) => {
+        const savedVal = appState.inputs[ex.id] !== undefined ? appState.inputs[ex.id] : '';
+        const isOk = appState.solved[ex.id] === true;
+        const isErr = appState.solved[ex.id] === false;
+        const badgeHtml = isOk
+          ? `<span class="badge badge-mint">Correcto</span>`
+          : `<span class="badge">${ex.topic}</span>`;
+        const fbClass = isOk ? 'feedback-box visible feedback-ok' : (isErr ? 'feedback-box visible feedback-err' : 'feedback-box');
+        const fbText = isOk
+          ? `Verificado (${ex.answer} ${ex.unit}). ${ex.hint}`
+          : (isErr ? `Revisa el cálculo. Pista: ${ex.hint}` : ``);
+
+        return `
+          <article class="exercise-card">
+            <div class="exercise-header">
+              <span class="coord-label">Ejercicio 0${idx + 1}</span>
+              ${badgeHtml}
+            </div>
+            <p>${ex.prompt}</p>
+            <div class="controls-row">
+              <div class="control-group" style="flex: 1 1 130px;">
+                <label class="input-label" for="input-${ex.id}">
+                  <span>Tu resultado (${ex.unit})</span>
+                </label>
+                <input type="number" step="any" id="input-${ex.id}" value="${savedVal}" oninput="onExerciseInput('${ex.id}', this.value)">
+              </div>
+              <button type="button" class="btn-primary" onclick="checkExercise('${ex.id}')">
+                <i data-lucide="check" aria-hidden="true"></i> Verificar
+              </button>
+            </div>
+            <div class="${fbClass}" id="fb-${ex.id}">${fbText}</div>
+          </article>
+        `;
+      }).join('');
+
+      updateQuizProgress();
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    function updateQuizProgress() {
+      const total = EXERCISES.length;
+      const done = EXERCISES.filter((e) => appState.solved[e.id] === true).length;
+      const lbl = document.getElementById('quiz-score-label');
+      const bar = document.getElementById('quiz-progress-fill');
+      if (lbl) lbl.textContent = done + ' / ' + total + ' completados';
+      if (bar) bar.style.width = ((done / total) * 100).toFixed(0) + '%';
+    }
+
+    function onExerciseInput(id, val) {
+      appState.inputs[id] = val;
+      saveState();
+    }
+
+    function checkExercise(id) {
+      const ex = EXERCISES.find((e) => e.id === id);
+      const inp = document.getElementById('input-' + id);
+      const fb = document.getElementById('fb-' + id);
+      if (!ex || !inp || !fb) return;
+
+      const num = parseFloat(inp.value);
+      appState.inputs[id] = inp.value;
+
+      if (Number.isNaN(num)) {
+        appState.solved[id] = false;
+        fb.className = 'feedback-box visible feedback-err';
+        fb.textContent = `Ingresa un valor numérico en ${ex.unit} antes de verificar.`;
+      } else if (Math.abs(num - ex.answer) <= ex.tol) {
+        appState.solved[id] = true;
+        fb.className = 'feedback-box visible feedback-ok';
+        fb.textContent = `Correcto (${ex.answer} ${ex.unit}). ${ex.hint}`;
+      } else {
+        appState.solved[id] = false;
+        fb.className = 'feedback-box visible feedback-err';
+        fb.textContent = `Valor ingresado: ${num} ${ex.unit}. Pista: ${ex.hint}`;
+      }
+      renderExercises();
+      saveState();
+    }
+
+    function handleResetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Confirmar reinicio';
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i> Reiniciar progreso`;
+      appState = { solved: {}, inputs: {} };
+      renderExercises();
+      saveState();
+    }
+
+    /* ================================================================
+       PERSISTENCE SHIM (notebookAppApi) & INITIALIZATION
+       ================================================================ */
+    async function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          /* ignore transient sandbox errors */
+        }
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState.solved = saved.solved || {};
+            appState.inputs = saved.inputs || {};
+          }
+        } catch (err) {
+          /* start fresh if unavailable */
+        }
+      }
+
+      renderExercises();
+      drawSim1();
+      updateSim2();
+      readSim3Params();
+      drawSim3();
+      updateSim4();
+      drawSim5();
+      drawSim6();
+      drawSim7();
+
+      // Start MCU gentle continuous orbit unless reduced-motion is active
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced) {
+        sim7.playing = false;
+        const btn7 = document.getElementById('btn-s7-play');
+        if (btn7) btn7.innerHTML = `<i data-lucide="play" aria-hidden="true"></i> Reanudar`;
+      } else {
+        sim7.lastTs = performance.now();
+        sim7.raf = requestAnimationFrame(stepSim7);
+      }
+
+      // Render math equations via KaTeX
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+
+      // Intersection observer for gentle scroll reveals
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        reveals.forEach((el) => io.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add('in-view'));
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    window.addEventListener('resize', () => {
+      drawSim1();
+      drawSim3();
+      updateSim4();
+      drawSim5();
+      drawSim6();
+      drawSim7();
+    });
+
+    window.addEventListener('load', () => {
+      initApp();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,2821 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="figure">
+  <title>Unidad IV: Energía, Trabajo y Potencia — Fundamentos y Cálculo desde el Reposo</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Roboto+Mono:wght@100..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Figure style) */
+      --background: #ffffff;
+      --surface-container-low: #f7f7f7;
+      --surface-container: #f2f2f2;
+      --surface-container-high: #ececec;
+
+      /* Ink */
+      --on-surface: #121212;
+      --on-surface-variant: #5f5f5f;
+
+      /* Rules */
+      --outline: #8a8a8a;
+      --outline-variant: #e3e3e3;
+
+      /* Accents */
+      --primary: #121212;
+      --on-primary: #ffffff;
+      --primary-container: #e8e8e8;
+      --on-primary-container: #121212;
+      --secondary: #1f5fa8;
+      --tertiary: #b43c0b;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #e8590c;
+      --data-2: #2f6db5;
+      --data-3: #1b8a6b;
+      --data-4: #8e5bb5;
+      --data-context: #c4c4c4;
+
+      /* Fonts */
+      --font-headline: 'Schibsted Grotesk', sans-serif;
+      --font-body: 'Newsreader', serif;
+      --font-label: 'Roboto Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --ink-rule: 1px solid var(--on-surface);
+      --heavy-rule: 2px solid var(--on-surface);
+      --hairline: 1px solid var(--outline-variant);
+      --grid-dash: 2 3;
+      --story-stroke: 3px;
+      --compare-stroke: 2px;
+      --context-stroke: 1.4px;
+      --bar-height: 6px;
+      --highlight-1: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-1) 16%, var(--background)) 60%);
+      --highlight-2: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-2) 16%, var(--background)) 60%);
+      --highlight-3: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-3) 16%, var(--background)) 60%);
+
+      /* Shared tokens */
+      --positive: #157347;
+      --warning: #9a5b00;
+      --focus: #1f5fa8;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.4rem + 3.4vw, 3.75rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout shell */
+    .article-shell {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+    }
+    .article-shell * { min-width: 0; }
+
+    .prose-col {
+      max-width: 65ch;
+    }
+
+    /* Header / Masthead */
+    .masthead {
+      border-top: var(--heavy-rule);
+      padding-top: var(--space-md);
+      margin-bottom: var(--space-2xl);
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-sm);
+    }
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+      max-width: 22ch;
+    }
+    .deck {
+      font-family: var(--font-body);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(1.125rem, 1.04rem + 0.35vw, 1.3125rem);
+      line-height: 1.48;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-lg);
+      max-width: 62ch;
+    }
+
+    /* Index navigation strip */
+    .topic-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md) 0;
+      border-top: var(--hairline);
+      border-bottom: var(--ink-rule);
+      margin-bottom: var(--space-lg);
+    }
+    .topic-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      text-decoration: none;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .topic-link:hover {
+      background: var(--primary-container);
+      color: var(--secondary);
+    }
+
+    /* Key competence banner (no heavy box, rule-separated) */
+    .competence-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+    .stat {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-sm);
+      border-radius: var(--rounded-lg);
+    }
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.875rem);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.15;
+    }
+    .stat-delta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      margin: var(--space-xs) 0 0;
+    }
+    .stat-delta.compare {
+      color: var(--secondary);
+    }
+    .stat-delta.neutral {
+      color: var(--on-surface-variant);
+    }
+    .stat-bar {
+      height: var(--bar-height);
+      background: var(--surface-container-high);
+      margin-top: var(--space-sm);
+      overflow: hidden;
+    }
+    .stat-bar > span {
+      display: block;
+      height: 100%;
+      background: var(--data-1);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .stat-bar > span.compare {
+      background: var(--data-2);
+    }
+    .stat-bar > span.third {
+      background: var(--data-3);
+    }
+
+    /* Section typography */
+    .lesson-section {
+      margin-top: var(--space-3xl);
+      padding-top: var(--space-xl);
+      border-top: var(--ink-rule);
+    }
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs);
+    }
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+      max-width: 30ch;
+    }
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      color: var(--on-surface);
+      margin: var(--space-lg) 0 var(--space-sm);
+    }
+    p {
+      margin: 0 0 var(--space-md);
+    }
+
+    /* Color-keyed text highlights */
+    .hl-1 {
+      background: var(--highlight-1);
+      color: var(--tertiary);
+      font-weight: 500;
+      padding: 0 0.12em;
+    }
+    .hl-2 {
+      background: var(--highlight-2);
+      color: var(--secondary);
+      font-weight: 500;
+      padding: 0 0.12em;
+    }
+    .hl-3 {
+      background: var(--highlight-3);
+      color: var(--positive);
+      font-weight: 500;
+      padding: 0 0.12em;
+    }
+
+    /* Equation callout (clean rule-bounded) */
+    .eq-block {
+      max-width: 65ch;
+      margin: var(--space-lg) 0;
+      padding: var(--space-md) 0 var(--space-md) var(--space-lg);
+      border-left: 3px solid var(--on-surface);
+      background: var(--surface-container-low);
+      padding-right: var(--space-md);
+    }
+    .eq-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .eq-math {
+      font-size: 1.125rem;
+      overflow-x: auto;
+      padding: var(--space-xs) 0;
+    }
+    .eq-note {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0;
+    }
+
+    /* Bullet lists */
+    .theory-list {
+      max-width: 65ch;
+      padding-left: var(--space-lg);
+      margin: var(--space-sm) 0 var(--space-lg);
+    }
+    .theory-list li {
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Interactive Figure layout (breaks out wider than prose) */
+    .figure-band {
+      margin: var(--space-xl) 0;
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-lg);
+    }
+    .chart-header {
+      margin-bottom: var(--space-md);
+    }
+    .chart-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    .chart-sub, .source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .chart-sub {
+      line-height: 1.45;
+    }
+    .source {
+      margin-top: var(--space-sm);
+    }
+
+    /* Two-column asymmetric grid for controls + visual */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .lab-controls {
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      border-top: var(--ink-rule);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .lab-visual {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Controls & Inputs */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-row-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    label.ctrl-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+    .ctrl-readout {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--tertiary);
+    }
+    .dual-input {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 82px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .pair-inputs {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 94px;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .pair-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--data-1);
+      cursor: pointer;
+      margin: 0;
+    }
+    input[type="number"], select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+    }
+    select {
+      padding-right: var(--space-lg);
+      cursor: pointer;
+    }
+    input[type="number"]:focus-visible, select:focus-visible {
+      border-color: var(--on-surface);
+    }
+
+    /* Buttons & Presets */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.875rem;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--on-surface-variant);
+      border-color: var(--on-surface-variant);
+    }
+    .btn-secondary {
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+      border-color: var(--on-surface);
+    }
+    .btn-secondary[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* SVG Plot styling (Figure newsroom chart furniture) */
+    .svg-frame {
+      width: 100%;
+      min-height: 280px;
+      display: block;
+      overflow: visible;
+    }
+    .svg-frame-tall {
+      width: 100%;
+      min-height: 320px;
+      display: block;
+      overflow: visible;
+    }
+    .gridline {
+      stroke: var(--outline-variant);
+      stroke-width: 1;
+      stroke-dasharray: var(--grid-dash);
+    }
+    .baseline {
+      stroke: var(--on-surface);
+      stroke-width: 1;
+    }
+    .series-context {
+      stroke: var(--data-context);
+      stroke-width: var(--context-stroke);
+      fill: none;
+    }
+    .series-compare {
+      stroke: var(--data-2);
+      stroke-width: var(--compare-stroke);
+      fill: none;
+      stroke-linejoin: round;
+    }
+    .series-story {
+      stroke: var(--data-1);
+      stroke-width: var(--story-stroke);
+      fill: none;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+    .series-story-end {
+      fill: var(--data-1);
+    }
+    .series-compare-end {
+      fill: var(--data-2);
+    }
+    .area-story {
+      fill: var(--data-1);
+      fill-opacity: 0.14;
+    }
+    .area-compare {
+      fill: var(--data-2);
+      fill-opacity: 0.10;
+    }
+    .axis-tick {
+      fill: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 11px;
+    }
+    .label-story {
+      fill: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 11.5px;
+      font-weight: 500;
+    }
+    .label-compare {
+      fill: var(--secondary);
+      font-family: var(--font-label);
+      font-size: 11.5px;
+      font-weight: 500;
+    }
+    .label-ink {
+      fill: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 11.5px;
+      font-weight: 500;
+    }
+    .leader-line {
+      stroke: var(--on-surface);
+      stroke-width: 1;
+    }
+
+    /* Stat row under charts */
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+
+    /* Energy balance breakdown rows */
+    .energy-bars {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      padding: var(--space-md) 0;
+      border-top: var(--hairline);
+    }
+    .ebar-item {
+      display: grid;
+      grid-template-columns: minmax(150px, 210px) minmax(0, 1fr) 92px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .ebar-name {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+    .ebar-track {
+      height: 10px;
+      background: var(--surface-container-high);
+      position: relative;
+    }
+    .ebar-fill {
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .ebar-fill.story { background: var(--data-1); }
+    .ebar-fill.compare { background: var(--data-2); }
+    .ebar-fill.third { background: var(--data-3); }
+    .ebar-fill.context { background: var(--on-surface-variant); }
+    .ebar-val {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      color: var(--on-surface);
+    }
+
+    /* Status callout inline (no heavy boxes) */
+    .status-note {
+      border-left: 3px solid var(--tertiary);
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-body);
+      font-size: 0.98rem;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+    }
+    .status-note.warn {
+      border-left-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Tables (Figure rules: no vertical lines, no zebra fills) */
+    .table-wrap {
+      overflow-x: auto;
+      margin: var(--space-lg) 0;
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    table.data-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: var(--ink-rule);
+      vertical-align: bottom;
+    }
+    table.data-table tbody td {
+      padding: var(--space-md) var(--space-md) var(--space-md) 0;
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    table.data-table tbody td.mono-cell {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    table.data-table th.num,
+    table.data-table td.num {
+      text-align: right;
+      padding-right: 0;
+    }
+
+    /* Self-check quiz items */
+    .quiz-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+      margin-top: var(--space-lg);
+    }
+    .quiz-item {
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+      max-width: 68ch;
+    }
+    .quiz-q {
+      font-family: var(--font-body);
+      font-weight: 500;
+      margin: 0 0 var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover {
+      background: var(--surface-container-low);
+      border-color: var(--on-surface);
+    }
+    .quiz-opt.is-correct {
+      background: var(--surface-container-low);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 500;
+    }
+    .quiz-opt.is-wrong {
+      background: var(--surface-container-low);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-feedback {
+      margin-top: var(--space-sm);
+      font-family: var(--font-body);
+      font-size: 0.98rem;
+      color: var(--on-surface-variant);
+      min-height: 1.5em;
+    }
+    .quiz-feedback.ok { color: var(--positive); }
+    .quiz-feedback.bad { color: var(--error); }
+
+    /* Footer */
+    .doc-footer {
+      margin-top: var(--space-3xl);
+      padding-top: var(--space-lg);
+      border-top: var(--ink-rule);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.6;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 820px) {
+      .lab-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .article-shell {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+      }
+      .ebar-item {
+        grid-template-columns: 1fr 84px;
+      }
+      .ebar-track {
+        grid-column: 1 / -1;
+        order: 3;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="article-shell">
+    <header class="masthead">
+      <p class="kicker">Unidad IV · Contenidos teóricos e interactivos</p>
+      <h1 class="display-title">Energía, trabajo y potencia en cuerpos desde el reposo</h1>
+      <p class="deck">
+        Cuando un cuerpo parte del reposo, su energía cinética inicial es nula. Cada julio de trabajo mecánico entregado por fuerzas constantes, variables o campos conservativos se traduce en movimiento medible o se disipa por fricción.
+      </p>
+
+      <nav class="topic-strip" aria-label="Índice de la Unidad IV">
+        <a class="topic-link" href="#sec-trabajo">1. Trabajo y energía cinética</a>
+        <a class="topic-link" href="#sec-constante">2. Fuerza constante</a>
+        <a class="topic-link" href="#sec-variable">3. Fuerza variable</a>
+        <a class="topic-link" href="#sec-teorema">4. Teorema trabajo-energía</a>
+        <a class="topic-link" href="#sec-potencia">5. Potencia y eficiencia</a>
+        <a class="topic-link" href="#sec-resumen">6. Síntesis y práctica</a>
+      </nav>
+
+      <div class="competence-row" aria-label="Magnitudes fundamentales de la unidad">
+        <div class="stat">
+          <p class="stat-label">Estado inicial de referencia</p>
+          <p class="figure-value">v₁ = 0 m/s → T₁ = 0 J</p>
+          <p class="stat-delta neutral">Cuerpo en reposo antes de aplicar fuerzas</p>
+        </div>
+        <div class="stat">
+          <p class="stat-label">Unidad SI de trabajo y energía</p>
+          <p class="figure-value">1 J = 1 N·m</p>
+          <p class="stat-delta neutral">1 ft·lb = 1.356 J (Sistema inglés)</p>
+        </div>
+        <div class="stat">
+          <p class="stat-label">Unidad SI de potencia</p>
+          <p class="figure-value">1 W = 1 J/s</p>
+          <p class="stat-delta neutral">1 hp = 550 ft·lb/s = 746 W</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- SECCIÓN 1: TRABAJO Y ENERGÍA CINÉTICA                     -->
+    <!-- ========================================================= -->
+    <section id="sec-trabajo" class="lesson-section reveal">
+      <p class="section-kicker">Sección 01 · Definición diferencial y escalar</p>
+      <h2>Una fuerza solo realiza trabajo cuando desplaza al cuerpo en su dirección</h2>
+
+      <div class="prose-col">
+        <p>
+          En mecánica vectorial, analizar un movimiento mediante la segunda ley de Newton (\( \Sigma \vec{F} = m\vec{a} \)) exige conocer la aceleración en cada instante. Los métodos de <strong>trabajo y energía</strong> ofrecen un atajo escalar directo: relacionan fuerza, desplazamiento y rapidez sin necesidad de calcular aceleraciones ni intervalos de tiempo.
+        </p>
+        <p>
+          Una fuerza \( \vec{F} \) realiza trabajo elemental \( dU \) sobre una partícula únicamente cuando esta sufre un desplazamiento diferencial \( d\vec{r} \) de magnitud \( ds \) con una componente a lo largo de la línea de acción de la fuerza. Si \( \alpha \) es el ángulo entre las colas de \( \vec{F} \) y \( d\vec{r} \):
+        </p>
+      </div>
+
+      <div class="eq-block">
+        <div class="eq-label">Trabajo elemental y finito</div>
+        <div class="eq-math">
+          $$dU = \vec{F} \cdot d\vec{r} = F\,ds\,\cos\alpha \qquad \Longrightarrow \qquad U_{1\rightarrow 2} = \int_{s_1}^{s_2} (F\cos\alpha)\,ds = \int_{s_1}^{s_2} F_t\,ds$$
+        </div>
+        <p class="eq-note">
+          Aunque \( 1\,\text{J} = 1\,\text{N}\cdot\text{m} \), el momento de una fuerza (par de torsión) se expresa siempre en \( \text{N}\cdot\text{m} \) o \( \text{lb}\cdot\text{ft} \) y nunca en joules, pues el momento no es una forma de energía.
+        </p>
+      </div>
+
+      <div class="prose-col">
+        <p>
+          El signo del trabajo queda gobernado exclusivamente por el ángulo \( \alpha \) respecto al sentido del desplazamiento:
+        </p>
+        <ul class="theory-list">
+          <li>
+            <span class="hl-1">Trabajo motor positivo (\( 0^\circ \le \alpha &lt; 90^\circ \)):</span> la componente tangencial \( F_t = F\cos\alpha \) apunta en el mismo sentido que el desplazamiento. Entrega energía al cuerpo y lo acelera desde el reposo.
+          </li>
+          <li>
+            <strong>Trabajo nulo (\( \alpha = 90^\circ \)):</strong> toda fuerza perpendicular a la trayectoria —como la fuerza normal \( N \) de una pista o la reacción de un pasador fijo sin fricción— tiene \( \cos 90^\circ = 0 \) y no aporta energía cinética.
+          </li>
+          <li>
+            <span class="hl-2">Trabajo resistente negativo (\( 90^\circ &lt; \alpha \le 180^\circ \)):</span> se opone al desplazamiento, como ocurre con la fuerza de fricción cinética \( F_f = \mu_k N \) (\( \alpha = 180^\circ \)), la cual disipa energía mecánica en forma de calor.
+          </li>
+        </ul>
+        <p>
+          Por su parte, la <strong>energía cinética</strong> \( T = \frac{1}{2}mv^2 \) cuantifica la capacidad de realizar trabajo asociada a la rapidez \( v \) de la partícula. A diferencia del trabajo, que puede ser positivo o negativo, \( T \) es una cantidad escalar <em>siempre positiva o cero</em>, independientemente de la dirección del movimiento. Para un cuerpo en reposo (\( v = 0 \)), su energía cinética es \( T = 0\,\text{J} \).
+        </p>
+      </div>
+
+      <div class="figure-band">
+        <div class="chart-header">
+          <h3 class="chart-title">Descomposición vectorial del trabajo elemental en un cuerpo desplazado</h3>
+          <p class="chart-sub">Ajusta la magnitud de la fuerza F, el ángulo α y la fricción cinética μₖ para observar la componente tangencial F·cos(α) y el trabajo neto.</p>
+        </div>
+
+        <div class="lab-grid">
+          <div class="lab-controls">
+            <div class="control-group">
+              <div class="control-row-head">
+                <label class="ctrl-label" for="lab1-force-num">Fuerza aplicada F (N)</label>
+                <span class="ctrl-readout" id="lab1-force-out">120 N</span>
+              </div>
+              <div class="dual-input">
+                <input type="range" id="lab1-force-range" min="20" max="400" step="5" value="120" oninput="lab1SyncForceFromSlider(this.value)">
+                <input type="number" id="lab1-force-num" min="20" max="400" step="5" value="120" oninput="lab1SyncForceFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-row-head">
+                <label class="ctrl-label" for="lab1-angle-num">Ángulo α respecto al movimiento (°)</label>
+                <span class="ctrl-readout" id="lab1-angle-out">30°</span>
+              </div>
+              <div class="dual-input">
+                <input type="range" id="lab1-angle-range" min="0" max="180" step="1" value="30" oninput="lab1SyncAngleFromSlider(this.value)">
+                <input type="number" id="lab1-angle-num" min="0" max="180" step="1" value="30" oninput="lab1SyncAngleFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-row-head">
+                <label class="ctrl-label" for="lab1-dist-num">Desplazamiento Δs (m)</label>
+                <span class="ctrl-readout" id="lab1-dist-out">5.0 m</span>
+              </div>
+              <div class="dual-input">
+                <input type="range" id="lab1-dist-range" min="1" max="20" step="0.5" value="5" oninput="lab1SyncDistFromSlider(this.value)">
+                <input type="number" id="lab1-dist-num" min="1" max="20" step="0.5" value="5" oninput="lab1SyncDistFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-row-head">
+                <label class="ctrl-label" for="lab1-mu-num">Fricción cinética μₖ (m = 10 kg)</label>
+                <span class="ctrl-readout" id="lab1-mu-out">0.20</span>
+              </div>
+              <div class="dual-input">
+                <input type="range" id="lab1-mu-range" min="0" max="0.60" step="0.02" value="0.20" oninput="lab1SyncMuFromSlider(this.value)">
+                <input type="number" id="lab1-mu-num" min="0" max="0.60" step="0.02" value="0.20" oninput="lab1SyncMuFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary" onclick="lab1Preset(120, 0, 5, 0)">α = 0° (Máximo)</button>
+              <button type="button" class="btn btn-secondary" onclick="lab1Preset(120, 90, 5, 0)">α = 90° (Nulo)</button>
+              <button type="button" class="btn btn-secondary" onclick="lab1Preset(120, 145, 5, 0.1)">α &gt; 90° (Frenado)</button>
+            </div>
+          </div>
+
+          <div class="lab-visual">
+            <svg id="lab1-svg" class="svg-frame" viewBox="0 0 640 270" role="img" aria-label="Diagrama vectorial de fuerza, componente tangencial, normal y fricción sobre un bloque"></svg>
+
+            <div class="stat-row">
+              <div class="stat">
+                <p class="stat-label">Componente útil Fₜ = F·cos(α)</p>
+                <p class="figure-value" id="lab1-ft-val">+103.9 N</p>
+                <p class="stat-delta" id="lab1-type-tag">Trabajo motor (positivo)</p>
+              </div>
+              <div class="stat">
+                <p class="stat-label">Trabajo de la fuerza U_F</p>
+                <p class="figure-value" id="lab1-uf-val">+519.6 J</p>
+                <p class="stat-delta neutral" id="lab1-uf-sub">F·cos(α) × 5.0 m</p>
+              </div>
+              <div class="stat">
+                <p class="stat-label">Trabajo de fricción U_f</p>
+                <p class="figure-value" id="lab1-ufric-val">-38.1 J</p>
+                <p class="stat-delta compare" id="lab1-net-tag">Neto: +481.5 J</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="source">Modelo teórico: Beer, Johnston &amp; Cornwell (sección 13.2) y Hibbeler (sección 14.1). Gravedad g = 9.81 m/s².</p>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECCIÓN 2: TRABAJO DE UNA FUERZA CONSTANTE                -->
+    <!-- ========================================================= -->
+    <section id="sec-constante" class="lesson-section reveal">
+      <p class="section-kicker">Sección 02 · Fuerza constante en movimiento rectilíneo</p>
+      <h2>Cuando la fuerza y su ángulo son constantes, la integral se reduce al área de un rectángulo</h2>
+
+      <div class="prose-col">
+        <p>
+          Si una fuerza externa \( F_c \) mantiene su magnitud constante y actúa bajo un ángulo constante \( \alpha \) mientras la partícula recorre un desplazamiento finito \( \Delta s = s_2 - s_1 \) sobre una línea recta, el factor \( F_c \cos\alpha \) sale de la integral. Gráficamente, el trabajo es exactamente el área del rectángulo de altura \( F_c \cos\alpha \) y base \( \Delta s \).
+        </p>
+        <p>
+          En problemas de planos inclinados o elevación vertical desde el reposo, además de la fuerza impulsora \( P \) interviene el <strong>peso</strong> \( W = mg \). Como el peso apunta verticalmente hacia abajo, su trabajo depende únicamente del desnivel vertical \( \Delta y = y_2 - y_1 = \Delta s\sin\beta \):
+        </p>
+      </div>
+
+      <div class="eq-block">
+        <div class="eq-label">Trabajo de fuerza constante y trabajo gravitacional</div>
+        <div class="eq-math">
+          $$U_{F_c} = (F_c \cos\alpha)\,(s_2 - s_1) \qquad\qquad U_W = -W\,\Delta y = -mg\,(y_2 - y_1)$$
+        </div>
+        <p class="eq-note">
+          Cuando el cuerpo asciende (\( \Delta y &gt; 0 \)), el trabajo del peso es negativo (resta energía cinética). Cuando desciende (\( \Delta y &lt; 0 \)), el peso realiza trabajo positivo.
+        </p>
+      </div>
+
+      <div class="prose-col">
+        <p>
+          En el ejemplo clásico de un bloque de \( 10\,\text{kg} \) sobre un plano inclinado liso de \( 30^\circ \) empujado por una fuerza horizontal constante \( P = 400\,\text{N} \) durante \( s = 2\,\text{m} \), la fuerza horizontal realiza \( U_P = 400\cos(30^\circ)(2) = 692.8\,\text{J} \) y el peso realiza \( U_W = -(98.1\sin 30^\circ)(2) = -98.1\,\text{J} \), mientras la normal \( N_B \) no efectúa trabajo alguno.
+        </p>
+      </div>
+
+      <div class="figure-band">
+        <div class="chart-header">
+          <h3 class="chart-title">Laboratorio de fuerza constante sobre plano inclinado y gráfica Fₜ–s</h3>
+          <p class="chart-sub">Explora el trabajo rectangular de la fuerza impulsora P, el trabajo gravitacional U_W y la pérdida por fricción en una rampa.</p>
+        </div>
+
+        <div class="lab-grid">
+          <div class="lab-controls">
+            <div class="control-group">
+              <label class="ctrl-label" for="lab2-mode">Orientación de la fuerza P</label>
+              <select id="lab2-mode" onchange="lab2Update()">
+                <option value="horizontal">Horizontal (como Hibbeler Ej. 14.1)</option>
+                <option value="parallel">Paralela a la rampa</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <div class="control-row-head">
+                <label class="ctrl-label" for="lab2-p-num">Fuerza constante P (N)</label>
+                <span class="ctrl-readout" id="lab2-p-out">400 N</span>
+              </div>
+              <div class="dual-input">
+                <input type="range" id="lab2-p-range" min="50" max="600" step="10" value="400" oninput="lab2SyncPFromSlider(this.value)">
+                <input type="number" id="lab2-p-num" min="50" max="600" step="10" value="400" oninput="lab2SyncPFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-row-head">
+                <label class="ctrl-label" for="lab2-beta-num">Inclinación de la rampa β (°)</label>
+                <span class="ctrl-readout" id="lab2-beta-out">30°</span>
+              </div>
+              <div class="dual-input">
+                <input type="range" id="lab2-beta-range" min="0" max="45" step="1" value="30" oninput="lab2SyncBetaFromSlider(this.value)">
+                <input type="number" id="lab2-beta-num" min="0" max="45" step="1" value="30" oninput="lab2SyncBetaFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-row-head">
+                <label class="ctrl-label" for="lab2-s-num">Recorrido cuesta arriba s (m)</label>
+                <span class="ctrl-readout" id="lab2-s-out">2.0 m</span>
+              </div>
+              <div class="dual-input">
+                <input type="range" id="lab2-s-range" min="0.5" max="10" step="0.5" value="2" oninput="lab2SyncSFromSlider(this.value)">
+                <input type="number" id="lab2-s-num" min="0.5" max="10" step="0.5" value="2" oninput="lab2SyncSFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="pair-inputs">
+              <div class="pair-col">
+                <div class="control-row-head">
+                  <label class="ctrl-label" for="lab2-m-range">Masa m (kg)</label>
+                  <span class="ctrl-readout" id="lab2-m-out">10 kg</span>
+                </div>
+                <input type="range" id="lab2-m-range" min="2" max="40" step="1" value="10" oninput="lab2SyncMFromSlider(this.value)">
+              </div>
+              <div class="pair-col">
+                <label class="ctrl-label" for="lab2-mu-num">Fricción μₖ</label>
+                <input type="number" id="lab2-mu-num" min="0" max="0.5" step="0.05" value="0" oninput="lab2Update()">
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary" onclick="lab2Preset('horizontal', 400, 30, 2, 10, 0)">Ejemplo Hibbeler 14.1</button>
+              <button type="button" class="btn btn-secondary" onclick="lab2Preset('parallel', 180, 15, 6, 15, 0.12)">Rampa con fricción</button>
+            </div>
+          </div>
+
+          <div class="lab-visual">
+            <svg id="lab2-svg" class="svg-frame-tall" viewBox="0 0 640 310" role="img" aria-label="Esquema del plano inclinado y gráfica rectangular de fuerza tangencial constante contra desplazamiento"></svg>
+
+            <div class="stat-row">
+              <div class="stat">
+                <p class="stat-label">Trabajo de P (U_P)</p>
+                <p class="figure-value" id="lab2-up-val">+692.8 J</p>
+                <p class="stat-delta" id="lab2-up-sub">Área rectangular bajo F_P,t</p>
+              </div>
+              <div class="stat">
+                <p class="stat-label">Trabajo del peso (U_W)</p>
+                <p class="figure-value" id="lab2-uw-val">-98.1 J</p>
+                <p class="stat-delta compare" id="lab2-uw-sub">Desnivel Δy = +1.00 m</p>
+              </div>
+              <div class="stat">
+                <p class="stat-label">Trabajo neto total (ΣU)</p>
+                <p class="figure-value" id="lab2-utot-val">+594.7 J</p>
+                <p class="stat-delta neutral" id="lab2-v2-sub">v₂ desde reposo: 10.91 m/s</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="source">Basado en Hibbeler, Ejemplo 14.1 (bloque de 10 kg en plano liso de 30°, sin resorte) y Beer, Sección 13.2.</p>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECCIÓN 3: TRABAJO DE UNA FUERZA VARIABLE                 -->
+    <!-- ========================================================= -->
+    <section id="sec-variable" class="lesson-section reveal">
+      <p class="section-kicker">Sección 03 · Integración y Ley de Hooke</p>
+      <h2>En fuerzas que varían con la posición, el trabajo equivale al área bajo la curva F(s)</h2>
+
+      <div class="prose-col">
+        <p>
+          Muchas fuerzas reales —como la tensión ejercida por un resorte al comprimirse, el empuje variable de un motor o la atracción gravitatoria espacial— cambian de magnitud conforme el cuerpo avanza. En ese caso, la fórmula rectangular falla y es obligatorio integrar la componente tangencial a lo largo de la trayectoria:
+        </p>
+        <p>
+          Geométricamente, \( U_{1\rightarrow 2} \) coincide con el área encerrada bajo la gráfica de <span class="hl-1">fuerza tangencial Fₜ(s)</span> entre \( s_1 \) y \( s_2 \). El caso más frecuente en ingeniería es un <strong>resorte elástico lineal</strong> (Ley de Hooke, \( F_s = ks \)), donde la fuerza crece proporcionalmente a la deformación \( s \) medida desde su longitud sin estirar:
+        </p>
+      </div>
+
+      <div class="eq-block">
+        <div class="eq-label">Trabajo de una fuerza elástica lineal (resorte)</div>
+        <div class="eq-math">
+          $$U_{s,\,1\rightarrow 2} = -\int_{s_1}^{s_2} k\,s\,ds = \frac{1}{2}k s_1^2 - \frac{1}{2}k s_2^2 = -\frac{1}{2}(F_1 + F_2)\,\Delta s$$
+        </div>
+        <p class="eq-note">
+          El signo negativo indica que, cuando el resorte se estira o comprime alejándose de \( s = 0 \) (\( |s_2| &gt; |s_1| \)), la fuerza del resorte sobre el cuerpo se opone al desplazamiento. Cuando el resorte regresa hacia su posición sin deformar, el trabajo es positivo.
+        </p>
+      </div>
+
+      <div class="prose-col">
+        <p>
+          Observa cómo el área del trapezoide bajo la recta \( F_s = ks \) puede compararse directamente con la de una <span class="hl-2">fuerza constante promedio F̄</span> que produjera exactamente el mismo trabajo en el tramo \( \Delta s \). En fuerzas no lineales (como cables de polipasto con \( F(s) = F_0 + c\,s^2 \)), la misma interpretación de área bajo la curva sigue siendo exacta.
+        </p>
+      </div>
+
+      <div class="figure-band">
+        <div class="chart-header">
+          <h3 class="chart-title">Integración gráfica de fuerzas variables: área exacta bajo la curva F(s)</h3>
+          <p class="chart-sub">Selecciona el modelo de fuerza y varía los límites s₁ y s₂ para comparar el trabajo integrado con su fuerza constante equivalente.</p>
+        </div>
+
+        <div class="lab-grid">
+          <div class="lab-controls">
+            <div class="control-group">
+              <label class="ctrl-label" for="lab3-model">Modelo de fuerza variable F(s)</label>
+              <select id="lab3-model" onchange="lab3ModelChanged()">
+                <option value="spring">Resorte lineal: F(s) = k · s (Hooke)</option>
+                <option value="quad">Cable creciente: F(s) = F₀ + c · s²</option>
+                <option value="decay">Impulso decreciente: F(s) = F₀ · e^(-0.25s)</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <div class="control-row-head">
+                <label class="ctrl-label" id="lab3-param-label" for="lab3-param-num">Constante del resorte k (N/m)</label>
+                <span class="ctrl-readout" id="lab3-param-out">30 N/m</span>
+              </div>
+              <div class="dual-input">
+                <input type="range" id="lab3-param-range" min="10" max="500" step="5" value="30" oninput="lab3SyncParamFromSlider(this.value)">
+                <input type="number" id="lab3-param-num" min="10" max="500" step="5" value="30" oninput="lab3SyncParamFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-row-head">
+                <label class="ctrl-label" for="lab3-s1-num">Posición inicial s₁ (m)</label>
+                <span class="ctrl-readout" id="lab3-s1-out">0.5 m</span>
+              </div>
+              <div class="dual-input">
+                <input type="range" id="lab3-s1-range" min="0" max="5" step="0.1" value="0.5" oninput="lab3SyncS1FromSlider(this.value)">
+                <input type="number" id="lab3-s1-num" min="0" max="5" step="0.1" value="0.5" oninput="lab3SyncS1FromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-row-head">
+                <label class="ctrl-label" for="lab3-s2-num">Posición final s₂ (m)</label>
+                <span class="ctrl-readout" id="lab3-s2-out">2.5 m</span>
+              </div>
+              <div class="dual-input">
+                <input type="range" id="lab3-s2-range" min="0.5" max="8" step="0.1" value="2.5" oninput="lab3SyncS2FromSlider(this.value)">
+                <input type="number" id="lab3-s2-num" min="0.5" max="8" step="0.1" value="2.5" oninput="lab3SyncS2FromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary" onclick="lab3Preset('spring', 30, 0.5, 2.5)">Resorte Hibbeler 14.1 (-90 J)</button>
+              <button type="button" class="btn btn-secondary" onclick="lab3Preset('quad', 100, 0, 6)">Cable F₀ + 2s²</button>
+            </div>
+          </div>
+
+          <div class="lab-visual">
+            <svg id="lab3-svg" class="svg-frame-tall" viewBox="0 0 640 310" role="img" aria-label="Curva de fuerza variable contra posición mostrando el área sombreada de la integral y la fuerza promedio equivalente"></svg>
+
+            <div class="stat-row">
+              <div class="stat">
+                <p class="stat-label">Integral ∫ F(s) ds (Área)</p>
+                <p class="figure-value" id="lab3-area-val">90.0 J</p>
+                <p class="stat-delta" id="lab3-area-sub">Trabajo externo en Δs = 2.0 m</p>
+              </div>
+              <div class="stat">
+                <p class="stat-label" id="lab3-secondary-label">Trabajo del resorte sobre el cuerpo</p>
+                <p class="figure-value" id="lab3-spring-val">-90.0 J</p>
+                <p class="stat-delta neutral" id="lab3-spring-sub">½k(s₁² − s₂²)</p>
+              </div>
+              <div class="stat">
+                <p class="stat-label">Fuerza constante equivalente F̄</p>
+                <p class="figure-value" id="lab3-fmean-val">45.0 N</p>
+                <p class="stat-delta compare">Produce idéntico trabajo en Δs</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="source">Basado en Beer (figura 13.5, área trapezoidal del resorte) y Hibbeler (sección 14.1, Ejemplo 14.1 y problema F14-3).</p>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECCIÓN 4: ENERGÍA CINÉTICA Y TEOREMA TRABAJO-ENERGÍA     -->
+    <!-- ========================================================= -->
+    <section id="sec-teorema" class="lesson-section reveal">
+      <p class="section-kicker">Sección 04 · Capacidad clave: cálculo de energías desde el reposo</p>
+      <h2>El trabajo neto aplicado a un cuerpo en reposo se convierte íntegramente en su energía cinética final</h2>
+
+      <div class="prose-col">
+        <p>
+          Al combinar la componente tangencial de la segunda ley de Newton (\( \Sigma F_t = m a_t \)) con la relación cinemática independiente del tiempo (\( a_t\,ds = v\,dv \)) e integrar entre un estado inicial \( 1 \) y un estado final \( 2 \), emerge el <strong>teorema del trabajo y la energía</strong>:
+        </p>
+      </div>
+
+      <div class="eq-block">
+        <div class="eq-label">Principio general y formulación para un cuerpo inicialmente en reposo</div>
+        <div class="eq-math">
+          $$T_1 + \Sigma U_{1\rightarrow 2} = T_2 \qquad \xrightarrow{\text{si parte del reposo } (v_1 = 0,\; T_1 = 0)} \qquad \Sigma U_{1\rightarrow 2} = \frac{1}{2}m v_2^2$$
+        </div>
+        <p class="eq-note">
+          Cuando un cuerpo en reposo recibe trabajo neto positivo, adquiere una rapidez final \( v_2 = \sqrt{2\,\Sigma U_{1\rightarrow 2}/m} \). A la inversa, para llevar al reposo (\( T_2 = 0 \)) un cuerpo con rapidez \( v_1 \), las fuerzas resistentes deben efectuar un trabajo \( U_{1\rightarrow 2} = -T_1 \).
+        </p>
+      </div>
+
+      <div class="prose-col">
+        <p>
+          Cuando sobre el cuerpo en reposo actúan simultáneamente <strong>fuerzas conservativas</strong> (gravedad y resortes) y <strong>fuerzas externas o disipativas</strong> (empuje de un motor y fricción), conviene separar la energía almacenada en dos funciones de <em>energía potencial</em> medidas desde un plano de referencia:
+        </p>
+        <ul class="theory-list">
+          <li>
+            <span class="hl-2">Energía potencial gravitacional:</span> \( V_g = m g h \), ligada exclusivamente a la elevación \( h \) respecto al nivel de referencia.
+          </li>
+          <li>
+            <span class="hl-3">Energía potencial elástica:</span> \( V_e = \frac{1}{2}k x^2 \), siempre positiva o cero, almacenada al comprimir o estirar un resorte una deformación \( x \).
+          </li>
+          <li>
+            <span class="hl-1">Balance energético completo desde el reposo (\( T_1 = 0 \)):</span>
+            \( V_{g1} + V_{e1} + U_{\text{ext}} + U_{\text{fric}} = T_2 + V_{g2} + V_{e2} \).
+          </li>
+        </ul>
+      </div>
+
+      <div class="figure-band">
+        <div class="chart-header">
+          <h3 class="chart-title">Calculadora de energías aplicadas sobre un cuerpo en reposo (T₁ = 0 J)</h3>
+          <p class="chart-sub">Configura las energías potenciales iniciales (altura h₁ y resorte x₁), el trabajo externo y la fricción para calcular el balance y la rapidez final v₂.</p>
+        </div>
+
+        <div class="lab-grid">
+          <div class="lab-controls">
+            <div class="control-group">
+              <div class="control-row-head">
+                <label class="ctrl-label" for="lab4-m-num">Masa del cuerpo m (kg)</label>
+                <span class="ctrl-readout" id="lab4-m-out">10 kg</span>
+              </div>
+              <div class="dual-input">
+                <input type="range" id="lab4-m-range" min="1" max="100" step="1" value="10" oninput="lab4SyncMFromSlider(this.value)">
+                <input type="number" id="lab4-m-num" min="1" max="100" step="1" value="10" oninput="lab4SyncMFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="pair-inputs">
+              <div class="pair-col">
+                <div class="control-row-head">
+                  <label class="ctrl-label" for="lab4-h1-range">Altura inicial h₁ (m)</label>
+                  <span class="ctrl-readout" id="lab4-h-out">4.0 m</span>
+                </div>
+                <input type="range" id="lab4-h1-range" min="0" max="20" step="0.5" value="4" oninput="lab4SyncH1FromSlider(this.value)">
+              </div>
+              <div class="pair-col">
+                <label class="ctrl-label" for="lab4-h2-num">Final h₂ (m)</label>
+                <input type="number" id="lab4-h2-num" min="0" max="20" step="0.5" value="0" oninput="lab4Update()">
+              </div>
+            </div>
+
+            <div class="pair-inputs">
+              <div class="pair-col">
+                <div class="control-row-head">
+                  <label class="ctrl-label" for="lab4-x1-range">Resorte x₁ (m)</label>
+                  <span class="ctrl-readout" id="lab4-x1-out">0.40 m</span>
+                </div>
+                <input type="range" id="lab4-x1-range" min="0" max="1.5" step="0.05" value="0.4" oninput="lab4SyncX1FromSlider(this.value)">
+              </div>
+              <div class="pair-col">
+                <label class="ctrl-label" for="lab4-k-num">Rigidez k (N/m)</label>
+                <input type="number" id="lab4-k-num" min="0" max="2000" step="50" value="400" oninput="lab4Update()">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-row-head">
+                <label class="ctrl-label" for="lab4-fext-num">Fuerza externa F_ext (N)</label>
+                <span class="ctrl-readout" id="lab4-fext-out">100 N</span>
+              </div>
+              <div class="dual-input">
+                <input type="range" id="lab4-fext-range" min="0" max="500" step="10" value="100" oninput="lab4SyncFextFromSlider(this.value)">
+                <input type="number" id="lab4-fext-num" min="0" max="500" step="10" value="100" oninput="lab4SyncFextFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="pair-inputs">
+              <div class="pair-col">
+                <div class="control-row-head">
+                  <label class="ctrl-label" for="lab4-d-range">Distancia d (m)</label>
+                  <span class="ctrl-readout" id="lab4-d-out">5.0 m</span>
+                </div>
+                <input type="range" id="lab4-d-range" min="1" max="20" step="0.5" value="5" oninput="lab4SyncDFromSlider(this.value)">
+              </div>
+              <div class="pair-col">
+                <label class="ctrl-label" for="lab4-mu-num">Fricción μₖ</label>
+                <input type="number" id="lab4-mu-num" min="0" max="0.6" step="0.05" value="0.15" oninput="lab4Update()">
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary" onclick="lab4Preset(10, 4, 0, 0.4, 400, 100, 5, 0.15)">Sistema completo</button>
+              <button type="button" class="btn btn-secondary" onclick="lab4Preset(10, 10, 0, 0, 0, 0, 10, 0)">Caída libre pura</button>
+              <button type="button" class="btn btn-secondary" onclick="lab4Preset(5, 0, 0, 0.8, 800, 0, 4, 0.1)">Lanzador elástico</button>
+              <button type="button" class="btn btn-secondary" onclick="lab4Preset(20, 0, 2, 0, 0, 40, 5, 0.4)">Fricción dominante</button>
+            </div>
+          </div>
+
+          <div class="lab-visual">
+            <div class="energy-bars" aria-label="Desglose de energías aplicadas al cuerpo en reposo">
+              <div class="ebar-item">
+                <span class="ebar-name">Cambio potencial ΔV_g = mg(h₁−h₂)</span>
+                <div class="ebar-track"><div class="ebar-fill compare" id="lab4-bar-vg" style="width: 40%;"></div></div>
+                <span class="ebar-val" id="lab4-val-vg">+392.4 J</span>
+              </div>
+              <div class="ebar-item">
+                <span class="ebar-name">Energía elástica inicial V_e1 = ½kx₁²</span>
+                <div class="ebar-track"><div class="ebar-fill third" id="lab4-bar-ve" style="width: 8%;"></div></div>
+                <span class="ebar-val" id="lab4-val-ve">+32.0 J</span>
+              </div>
+              <div class="ebar-item">
+                <span class="ebar-name">Trabajo externo aplicado U_ext</span>
+                <div class="ebar-track"><div class="ebar-fill story" id="lab4-bar-uext" style="width: 52%;"></div></div>
+                <span class="ebar-val" id="lab4-val-uext">+500.0 J</span>
+              </div>
+              <div class="ebar-item">
+                <span class="ebar-name">Pérdida térmica por fricción U_fric</span>
+                <div class="ebar-track"><div class="ebar-fill context" id="lab4-bar-ufric" style="width: 10%;"></div></div>
+                <span class="ebar-val" id="lab4-val-ufric">-44.1 J</span>
+              </div>
+            </div>
+
+            <div id="lab4-status-note" class="status-note">
+              El balance neto entrega +880.3 J al cuerpo en reposo, acelerándolo hasta 13.27 m/s.
+            </div>
+
+            <svg id="lab4-svg" class="svg-frame" viewBox="0 0 640 245" role="img" aria-label="Curva cuadrática de energía cinética en función de la rapidez marcando el punto de operación alcanzado"></svg>
+
+            <div class="stat-row">
+              <div class="stat">
+                <p class="stat-label">Energía cinética final T₂</p>
+                <p class="figure-value" id="lab4-t2-val">880.3 J</p>
+                <p class="stat-delta" id="lab4-t2-sub">Desde T₁ = 0 J (reposo)</p>
+              </div>
+              <div class="stat">
+                <p class="stat-label">Rapidez final v₂ = √(2T₂/m)</p>
+                <p class="figure-value" id="lab4-v2-val">13.27 m/s</p>
+                <p class="stat-delta compare" id="lab4-v2-kmh">47.8 km/h</p>
+              </div>
+              <div class="stat">
+                <p class="stat-label">Rendimiento mecánico útil</p>
+                <p class="figure-value" id="lab4-eff-val">95.2 %</p>
+                <p class="stat-delta neutral" id="lab4-eff-sub">Fracción convertida en T₂</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="source">Ecuación de conservación ampliada: Hibbeler (ec. 14-20) y Beer (secciones 13.6–13.8). Se supone pista recta de longitud d ≥ |h₁ − h₂|.</p>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECCIÓN 5: POTENCIA Y EFICIENCIA MECÁNICA                 -->
+    <!-- ========================================================= -->
+    <section id="sec-potencia" class="lesson-section reveal">
+      <p class="section-kicker">Sección 05 · Tasa temporal del trabajo</p>
+      <h2>La potencia mide qué tan rápido se entrega el trabajo para vencer la inercia o mantener el movimiento</h2>
+
+      <div class="prose-col">
+        <p>
+          Dos motores pueden realizar exactamente el mismo trabajo total para elevar una carga o acelerar un vehículo desde el reposo, pero diferir radicalmente en el tiempo que tardan en lograrlo. La <strong>potencia</strong> \( P \) mide la rapidez temporal a la que se efectúa el trabajo:
+        </p>
+      </div>
+
+      <div class="eq-block">
+        <div class="eq-label">Potencia instantánea, promedio y eficiencia mecánica</div>
+        <div class="eq-math">
+          $$P_{\text{prom}} = \frac{\Delta U}{\Delta t} \qquad\qquad P = \frac{dU}{dt} = \vec{F}\cdot\vec{v} = F\,v\cos\alpha \qquad\qquad \eta = \frac{P_{\text{salida}}}{P_{\text{entrada}}}$$
+        </div>
+        <p class="eq-note">
+          Si un cuerpo parte del reposo (\( v = 0 \)) bajo una fuerza impulsora constante, la potencia instantánea requerida arranca en \( 0\,\text{W} \) en \( t = 0 \) y crece linealmente conforme aumenta la rapidez \( v(t) = a\,t \). Debido a pérdidas térmicas y de fricción, la eficiencia mecánica \( \eta \) es siempre menor que \( 1 \).
+        </p>
+      </div>
+
+      <div class="prose-col">
+        <p>
+          Para un cuerpo rígido en rotación sometido a un par de momento constante \( M \) con velocidad angular \( \omega \) (en rad/s), la misma expresión adopta la forma análoga \( P = M\,\omega \) (Beer §17.7). En motores industriales es habitual convertir entre watts (\( 1\,\text{W} = 1\,\text{J/s} \)) y caballos de potencia (\( 1\,\text{hp} = 746\,\text{W} = 550\,\text{ft}\cdot\text{lb/s} \)).
+        </p>
+      </div>
+
+      <div class="figure-band">
+        <div class="chart-header">
+          <h3 class="chart-title">Evolución temporal de la potencia al acelerar un embalaje desde el reposo</h3>
+          <p class="chart-sub">Compara la potencia útil de salida P(t) = F·v(t), la potencia de entrada requerida por el motor P_ent = P/η y la potencia promedio.</p>
+        </div>
+
+        <div class="lab-grid">
+          <div class="lab-controls">
+            <div class="control-group">
+              <div class="control-row-head">
+                <label class="ctrl-label" for="lab5-f-num">Fuerza horizontal de empuje F (N)</label>
+                <span class="ctrl-readout" id="lab5-f-out">250 N</span>
+              </div>
+              <div class="dual-input">
+                <input type="range" id="lab5-f-range" min="50" max="800" step="10" value="250" oninput="lab5SyncFFromSlider(this.value)">
+                <input type="number" id="lab5-f-num" min="50" max="800" step="10" value="250" oninput="lab5SyncFFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-row-head">
+                <label class="ctrl-label" for="lab5-m-num">Masa del embalaje m (kg)</label>
+                <span class="ctrl-readout" id="lab5-m-out">50 kg</span>
+              </div>
+              <div class="dual-input">
+                <input type="range" id="lab5-m-range" min="10" max="200" step="5" value="50" oninput="lab5SyncMFromSlider(this.value)">
+                <input type="number" id="lab5-m-num" min="10" max="200" step="5" value="50" oninput="lab5SyncMFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-row-head">
+                <label class="ctrl-label" for="lab5-mu-num">Fricción cinética piso-embalaje μₖ</label>
+                <span class="ctrl-readout" id="lab5-mu-out">0.20</span>
+              </div>
+              <div class="dual-input">
+                <input type="range" id="lab5-mu-range" min="0" max="0.50" step="0.02" value="0.20" oninput="lab5SyncMuFromSlider(this.value)">
+                <input type="number" id="lab5-mu-num" min="0" max="0.50" step="0.02" value="0.20" oninput="lab5SyncMuFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-row-head">
+                <label class="ctrl-label" for="lab5-t-num">Instante de evaluación t (s)</label>
+                <span class="ctrl-readout" id="lab5-t-out">4.0 s</span>
+              </div>
+              <div class="dual-input">
+                <input type="range" id="lab5-t-range" min="1" max="10" step="0.5" value="4" oninput="lab5SyncTFromSlider(this.value)">
+                <input type="number" id="lab5-t-num" min="1" max="10" step="0.5" value="4" oninput="lab5SyncTFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-row-head">
+                <label class="ctrl-label" for="lab5-eff-num">Eficiencia del motor η (%)</label>
+                <span class="ctrl-readout" id="lab5-eff-out">85 %</span>
+              </div>
+              <div class="dual-input">
+                <input type="range" id="lab5-eff-range" min="40" max="100" step="1" value="85" oninput="lab5SyncEffFromSlider(this.value)">
+                <input type="number" id="lab5-eff-num" min="40" max="100" step="1" value="85" oninput="lab5SyncEffFromNumber(this.value)">
+              </div>
+            </div>
+          </div>
+
+          <div class="lab-visual">
+            <svg id="lab5-svg" class="svg-frame-tall" viewBox="0 0 640 300" role="img" aria-label="Gráfica temporal de potencia instantánea de salida, potencia de entrada requerida y potencia promedio desde el reposo"></svg>
+
+            <div class="stat-row">
+              <div class="stat">
+                <p class="stat-label">Potencia instantánea P_sal(t)</p>
+                <p class="figure-value" id="lab5-pout-val">3038 W</p>
+                <p class="stat-delta" id="lab5-pout-hp">4.07 hp (en t = 4.0 s)</p>
+              </div>
+              <div class="stat">
+                <p class="stat-label">Potencia de entrada P_ent(t)</p>
+                <p class="figure-value" id="lab5-pin-val">3574 W</p>
+                <p class="stat-delta compare" id="lab5-pin-hp">4.79 hp suministrados</p>
+              </div>
+              <div class="stat">
+                <p class="stat-label">Aceleración y rapidez final</p>
+                <p class="figure-value" id="lab5-v-val">12.15 m/s</p>
+                <p class="stat-delta neutral" id="lab5-a-sub">a = 3.04 m/s² · P̄ = 1519 W</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="source">Adaptado de Hibbeler, Ejemplo 14.7 y sección 14.4; Beer, sección 13.5 (1 hp = 746 W).</p>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECCIÓN 6: SÍNTESIS TEÓRICA Y AUTOEVALUACIÓN              -->
+    <!-- ========================================================= -->
+    <section id="sec-resumen" class="lesson-section reveal">
+      <p class="section-kicker">Sección 06 · Referencia rápida y comprobación</p>
+      <h2>Síntesis de ecuaciones y problemas resueltos de verificación</h2>
+
+      <div class="prose-col">
+        <p>
+          La tabla concentra las relaciones operativas de la Unidad IV para abordar cualquier sistema que inicia en reposo (\( T_1 = 0 \)) o cambia de estado energético.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Concepto</th>
+              <th>Formulación matemática</th>
+              <th>Interpretación física</th>
+              <th class="num">Unidades SI</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Trabajo (fuerza constante)</strong></td>
+              <td class="mono-cell">U = (F·cos α)·Δs</td>
+              <td>Producto de la componente tangencial por el desplazamiento rectilíneo; área rectangular.</td>
+              <td class="mono-cell num">J (N·m)</td>
+            </tr>
+            <tr>
+              <td><strong>Trabajo del peso</strong></td>
+              <td class="mono-cell">U_W = −W·Δy = −mg·Δy</td>
+              <td>Independiente de la trayectoria; positivo al descender y negativo al ascender.</td>
+              <td class="mono-cell num">J</td>
+            </tr>
+            <tr>
+              <td><strong>Trabajo de un resorte</strong></td>
+              <td class="mono-cell">U_s = ½k·s₁² − ½k·s₂²</td>
+              <td>Área del trapezoide bajo F = k·s; negativo si el resorte se estira o comprime más.</td>
+              <td class="mono-cell num">J</td>
+            </tr>
+            <tr>
+              <td><strong>Trabajo (fuerza variable)</strong></td>
+              <td class="mono-cell">U = ∫ F(s)·cos α ds</td>
+              <td>Área exacta bajo la curva fuerza-desplazamiento entre s₁ y s₂.</td>
+              <td class="mono-cell num">J</td>
+            </tr>
+            <tr>
+              <td><strong>Energía cinética</strong></td>
+              <td class="mono-cell">T = ½m·v²</td>
+              <td>Escalar siempre positivo (T = 0 J en reposo); equivale al trabajo para alcanzar v desde v₁ = 0.</td>
+              <td class="mono-cell num">J</td>
+            </tr>
+            <tr>
+              <td><strong>Teorema trabajo-energía</strong></td>
+              <td class="mono-cell">T₁ + ΣU₁→₂ = T₂</td>
+              <td>Para un cuerpo en reposo (T₁ = 0), el trabajo neto iguala la energía cinética final T₂.</td>
+              <td class="mono-cell num">J</td>
+            </tr>
+            <tr>
+              <td><strong>Potencia y eficiencia</strong></td>
+              <td class="mono-cell">P = F·v·cos α · η = P_sal/P_ent</td>
+              <td>Rapidez temporal de entrega de trabajo; nula en t = 0 si el cuerpo parte del reposo.</td>
+              <td class="mono-cell num">W (J/s)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Comprobación rápida de conceptos</h3>
+      <div class="prose-col">
+        <p>Pon a prueba tu criterio aplicando las ecuaciones de la unidad sin calculadora compleja:</p>
+      </div>
+
+      <div class="quiz-list">
+        <div class="quiz-item">
+          <p class="quiz-q">
+            1. Un paquete de \( 4\,\text{kg} \) parte del reposo (\( v_1 = 0 \)) y recibe un trabajo motor de \( +250\,\text{J} \), mientras la fricción disipa \( -50\,\text{J} \). ¿Cuál es su energía cinética final \( T_2 \) y su rapidez \( v_2 \)?
+          </p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" onclick="checkQuiz(1, this, false)">T₂ = 300 J · v₂ = 12.25 m/s</button>
+            <button type="button" class="quiz-opt" onclick="checkQuiz(1, this, true)">T₂ = 200 J · v₂ = 10.00 m/s</button>
+            <button type="button" class="quiz-opt" onclick="checkQuiz(1, this, false)">T₂ = 200 J · v₂ = 7.07 m/s</button>
+          </div>
+          <p class="quiz-feedback" id="quiz-fb-1"></p>
+        </div>
+
+        <div class="quiz-item">
+          <p class="quiz-q">
+            2. Un resorte con rigidez \( k = 200\,\text{N/m} \) está inicialmente comprimido \( x_1 = 0.30\,\text{m} \) y sostiene un bloque en reposo. Al soltarlo hasta la longitud natural (\( x_2 = 0 \)), ¿qué trabajo realiza el resorte sobre el bloque?
+          </p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" onclick="checkQuiz(2, this, false)">-9.0 J (trabajo negativo)</button>
+            <button type="button" class="quiz-opt" onclick="checkQuiz(2, this, true)">+9.0 J (trabajo positivo)</button>
+            <button type="button" class="quiz-opt" onclick="checkQuiz(2, this, false)">+30.0 J (trabajo positivo)</button>
+          </div>
+          <p class="quiz-feedback" id="quiz-fb-2"></p>
+        </div>
+
+        <div class="quiz-item">
+          <p class="quiz-q">
+            3. Un montacargas eléctrico eleva una carga de \( 1\,000\,\text{N} \) con rapidez constante de \( 3.0\,\text{m/s} \). Si la eficiencia del motor es \( \eta = 0.75 \), ¿qué potencia de entrada requiere el motor?
+          </p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" onclick="checkQuiz(3, this, false)">2 250 W (2.25 kW)</button>
+            <button type="button" class="quiz-opt" onclick="checkQuiz(3, this, false)">3 000 W (3.00 kW)</button>
+            <button type="button" class="quiz-opt" onclick="checkQuiz(3, this, true)">4 000 W (4.00 kW)</button>
+          </div>
+          <p class="quiz-feedback" id="quiz-fb-3"></p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="doc-footer">
+      Fuentes bibliográficas base: Beer, F. P., Johnston, E. R. &amp; Cornwell, P. J., <em>Mecánica Vectorial para Ingenieros: Dinámica</em> (9.ª ed., Capítulo 13 y Capítulo 17); Hibbeler, R. C., <em>Ingeniería Mecánica: Dinámica</em> (14.ª ed., Capítulo 14); Tipler, P. A. &amp; Mosca, G., <em>Física para la ciencia y la tecnología</em> (6.ª ed., Vol. 1).
+    </footer>
+  </main>
+
+  <script>
+    const G_CONST = 9.81;
+
+    function createSvgEl(tag, attrs) {
+      const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      if (attrs) {
+        for (const k in attrs) {
+          el.setAttribute(k, attrs[k]);
+        }
+      }
+      return el;
+    }
+
+    function clearSvg(svg) {
+      while (svg && svg.firstChild) {
+        svg.removeChild(svg.firstChild);
+      }
+    }
+
+    function clampVal(v, minV, maxV) {
+      const n = Number(v);
+      if (Number.isNaN(n)) return minV;
+      return Math.min(maxV, Math.max(minV, n));
+    }
+
+    function addArrow(svg, x1, y1, x2, y2, strokeVar, widthPx, dashed) {
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const len = Math.hypot(dx, dy);
+      if (len < 4) return;
+      const lineAttrs = {
+        x1: x1.toFixed(1),
+        y1: y1.toFixed(1),
+        x2: x2.toFixed(1),
+        y2: y2.toFixed(1),
+        stroke: strokeVar,
+        'stroke-width': String(widthPx),
+        'stroke-linecap': 'round'
+      };
+      if (dashed) lineAttrs['stroke-dasharray'] = '4 4';
+      svg.appendChild(createSvgEl('line', lineAttrs));
+
+      const ux = dx / len;
+      const uy = dy / len;
+      const headLen = 9;
+      const headHalf = 4.2;
+      const bx = x2 - ux * headLen;
+      const by = y2 - uy * headLen;
+      const p1x = bx - uy * headHalf;
+      const p1y = by + ux * headHalf;
+      const p2x = bx + uy * headHalf;
+      const p2y = by - ux * headHalf;
+      const poly = createSvgEl('polygon', {
+        points: `${x2.toFixed(1)},${y2.toFixed(1)} ${p1x.toFixed(1)},${p1y.toFixed(1)} ${p2x.toFixed(1)},${p2y.toFixed(1)}`,
+        fill: strokeVar
+      });
+      svg.appendChild(poly);
+    }
+
+    function addSvgText(svg, x, y, text, cls, anchor) {
+      const t = createSvgEl('text', {
+        x: x.toFixed(1),
+        y: y.toFixed(1),
+        class: cls || 'label-ink',
+        'text-anchor': anchor || 'start'
+      });
+      t.textContent = text;
+      svg.appendChild(t);
+      return t;
+    }
+
+    /* =====================================================================
+       LAB 1: TRABAJO ELEMENTAL Y ÁNGULO
+       ===================================================================== */
+    function lab1SyncForceFromSlider(val) {
+      const el = document.getElementById('lab1-force-num');
+      if (el) el.value = val;
+      lab1Update();
+    }
+    function lab1SyncForceFromNumber(val) {
+      const el = document.getElementById('lab1-force-range');
+      if (el) el.value = clampVal(val, 20, 400);
+      lab1Update();
+    }
+    function lab1SyncAngleFromSlider(val) {
+      const el = document.getElementById('lab1-angle-num');
+      if (el) el.value = val;
+      lab1Update();
+    }
+    function lab1SyncAngleFromNumber(val) {
+      const el = document.getElementById('lab1-angle-range');
+      if (el) el.value = clampVal(val, 0, 180);
+      lab1Update();
+    }
+    function lab1SyncDistFromSlider(val) {
+      const el = document.getElementById('lab1-dist-num');
+      if (el) el.value = val;
+      lab1Update();
+    }
+    function lab1SyncDistFromNumber(val) {
+      const el = document.getElementById('lab1-dist-range');
+      if (el) el.value = clampVal(val, 1, 20);
+      lab1Update();
+    }
+    function lab1SyncMuFromSlider(val) {
+      const el = document.getElementById('lab1-mu-num');
+      if (el) el.value = val;
+      lab1Update();
+    }
+    function lab1SyncMuFromNumber(val) {
+      const el = document.getElementById('lab1-mu-range');
+      if (el) el.value = clampVal(val, 0, 0.6);
+      lab1Update();
+    }
+    function lab1Preset(f, a, d, mu) {
+      const fn = document.getElementById('lab1-force-num');
+      const fr = document.getElementById('lab1-force-range');
+      const an = document.getElementById('lab1-angle-num');
+      const ar = document.getElementById('lab1-angle-range');
+      const dn = document.getElementById('lab1-dist-num');
+      const dr = document.getElementById('lab1-dist-range');
+      const mn = document.getElementById('lab1-mu-num');
+      const mr = document.getElementById('lab1-mu-range');
+      if (fn) fn.value = f;
+      if (fr) fr.value = f;
+      if (an) an.value = a;
+      if (ar) ar.value = a;
+      if (dn) dn.value = d;
+      if (dr) dr.value = d;
+      if (mn) mn.value = mu;
+      if (mr) mr.value = mu;
+      lab1Update();
+    }
+
+    function lab1Update() {
+      const fEl = document.getElementById('lab1-force-num');
+      const aEl = document.getElementById('lab1-angle-num');
+      const dEl = document.getElementById('lab1-dist-num');
+      const muEl = document.getElementById('lab1-mu-num');
+      if (!fEl || !aEl || !dEl || !muEl) return;
+
+      const F = clampVal(fEl.value, 20, 400);
+      const alpha = clampVal(aEl.value, 0, 180);
+      const ds = clampVal(dEl.value, 1, 20);
+      const mu = clampVal(muEl.value, 0, 0.6);
+
+      const fOut = document.getElementById('lab1-force-out');
+      const aOut = document.getElementById('lab1-angle-out');
+      const dOut = document.getElementById('lab1-dist-out');
+      const mOut = document.getElementById('lab1-mu-out');
+      if (fOut) fOut.textContent = `${F.toFixed(0)} N`;
+      if (aOut) aOut.textContent = `${alpha.toFixed(0)}°`;
+      if (dOut) dOut.textContent = `${ds.toFixed(1)} m`;
+      if (mOut) mOut.textContent = `${mu.toFixed(2)}`;
+
+      const rad = alpha * Math.PI / 180;
+      const Ft = F * Math.cos(rad);
+      const Fy = F * Math.sin(rad);
+      const mass = 10;
+      const W = mass * G_CONST;
+      const normal = Math.max(0, W - Fy);
+      const Ff = mu * normal;
+      const Uf = Ft * ds;
+      const Ufric = -Ff * ds;
+      const Unet = Uf + Ufric;
+
+      const ftVal = document.getElementById('lab1-ft-val');
+      const typeTag = document.getElementById('lab1-type-tag');
+      const ufVal = document.getElementById('lab1-uf-val');
+      const ufSub = document.getElementById('lab1-uf-sub');
+      const ufricVal = document.getElementById('lab1-ufric-val');
+      const netTag = document.getElementById('lab1-net-tag');
+
+      if (ftVal) ftVal.textContent = `${Ft >= 0 ? '+' : ''}${Ft.toFixed(1)} N`;
+      if (typeTag) {
+        if (Math.abs(Ft) < 0.5) {
+          typeTag.textContent = `Trabajo nulo (α = 90°)`;
+          typeTag.className = 'stat-delta neutral';
+        } else if (Ft > 0) {
+          typeTag.textContent = `Trabajo motor (positivo)`;
+          typeTag.className = 'stat-delta';
+        } else {
+          typeTag.textContent = `Trabajo resistente (negativo)`;
+          typeTag.className = 'stat-delta compare';
+        }
+      }
+      if (ufVal) ufVal.textContent = `${Uf >= 0 ? '+' : ''}${Uf.toFixed(1)} J`;
+      if (ufSub) ufSub.textContent = `${Ft.toFixed(1)} N × ${ds.toFixed(1)} m`;
+      if (ufricVal) ufricVal.textContent = `${Ufric.toFixed(1)} J`;
+      if (netTag) netTag.textContent = `Trabajo neto: ${Unet >= 0 ? '+' : ''}${Unet.toFixed(1)} J`;
+
+      // Render SVG
+      const svg = document.getElementById('lab1-svg');
+      if (!svg) return;
+      clearSvg(svg);
+
+      const groundY = 205;
+      const bx = 260;
+      const by = groundY - 46;
+      const bw = 72;
+      const bh = 46;
+      const cx = bx + bw / 2;
+      const cy = by + bh / 2;
+
+      // Ground baseline
+      svg.appendChild(createSvgEl('line', { x1: 30, y1: groundY, x2: 610, y2: groundY, class: 'baseline' }));
+      for (let gx = 40; gx <= 600; gx += 20) {
+        svg.appendChild(createSvgEl('line', { x1: gx, y1: groundY, x2: gx - 8, y2: groundY + 10, class: 'gridline' }));
+      }
+
+      // Displacement arrow dr along ground
+      const drLen = 60 + ds * 9;
+      addArrow(svg, cx, groundY + 26, cx + drLen, groundY + 26, 'var(--on-surface)', 2, false);
+      addSvgText(svg, cx + drLen / 2, groundY + 44, `Δs = ${ds.toFixed(1)} m`, 'label-ink', 'middle');
+
+      // Block body
+      svg.appendChild(createSvgEl('rect', {
+        x: bx, y: by, width: bw, height: bh,
+        fill: 'var(--surface-container-low)',
+        stroke: 'var(--on-surface)',
+        'stroke-width': '1.5'
+      }));
+      addSvgText(svg, cx, cy + 4, `m = 10 kg`, 'axis-tick', 'middle');
+
+      // Normal N and Weight W (gray context, perpendicular -> zero work)
+      addArrow(svg, cx, by + bh, cx, by + bh + 44, 'var(--data-context)', 1.6, false);
+      addSvgText(svg, cx + 8, by + bh + 38, `W = ${W.toFixed(1)} N`, 'axis-tick', 'start');
+      if (normal > 0.5) {
+        addArrow(svg, cx - 18, by, cx - 18, by - 36, 'var(--data-context)', 1.6, false);
+        addSvgText(svg, cx - 24, by - 30, `N = ${normal.toFixed(1)} N`, 'axis-tick', 'end');
+      }
+
+      // Friction arrow
+      if (Ff > 0.5) {
+        const fLen = Math.min(110, 22 + Ff * 1.1);
+        addArrow(svg, bx, groundY - 8, bx - fLen, groundY - 8, 'var(--data-2)', 2.2, false);
+        addSvgText(svg, bx - fLen - 6, groundY - 14, `F_f = ${Ff.toFixed(1)} N`, 'label-compare', 'end');
+      }
+
+      // Force vector F
+      const scaleF = 0.42;
+      const fx = F * scaleF * Math.cos(rad);
+      const fy = F * scaleF * Math.sin(rad);
+      const endX = cx + fx;
+      const endY = cy - fy;
+
+      // Reference horizontal line from center
+      svg.appendChild(createSvgEl('line', {
+        x1: cx, y1: cy, x2: cx + 120, y2: cy,
+        class: 'gridline'
+      }));
+
+      // Tangential component Ft on horizontal axis
+      if (Math.abs(Ft) >= 1) {
+        const ftColor = Ft > 0 ? 'var(--data-1)' : 'var(--data-2)';
+        addArrow(svg, cx, cy, endX, cy, ftColor, 2.4, true);
+        svg.appendChild(createSvgEl('line', {
+          x1: endX, y1: endY, x2: endX, y2: cy,
+          class: 'gridline'
+        }));
+        addSvgText(svg, (cx + endX) / 2, cy + 16, `Fₜ = ${Ft.toFixed(1)} N`, Ft > 0 ? 'label-story' : 'label-compare', 'middle');
+      }
+
+      // Main force F arrow
+      addArrow(svg, cx, cy, endX, endY, 'var(--on-surface)', 2.6, false);
+      const fLabelX = endX + (fx >= 0 ? 8 : -8);
+      const fLabelAnchor = fx >= 0 ? 'start' : 'end';
+      addSvgText(svg, fLabelX, endY - 6, `F = ${F.toFixed(0)} N (α=${alpha.toFixed(0)}°)`, 'label-ink', fLabelAnchor);
+    }
+
+    /* =====================================================================
+       LAB 2: FUERZA CONSTANTE Y PLANO INCLINADO
+       ===================================================================== */
+    function lab2SyncPFromSlider(val) {
+      const el = document.getElementById('lab2-p-num');
+      if (el) el.value = val;
+      lab2Update();
+    }
+    function lab2SyncPFromNumber(val) {
+      const el = document.getElementById('lab2-p-range');
+      if (el) el.value = clampVal(val, 50, 600);
+      lab2Update();
+    }
+    function lab2SyncBetaFromSlider(val) {
+      const el = document.getElementById('lab2-beta-num');
+      if (el) el.value = val;
+      lab2Update();
+    }
+    function lab2SyncBetaFromNumber(val) {
+      const el = document.getElementById('lab2-beta-range');
+      if (el) el.value = clampVal(val, 0, 45);
+      lab2Update();
+    }
+    function lab2SyncSFromSlider(val) {
+      const el = document.getElementById('lab2-s-num');
+      if (el) el.value = val;
+      lab2Update();
+    }
+    function lab2SyncSFromNumber(val) {
+      const el = document.getElementById('lab2-s-range');
+      if (el) el.value = clampVal(val, 0.5, 10);
+      lab2Update();
+    }
+    function lab2SyncMFromSlider(val) {
+      lab2Update();
+    }
+    function lab2Preset(mode, p, beta, s, m, mu) {
+      const modeEl = document.getElementById('lab2-mode');
+      const pNum = document.getElementById('lab2-p-num');
+      const pRng = document.getElementById('lab2-p-range');
+      const bNum = document.getElementById('lab2-beta-num');
+      const bRng = document.getElementById('lab2-beta-range');
+      const sNum = document.getElementById('lab2-s-num');
+      const sRng = document.getElementById('lab2-s-range');
+      const mRng = document.getElementById('lab2-m-range');
+      const muNum = document.getElementById('lab2-mu-num');
+      if (modeEl) modeEl.value = mode;
+      if (pNum) pNum.value = p;
+      if (pRng) pRng.value = p;
+      if (bNum) bNum.value = beta;
+      if (bRng) bRng.value = beta;
+      if (sNum) sNum.value = s;
+      if (sRng) sRng.value = s;
+      if (mRng) mRng.value = m;
+      if (muNum) muNum.value = mu;
+      lab2Update();
+    }
+
+    function lab2Update() {
+      const modeEl = document.getElementById('lab2-mode');
+      const pEl = document.getElementById('lab2-p-num');
+      const bEl = document.getElementById('lab2-beta-num');
+      const sEl = document.getElementById('lab2-s-num');
+      const mEl = document.getElementById('lab2-m-range');
+      const muEl = document.getElementById('lab2-mu-num');
+      if (!modeEl || !pEl || !bEl || !sEl || !mEl || !muEl) return;
+
+      const mode = modeEl.value;
+      const P = clampVal(pEl.value, 50, 600);
+      const beta = clampVal(bEl.value, 0, 45);
+      const s = clampVal(sEl.value, 0.5, 10);
+      const m = clampVal(mEl.value, 2, 40);
+      const mu = clampVal(muEl.value, 0, 0.5);
+
+      const pOut = document.getElementById('lab2-p-out');
+      const bOut = document.getElementById('lab2-beta-out');
+      const sOut = document.getElementById('lab2-s-out');
+      const mOut = document.getElementById('lab2-m-out');
+      if (pOut) pOut.textContent = `${P.toFixed(0)} N`;
+      if (bOut) bOut.textContent = `${beta.toFixed(0)}°`;
+      if (sOut) sOut.textContent = `${s.toFixed(1)} m`;
+      if (mOut) mOut.textContent = `${m.toFixed(0)} kg`;
+
+      const bRad = beta * Math.PI / 180;
+      const W = m * G_CONST;
+      const FP_t = mode === 'horizontal' ? P * Math.cos(bRad) : P;
+      const normal = mode === 'horizontal' ? (W * Math.cos(bRad) + P * Math.sin(bRad)) : (W * Math.cos(bRad));
+      const Ff = mu * normal;
+      const Wt = W * Math.sin(bRad);
+
+      const Up = FP_t * s;
+      const dy = s * Math.sin(bRad);
+      const Uw = -W * dy;
+      const Ufric = -Ff * s;
+      const Utot = Up + Uw + Ufric;
+      const v2 = Utot > 0 ? Math.sqrt((2 * Utot) / m) : 0;
+
+      const upVal = document.getElementById('lab2-up-val');
+      const upSub = document.getElementById('lab2-up-sub');
+      const uwVal = document.getElementById('lab2-uw-val');
+      const uwSub = document.getElementById('lab2-uw-sub');
+      const utotVal = document.getElementById('lab2-utot-val');
+      const v2Sub = document.getElementById('lab2-v2-sub');
+
+      if (upVal) upVal.textContent = `+${Up.toFixed(1)} J`;
+      if (upSub) upSub.textContent = `F_P,t = ${FP_t.toFixed(1)} N × ${s.toFixed(1)} m`;
+      if (uwVal) uwVal.textContent = `${Uw.toFixed(1)} J`;
+      if (uwSub) uwSub.textContent = `Desnivel Δy = +${dy.toFixed(2)} m · U_f = ${Ufric.toFixed(1)} J`;
+      if (utotVal) utotVal.textContent = `${Utot >= 0 ? '+' : ''}${Utot.toFixed(1)} J`;
+      if (v2Sub) {
+        v2Sub.textContent = Utot > 0
+          ? `v₂ desde reposo: ${v2.toFixed(2)} m/s`
+          : `Fuerza insuficiente: permanece en reposo`;
+      }
+
+      // Render Dual SVG: Left = Inclined plane schematic, Right = Rectangular F_t vs s plot
+      const svg = document.getElementById('lab2-svg');
+      if (!svg) return;
+      clearSvg(svg);
+
+      // Left schematic (x: 20..270)
+      const ox = 40;
+      const oy = 250;
+      const rampLen = 210;
+      const rx = ox + rampLen * Math.cos(bRad);
+      const ry = oy - rampLen * Math.sin(bRad);
+
+      svg.appendChild(createSvgEl('line', { x1: 20, y1: oy, x2: 270, y2: oy, class: 'baseline' }));
+      svg.appendChild(createSvgEl('line', { x1: ox, y1: oy, x2: rx, y2: ry, stroke: 'var(--on-surface)', 'stroke-width': '2' }));
+      if (beta > 1) {
+        svg.appendChild(createSvgEl('line', { x1: rx, y1: oy, x2: rx, y2: ry, class: 'gridline' }));
+        addSvgText(svg, ox + 46, oy - 8, `β = ${beta.toFixed(0)}°`, 'axis-tick', 'start');
+      }
+
+      // Block position along ramp
+      const bPos = 60 + (s / 10) * 85;
+      const bxCenter = ox + bPos * Math.cos(bRad) - 18 * Math.sin(bRad);
+      const byCenter = oy - bPos * Math.sin(bRad) - 18 * Math.cos(bRad);
+
+      const gBlock = createSvgEl('g', {
+        transform: `translate(${bxCenter.toFixed(1)}, ${byCenter.toFixed(1)}) rotate(${(-beta).toFixed(1)})`
+      });
+      gBlock.appendChild(createSvgEl('rect', {
+        x: -20, y: -15, width: 40, height: 30,
+        fill: 'var(--surface-container-low)',
+        stroke: 'var(--on-surface)',
+        'stroke-width': '1.5'
+      }));
+      svg.appendChild(gBlock);
+
+      // Push arrow P
+      const pLen = 35 + (P / 600) * 35;
+      if (mode === 'horizontal') {
+        addArrow(svg, bxCenter - 25 - pLen, byCenter, bxCenter - 24, byCenter, 'var(--data-1)', 2.4, false);
+        addSvgText(svg, bxCenter - 28 - pLen / 2, byCenter - 10, `P=${P.toFixed(0)}N`, 'label-story', 'middle');
+      } else {
+        const px1 = bxCenter - (26 + pLen) * Math.cos(bRad);
+        const py1 = byCenter + (26 + pLen) * Math.sin(bRad);
+        const px2 = bxCenter - 24 * Math.cos(bRad);
+        const py2 = byCenter + 24 * Math.sin(bRad);
+        addArrow(svg, px1, py1, px2, py2, 'var(--data-1)', 2.4, false);
+        addSvgText(svg, px1, py1 - 10, `P=${P.toFixed(0)}N`, 'label-story', 'start');
+      }
+
+      // Weight W arrow down
+      addArrow(svg, bxCenter, byCenter + 6, bxCenter, byCenter + 46, 'var(--data-2)', 2, false);
+      addSvgText(svg, bxCenter + 6, byCenter + 42, `W=${W.toFixed(0)}N`, 'label-compare', 'start');
+
+      // Right plot: F_t vs s rectangular work (x: 325..615, y: 35..250)
+      const px0 = 335;
+      const px1 = 610;
+      const py0 = 250; // F=0 baseline
+      const pyTop = 45;
+      const maxS = 10;
+      const maxF = 600;
+      const plotW = px1 - px0;
+      const plotH = py0 - pyTop;
+
+      // Horizontal gridlines
+      [150, 300, 450, 600].forEach(fv => {
+        const gy = py0 - (fv / maxF) * plotH;
+        svg.appendChild(createSvgEl('line', { x1: px0, y1: gy, x2: px1, y2: gy, class: 'gridline' }));
+        addSvgText(svg, px0 - 6, gy + 4, `${fv}`, 'axis-tick', 'end');
+      });
+      addSvgText(svg, px0 - 6, py0 + 4, `0`, 'axis-tick', 'end');
+      addSvgText(svg, px0, pyTop - 16, `Fₜ (N) — Área rectangular = U_P`, 'label-ink', 'start');
+
+      // Baseline
+      svg.appendChild(createSvgEl('line', { x1: px0, y1: py0, x2: px1, y2: py0, class: 'baseline' }));
+      [0, 2, 4, 6, 8, 10].forEach(sv => {
+        const gx = px0 + (sv / maxS) * plotW;
+        addSvgText(svg, gx, py0 + 18, `${sv} m`, 'axis-tick', 'middle');
+      });
+
+      // Shaded work rectangle
+      const rectW = (s / maxS) * plotW;
+      const fClamp = Math.min(maxF, FP_t);
+      const rectY = py0 - (fClamp / maxF) * plotH;
+      const rectH = py0 - rectY;
+      svg.appendChild(createSvgEl('rect', {
+        x: px0, y: rectY, width: rectW, height: rectH,
+        class: 'area-story'
+      }));
+      svg.appendChild(createSvgEl('line', {
+        x1: px0, y1: rectY, x2: px0 + rectW, y2: rectY,
+        class: 'series-story'
+      }));
+      svg.appendChild(createSvgEl('circle', {
+        cx: px0 + rectW, cy: rectY, r: 4,
+        class: 'series-story-end'
+      }));
+
+      // Net resistive force reference line (Wt + Ff) in blue
+      const fRes = Math.min(maxF, Wt + Ff);
+      if (fRes > 1) {
+        const resY = py0 - (fRes / maxF) * plotH;
+        svg.appendChild(createSvgEl('line', {
+          x1: px0, y1: resY, x2: px0 + rectW, y2: resY,
+          class: 'series-compare'
+        }));
+        const resNearRight = rectW > plotW - 68;
+        addSvgText(svg, px0 + rectW + (resNearRight ? -6 : 6), resY - 6, `Wₜ+F_f`, 'label-compare', resNearRight ? 'end' : 'start');
+      }
+
+      addSvgText(svg, px0 + rectW / 2, rectY - 8, `U_P = +${Up.toFixed(0)} J`, 'label-story', 'middle');
+    }
+
+    /* =====================================================================
+       LAB 3: FUERZA VARIABLE E INTEGRACIÓN
+       ===================================================================== */
+    function lab3ModelChanged() {
+      const mEl = document.getElementById('lab3-model');
+      const pNum = document.getElementById('lab3-param-num');
+      const pRng = document.getElementById('lab3-param-range');
+      const pLbl = document.getElementById('lab3-param-label');
+      if (!mEl || !pNum || !pRng || !pLbl) return;
+
+      if (mEl.value === 'spring') {
+        pLbl.textContent = `Constante del resorte k (N/m)`;
+        pRng.min = 10; pRng.max = 500; pRng.step = 5;
+        pNum.min = 10; pNum.max = 500; pNum.step = 5;
+        if (Number(pNum.value) > 500) { pNum.value = 120; pRng.value = 120; }
+      } else if (mEl.value === 'quad') {
+        pLbl.textContent = `Fuerza base F₀ en F₀ + 2s² (N)`;
+        pRng.min = 20; pRng.max = 600; pRng.step = 10;
+        pNum.min = 20; pNum.max = 600; pNum.step = 10;
+      } else {
+        pLbl.textContent = `Fuerza inicial F₀ en F₀·e^(-0.25s) (N)`;
+        pRng.min = 50; pRng.max = 600; pRng.step = 10;
+        pNum.min = 50; pNum.max = 600; pNum.step = 10;
+      }
+      lab3Update();
+    }
+    function lab3SyncParamFromSlider(val) {
+      const el = document.getElementById('lab3-param-num');
+      if (el) el.value = val;
+      lab3Update();
+    }
+    function lab3SyncParamFromNumber(val) {
+      const el = document.getElementById('lab3-param-range');
+      if (el) el.value = val;
+      lab3Update();
+    }
+    function lab3SyncS1FromSlider(val) {
+      const el = document.getElementById('lab3-s1-num');
+      if (el) el.value = val;
+      lab3Update();
+    }
+    function lab3SyncS1FromNumber(val) {
+      const el = document.getElementById('lab3-s1-range');
+      if (el) el.value = clampVal(val, 0, 5);
+      lab3Update();
+    }
+    function lab3SyncS2FromSlider(val) {
+      const el = document.getElementById('lab3-s2-num');
+      if (el) el.value = val;
+      lab3Update();
+    }
+    function lab3SyncS2FromNumber(val) {
+      const el = document.getElementById('lab3-s2-range');
+      if (el) el.value = clampVal(val, 0.5, 8);
+      lab3Update();
+    }
+    function lab3Preset(model, param, s1, s2) {
+      const mEl = document.getElementById('lab3-model');
+      const pNum = document.getElementById('lab3-param-num');
+      const pRng = document.getElementById('lab3-param-range');
+      const s1Num = document.getElementById('lab3-s1-num');
+      const s1Rng = document.getElementById('lab3-s1-range');
+      const s2Num = document.getElementById('lab3-s2-num');
+      const s2Rng = document.getElementById('lab3-s2-range');
+      if (mEl) mEl.value = model;
+      lab3ModelChanged();
+      if (pNum) pNum.value = param;
+      if (pRng) pRng.value = param;
+      if (s1Num) s1Num.value = s1;
+      if (s1Rng) s1Rng.value = s1;
+      if (s2Num) s2Num.value = s2;
+      if (s2Rng) s2Rng.value = s2;
+      lab3Update();
+    }
+
+    function lab3Update() {
+      const mEl = document.getElementById('lab3-model');
+      const pEl = document.getElementById('lab3-param-num');
+      const s1El = document.getElementById('lab3-s1-num');
+      const s2El = document.getElementById('lab3-s2-num');
+      if (!mEl || !pEl || !s1El || !s2El) return;
+
+      const model = mEl.value;
+      const param = Math.max(10, Number(pEl.value) || 30);
+      let s1 = clampVal(s1El.value, 0, 5);
+      let s2 = clampVal(s2El.value, 0.5, 8);
+      if (s2 <= s1 + 0.2) {
+        s2 = Math.min(8, s1 + 0.5);
+      }
+
+      const pOut = document.getElementById('lab3-param-out');
+      const s1Out = document.getElementById('lab3-s1-out');
+      const s2Out = document.getElementById('lab3-s2-out');
+      if (pOut) pOut.textContent = model === 'spring' ? `${param.toFixed(0)} N/m` : `${param.toFixed(0)} N`;
+      if (s1Out) s1Out.textContent = `${s1.toFixed(1)} m`;
+      if (s2Out) s2Out.textContent = `${s2.toFixed(1)} m`;
+
+      function fFunc(s) {
+        if (model === 'spring') return param * s;
+        if (model === 'quad') return param + 2 * s * s;
+        return param * Math.exp(-0.25 * s);
+      }
+
+      let areaVal = 0;
+      if (model === 'spring') {
+        areaVal = 0.5 * param * (s2 * s2 - s1 * s1);
+      } else if (model === 'quad') {
+        areaVal = param * (s2 - s1) + (2 / 3) * (s2 * s2 * s2 - s1 * s1 * s1);
+      } else {
+        areaVal = (param / 0.25) * (Math.exp(-0.25 * s1) - Math.exp(-0.25 * s2));
+      }
+
+      const ds = s2 - s1;
+      const fMean = areaVal / ds;
+
+      const areaEl = document.getElementById('lab3-area-val');
+      const areaSub = document.getElementById('lab3-area-sub');
+      const secLbl = document.getElementById('lab3-secondary-label');
+      const sprVal = document.getElementById('lab3-spring-val');
+      const sprSub = document.getElementById('lab3-spring-sub');
+      const fmeanEl = document.getElementById('lab3-fmean-val');
+
+      if (areaEl) areaEl.textContent = `${areaVal.toFixed(1)} J`;
+      if (areaSub) areaSub.textContent = `Trabajo externo en Δs = ${ds.toFixed(1)} m`;
+      if (fmeanEl) fmeanEl.textContent = `${fMean.toFixed(1)} N`;
+
+      if (model === 'spring') {
+        if (secLbl) secLbl.textContent = `Trabajo del resorte sobre el cuerpo`;
+        if (sprVal) sprVal.textContent = `${(-areaVal).toFixed(1)} J`;
+        if (sprSub) sprSub.textContent = `½k(s₁² − s₂²) = ${(-areaVal).toFixed(1)} J`;
+      } else {
+        const f1 = fFunc(s1);
+        const f2 = fFunc(s2);
+        if (secLbl) secLbl.textContent = `Rango de fuerza F(s₁) → F(s₂)`;
+        if (sprVal) sprVal.textContent = `${f1.toFixed(0)} → ${f2.toFixed(0)} N`;
+        if (sprSub) sprSub.textContent = `Incremento neto: ${(f2 - f1 >= 0 ? '+' : '')}${(f2 - f1).toFixed(1)} N`;
+      }
+
+      // Render SVG curve
+      const svg = document.getElementById('lab3-svg');
+      if (!svg) return;
+      clearSvg(svg);
+
+      const px0 = 64;
+      const px1 = 595;
+      const py0 = 260;
+      const pyTop = 34;
+      const maxS = 8;
+      const plotW = px1 - px0;
+      const plotH = py0 - pyTop;
+
+      // Determine y max across [0, 8]
+      let maxF = 100;
+      for (let i = 0; i <= 40; i++) {
+        const sv = (i / 40) * maxS;
+        const fv = fFunc(sv);
+        if (fv > maxF) maxF = fv;
+      }
+      maxF = Math.ceil(maxF * 1.12 / 50) * 50;
+
+      // Gridlines
+      for (let k = 1; k <= 4; k++) {
+        const fv = (k / 4) * maxF;
+        const gy = py0 - (fv / maxF) * plotH;
+        svg.appendChild(createSvgEl('line', { x1: px0, y1: gy, x2: px1, y2: gy, class: 'gridline' }));
+        addSvgText(svg, px0 - 8, gy + 4, `${fv.toFixed(0)}`, 'axis-tick', 'end');
+      }
+      addSvgText(svg, px0 - 8, py0 + 4, `0`, 'axis-tick', 'end');
+      addSvgText(svg, px0, pyTop - 14, `F(s) [N]`, 'label-ink', 'start');
+
+      // Baseline
+      svg.appendChild(createSvgEl('line', { x1: px0, y1: py0, x2: px1, y2: py0, class: 'baseline' }));
+      for (let sv = 0; sv <= 8; sv += 1) {
+        const gx = px0 + (sv / maxS) * plotW;
+        addSvgText(svg, gx, py0 + 18, `${sv} m`, 'axis-tick', 'middle');
+      }
+
+      // Shaded integration polygon between s1 and s2
+      const steps = 40;
+      let areaPts = `${(px0 + (s1 / maxS) * plotW).toFixed(1)},${py0} `;
+      let curveSegPts = '';
+      for (let i = 0; i <= steps; i++) {
+        const sv = s1 + (i / steps) * (s2 - s1);
+        const fv = fFunc(sv);
+        const x = px0 + (sv / maxS) * plotW;
+        const y = py0 - (fv / maxF) * plotH;
+        areaPts += `${x.toFixed(1)},${y.toFixed(1)} `;
+        curveSegPts += `${x.toFixed(1)},${y.toFixed(1)} `;
+      }
+      areaPts += `${(px0 + (s2 / maxS) * plotW).toFixed(1)},${py0}`;
+      svg.appendChild(createSvgEl('polygon', { points: areaPts, class: 'area-story' }));
+
+      // Context curve across [0, 8]
+      let fullPts = '';
+      for (let i = 0; i <= 64; i++) {
+        const sv = (i / 64) * maxS;
+        const fv = fFunc(sv);
+        const x = px0 + (sv / maxS) * plotW;
+        const y = py0 - (fv / maxF) * plotH;
+        fullPts += `${x.toFixed(1)},${y.toFixed(1)} `;
+      }
+      svg.appendChild(createSvgEl('polyline', { points: fullPts.trim(), class: 'series-context' }));
+
+      // Active curve segment in story orange
+      svg.appendChild(createSvgEl('polyline', { points: curveSegPts.trim(), class: 'series-story' }));
+
+      // Mean equivalent constant force line in blue
+      const meanY = py0 - (fMean / maxF) * plotH;
+      const xS1 = px0 + (s1 / maxS) * plotW;
+      const xS2 = px0 + (s2 / maxS) * plotW;
+      const nearRight3 = xS2 > px1 - 115;
+      const lblAnchor3 = nearRight3 ? 'end' : 'start';
+      const lblDx3 = nearRight3 ? -8 : 8;
+      svg.appendChild(createSvgEl('line', {
+        x1: xS1, y1: meanY, x2: xS2, y2: meanY,
+        class: 'series-compare',
+        'stroke-dasharray': '5 4'
+      }));
+      svg.appendChild(createSvgEl('circle', { cx: xS2, cy: meanY, r: 3.5, class: 'series-compare-end' }));
+      addSvgText(svg, xS2 + lblDx3, meanY - 6, `F̄ = ${fMean.toFixed(1)} N`, 'label-compare', lblAnchor3);
+
+      // Endpoint dot and label on active curve
+      const endY = py0 - (fFunc(s2) / maxF) * plotH;
+      svg.appendChild(createSvgEl('circle', { cx: xS2, cy: endY, r: 4.5, class: 'series-story-end' }));
+      addSvgText(svg, xS2 + lblDx3, endY - 8, `Área = ${areaVal.toFixed(1)} J`, 'label-story', lblAnchor3);
+
+      // Vertical boundary guides at s1 and s2
+      svg.appendChild(createSvgEl('line', { x1: xS1, y1: py0, x2: xS1, y2: py0 - (fFunc(s1) / maxF) * plotH, class: 'gridline' }));
+      svg.appendChild(createSvgEl('line', { x1: xS2, y1: py0, x2: xS2, y2: endY, class: 'gridline' }));
+    }
+
+    /* =====================================================================
+       LAB 4: ENERGÍAS APLICADAS EN UN CUERPO EN REPOSO
+       ===================================================================== */
+    function lab4SyncMFromSlider(val) {
+      const el = document.getElementById('lab4-m-num');
+      if (el) el.value = val;
+      lab4Update();
+    }
+    function lab4SyncMFromNumber(val) {
+      const el = document.getElementById('lab4-m-range');
+      if (el) el.value = clampVal(val, 1, 100);
+      lab4Update();
+    }
+    function lab4SyncH1FromSlider(val) { lab4Update(); }
+    function lab4SyncX1FromSlider(val) { lab4Update(); }
+    function lab4SyncFextFromSlider(val) {
+      const el = document.getElementById('lab4-fext-num');
+      if (el) el.value = val;
+      lab4Update();
+    }
+    function lab4SyncFextFromNumber(val) {
+      const el = document.getElementById('lab4-fext-range');
+      if (el) el.value = clampVal(val, 0, 500);
+      lab4Update();
+    }
+    function lab4SyncDFromSlider(val) { lab4Update(); }
+
+    function lab4Preset(m, h1, h2, x1, k, fext, d, mu) {
+      const mN = document.getElementById('lab4-m-num');
+      const mR = document.getElementById('lab4-m-range');
+      const h1R = document.getElementById('lab4-h1-range');
+      const h2N = document.getElementById('lab4-h2-num');
+      const x1R = document.getElementById('lab4-x1-range');
+      const kN = document.getElementById('lab4-k-num');
+      const fN = document.getElementById('lab4-fext-num');
+      const fR = document.getElementById('lab4-fext-range');
+      const dR = document.getElementById('lab4-d-range');
+      const muN = document.getElementById('lab4-mu-num');
+
+      if (mN) mN.value = m;
+      if (mR) mR.value = m;
+      if (h1R) h1R.value = h1;
+      if (h2N) h2N.value = h2;
+      if (x1R) x1R.value = x1;
+      if (kN) kN.value = k;
+      if (fN) fN.value = fext;
+      if (fR) fR.value = fext;
+      if (dR) dR.value = d;
+      if (muN) muN.value = mu;
+      lab4Update();
+    }
+
+    function lab4Update() {
+      const mEl = document.getElementById('lab4-m-num');
+      const h1El = document.getElementById('lab4-h1-range');
+      const h2El = document.getElementById('lab4-h2-num');
+      const x1El = document.getElementById('lab4-x1-range');
+      const kEl = document.getElementById('lab4-k-num');
+      const fEl = document.getElementById('lab4-fext-num');
+      const dEl = document.getElementById('lab4-d-range');
+      const muEl = document.getElementById('lab4-mu-num');
+      if (!mEl || !h1El || !h2El || !x1El || !kEl || !fEl || !dEl || !muEl) return;
+
+      const m = clampVal(mEl.value, 1, 100);
+      const h1 = clampVal(h1El.value, 0, 20);
+      const h2 = clampVal(h2El.value, 0, 20);
+      const x1 = clampVal(x1El.value, 0, 1.5);
+      const k = clampVal(kEl.value, 0, 2000);
+      const fext = clampVal(fEl.value, 0, 500);
+      const dInput = clampVal(dEl.value, 1, 20);
+      const mu = clampVal(muEl.value, 0, 0.6);
+
+      const dEff = Math.max(dInput, Math.abs(h1 - h2));
+      const horizProj = Math.sqrt(Math.max(0, dEff * dEff - (h1 - h2) * (h1 - h2)));
+
+      const mOut = document.getElementById('lab4-m-out');
+      const hOut = document.getElementById('lab4-h-out');
+      const xOut = document.getElementById('lab4-x1-out');
+      const fOut = document.getElementById('lab4-fext-out');
+      const dOut = document.getElementById('lab4-d-out');
+
+      if (mOut) mOut.textContent = `${m.toFixed(0)} kg`;
+      if (hOut) hOut.textContent = `${h1.toFixed(1)} m`;
+      if (xOut) xOut.textContent = `${x1.toFixed(2)} m`;
+      if (fOut) fOut.textContent = `${fext.toFixed(0)} N`;
+      if (dOut) dOut.textContent = `${dEff.toFixed(1)} m`;
+
+      const dVg = m * G_CONST * (h1 - h2);
+      const Ve1 = 0.5 * k * x1 * x1;
+      const Uext = fext * dEff;
+      const Ufric = -mu * m * G_CONST * horizProj;
+
+      const T2raw = dVg + Ve1 + Uext + Ufric;
+      const T2 = Math.max(0, T2raw);
+      const v2 = T2 > 0 ? Math.sqrt((2 * T2) / m) : 0;
+
+      const totalPosInputs = Math.max(0, dVg) + Ve1 + Uext;
+      const effPct = totalPosInputs > 0.01 ? Math.min(100, (T2 / totalPosInputs) * 100) : 0;
+
+      // Update bars
+      const maxBar = Math.max(100, Math.abs(dVg), Ve1, Uext, Math.abs(Ufric), T2);
+      const bVg = document.getElementById('lab4-bar-vg');
+      const bVe = document.getElementById('lab4-bar-ve');
+      const bUext = document.getElementById('lab4-bar-uext');
+      const bUfric = document.getElementById('lab4-bar-ufric');
+      if (bVg) bVg.style.width = `${Math.min(100, (Math.abs(dVg) / maxBar) * 100).toFixed(1)}%`;
+      if (bVe) bVe.style.width = `${Math.min(100, (Ve1 / maxBar) * 100).toFixed(1)}%`;
+      if (bUext) bUext.style.width = `${Math.min(100, (Uext / maxBar) * 100).toFixed(1)}%`;
+      if (bUfric) bUfric.style.width = `${Math.min(100, (Math.abs(Ufric) / maxBar) * 100).toFixed(1)}%`;
+
+      const vVg = document.getElementById('lab4-val-vg');
+      const vVe = document.getElementById('lab4-val-ve');
+      const vUext = document.getElementById('lab4-val-uext');
+      const vUfric = document.getElementById('lab4-val-ufric');
+      if (vVg) vVg.textContent = `${dVg >= 0 ? '+' : ''}${dVg.toFixed(1)} J`;
+      if (vVe) vVe.textContent = `+${Ve1.toFixed(1)} J`;
+      if (vUext) vUext.textContent = `+${Uext.toFixed(1)} J`;
+      if (vUfric) vUfric.textContent = `${Ufric.toFixed(1)} J`;
+
+      const statusNote = document.getElementById('lab4-status-note');
+      if (statusNote) {
+        if (T2raw > 0) {
+          statusNote.className = 'status-note';
+          statusNote.textContent = `El balance neto entrega +${T2.toFixed(1)} J al cuerpo en reposo, acelerándolo hasta ${v2.toFixed(2)} m/s.`;
+        } else {
+          statusNote.className = 'status-note warn';
+          statusNote.textContent = `Las pérdidas por fricción o la subida superan la energía aplicada (déficit de ${Math.abs(T2raw).toFixed(1)} J): el cuerpo permanece en reposo (v₂ = 0 m/s).`;
+        }
+      }
+
+      const t2El = document.getElementById('lab4-t2-val');
+      const v2El = document.getElementById('lab4-v2-val');
+      const v2Kmh = document.getElementById('lab4-v2-kmh');
+      const effEl = document.getElementById('lab4-eff-val');
+      if (t2El) t2El.textContent = `${T2.toFixed(1)} J`;
+      if (v2El) v2El.textContent = `${v2.toFixed(2)} m/s`;
+      if (v2Kmh) v2Kmh.textContent = `${(v2 * 3.6).toFixed(1)} km/h`;
+      if (effEl) effEl.textContent = `${effPct.toFixed(1)} %`;
+
+      // Render parabolic T(v) = 0.5 m v^2 SVG
+      const svg = document.getElementById('lab4-svg');
+      if (!svg) return;
+      clearSvg(svg);
+
+      const px0 = 64;
+      const px1 = 590;
+      const py0 = 205;
+      const pyTop = 28;
+      const plotW = px1 - px0;
+      const plotH = py0 - pyTop;
+
+      const maxV = Math.max(20, Math.ceil((v2 * 1.25) / 5) * 5);
+      const maxT = Math.ceil((0.5 * m * maxV * maxV) / 100) * 100;
+
+      for (let i = 1; i <= 4; i++) {
+        const tv = (i / 4) * maxT;
+        const gy = py0 - (tv / maxT) * plotH;
+        svg.appendChild(createSvgEl('line', { x1: px0, y1: gy, x2: px1, y2: gy, class: 'gridline' }));
+        addSvgText(svg, px0 - 8, gy + 4, `${tv.toFixed(0)}`, 'axis-tick', 'end');
+      }
+      addSvgText(svg, px0 - 8, py0 + 4, `0`, 'axis-tick', 'end');
+      addSvgText(svg, px0, pyTop - 10, `T(v) = ½mv² [J]`, 'label-ink', 'start');
+
+      svg.appendChild(createSvgEl('line', { x1: px0, y1: py0, x2: px1, y2: py0, class: 'baseline' }));
+      for (let i = 0; i <= 4; i++) {
+        const vv = (i / 4) * maxV;
+        const gx = px0 + (vv / maxV) * plotW;
+        addSvgText(svg, gx, py0 + 18, `${vv.toFixed(0)} m/s`, 'axis-tick', 'middle');
+      }
+
+      // Context full parabola
+      let fullPts = '';
+      for (let i = 0; i <= 50; i++) {
+        const vv = (i / 50) * maxV;
+        const tv = 0.5 * m * vv * vv;
+        const x = px0 + (vv / maxV) * plotW;
+        const y = py0 - (tv / maxT) * plotH;
+        fullPts += `${x.toFixed(1)},${y.toFixed(1)} `;
+      }
+      svg.appendChild(createSvgEl('polyline', { points: fullPts.trim(), class: 'series-context' }));
+
+      // Active trajectory from rest (v=0) up to v2
+      let activePts = '';
+      const actSteps = 30;
+      for (let i = 0; i <= actSteps; i++) {
+        const vv = (i / actSteps) * v2;
+        const tv = 0.5 * m * vv * vv;
+        const x = px0 + (vv / maxV) * plotW;
+        const y = py0 - (tv / maxT) * plotH;
+        activePts += `${x.toFixed(1)},${y.toFixed(1)} `;
+      }
+      svg.appendChild(createSvgEl('polyline', { points: activePts.trim(), class: 'series-story' }));
+
+      const opX = px0 + (v2 / maxV) * plotW;
+      const opY = py0 - (T2 / maxT) * plotH;
+      svg.appendChild(createSvgEl('line', { x1: opX, y1: py0, x2: opX, y2: opY, class: 'gridline' }));
+      svg.appendChild(createSvgEl('line', { x1: px0, y1: opY, x2: opX, y2: opY, class: 'gridline' }));
+      svg.appendChild(createSvgEl('circle', { cx: px0, cy: py0, r: 3.5, fill: 'var(--on-surface)' }));
+      svg.appendChild(createSvgEl('circle', { cx: opX, cy: opY, r: 5, class: 'series-story-end' }));
+
+      const lblAnchor = opX > px1 - 140 ? 'end' : 'start';
+      const lblOffset = opX > px1 - 140 ? -10 : 10;
+      addSvgText(svg, opX + lblOffset, opY - 8, `T₂ = ${T2.toFixed(0)} J (v₂ = ${v2.toFixed(2)} m/s)`, 'label-story', lblAnchor);
+    }
+
+    /* =====================================================================
+       LAB 5: POTENCIA INSTANTÁNEA Y EFICIENCIA DESDE EL REPOSO
+       ===================================================================== */
+    function lab5SyncFFromSlider(val) {
+      const el = document.getElementById('lab5-f-num');
+      if (el) el.value = val;
+      lab5Update();
+    }
+    function lab5SyncFFromNumber(val) {
+      const el = document.getElementById('lab5-f-range');
+      if (el) el.value = clampVal(val, 50, 800);
+      lab5Update();
+    }
+    function lab5SyncMFromSlider(val) {
+      const el = document.getElementById('lab5-m-num');
+      if (el) el.value = val;
+      lab5Update();
+    }
+    function lab5SyncMFromNumber(val) {
+      const el = document.getElementById('lab5-m-range');
+      if (el) el.value = clampVal(val, 10, 200);
+      lab5Update();
+    }
+    function lab5SyncMuFromSlider(val) {
+      const el = document.getElementById('lab5-mu-num');
+      if (el) el.value = val;
+      lab5Update();
+    }
+    function lab5SyncMuFromNumber(val) {
+      const el = document.getElementById('lab5-mu-range');
+      if (el) el.value = clampVal(val, 0, 0.5);
+      lab5Update();
+    }
+    function lab5SyncTFromSlider(val) {
+      const el = document.getElementById('lab5-t-num');
+      if (el) el.value = val;
+      lab5Update();
+    }
+    function lab5SyncTFromNumber(val) {
+      const el = document.getElementById('lab5-t-range');
+      if (el) el.value = clampVal(val, 1, 10);
+      lab5Update();
+    }
+    function lab5SyncEffFromSlider(val) {
+      const el = document.getElementById('lab5-eff-num');
+      if (el) el.value = val;
+      lab5Update();
+    }
+    function lab5SyncEffFromNumber(val) {
+      const el = document.getElementById('lab5-eff-range');
+      if (el) el.value = clampVal(val, 40, 100);
+      lab5Update();
+    }
+
+    function lab5Update() {
+      const fEl = document.getElementById('lab5-f-num');
+      const mEl = document.getElementById('lab5-m-num');
+      const muEl = document.getElementById('lab5-mu-num');
+      const tEl = document.getElementById('lab5-t-num');
+      const effEl = document.getElementById('lab5-eff-num');
+      if (!fEl || !mEl || !muEl || !tEl || !effEl) return;
+
+      const F = clampVal(fEl.value, 50, 800);
+      const m = clampVal(mEl.value, 10, 200);
+      const mu = clampVal(muEl.value, 0, 0.5);
+      const tEval = clampVal(tEl.value, 1, 10);
+      const effPct = clampVal(effEl.value, 40, 100);
+      const eta = effPct / 100;
+
+      const fOut = document.getElementById('lab5-f-out');
+      const mOut = document.getElementById('lab5-m-out');
+      const muOut = document.getElementById('lab5-mu-out');
+      const tOut = document.getElementById('lab5-t-out');
+      const eOut = document.getElementById('lab5-eff-out');
+      if (fOut) fOut.textContent = `${F.toFixed(0)} N`;
+      if (mOut) mOut.textContent = `${m.toFixed(0)} kg`;
+      if (muOut) muOut.textContent = `${mu.toFixed(2)}`;
+      if (tOut) tOut.textContent = `${tEval.toFixed(1)} s`;
+      if (eOut) eOut.textContent = `${effPct.toFixed(0)} %`;
+
+      const Ff = mu * m * G_CONST;
+      const Fnet = Math.max(0, F - Ff);
+      const a = Fnet / m;
+      const vT = a * tEval;
+      const Pout = F * vT;
+      const Pin = Pout / eta;
+      const Pavg = 0.5 * Pout;
+
+      const poutVal = document.getElementById('lab5-pout-val');
+      const poutHp = document.getElementById('lab5-pout-hp');
+      const pinVal = document.getElementById('lab5-pin-val');
+      const pinHp = document.getElementById('lab5-pin-hp');
+      const vVal = document.getElementById('lab5-v-val');
+      const aSub = document.getElementById('lab5-a-sub');
+
+      if (poutVal) poutVal.textContent = `${Pout.toFixed(0)} W`;
+      if (poutHp) poutHp.textContent = `${(Pout / 746).toFixed(2)} hp (en t = ${tEval.toFixed(1)} s)`;
+      if (pinVal) pinVal.textContent = `${Pin.toFixed(0)} W`;
+      if (pinHp) pinHp.textContent = `${(Pin / 746).toFixed(2)} hp suministrados`;
+      if (vVal) vVal.textContent = `${vT.toFixed(2)} m/s`;
+      if (aSub) {
+        aSub.textContent = a > 0
+          ? `a = ${a.toFixed(2)} m/s² · P̄ = ${Pavg.toFixed(0)} W`
+          : `F ≤ F_f (${Ff.toFixed(0)} N): permanece en reposo`;
+      }
+
+      // Render SVG Power vs time
+      const svg = document.getElementById('lab5-svg');
+      if (!svg) return;
+      clearSvg(svg);
+
+      const px0 = 64;
+      const px1 = 590;
+      const py0 = 250;
+      const pyTop = 34;
+      const maxT = 10;
+      const plotW = px1 - px0;
+      const plotH = py0 - pyTop;
+
+      const maxP_at10 = (F * a * maxT) / eta;
+      const maxP = Math.max(500, Math.ceil((maxP_at10 * 1.1) / 500) * 500);
+
+      for (let i = 1; i <= 4; i++) {
+        const pv = (i / 4) * maxP;
+        const gy = py0 - (pv / maxP) * plotH;
+        svg.appendChild(createSvgEl('line', { x1: px0, y1: gy, x2: px1, y2: gy, class: 'gridline' }));
+        addSvgText(svg, px0 - 8, gy + 4, `${pv.toFixed(0)}`, 'axis-tick', 'end');
+      }
+      addSvgText(svg, px0 - 8, py0 + 4, `0`, 'axis-tick', 'end');
+      addSvgText(svg, px0, pyTop - 14, `Potencia [W]`, 'label-ink', 'start');
+
+      svg.appendChild(createSvgEl('line', { x1: px0, y1: py0, x2: px1, y2: py0, class: 'baseline' }));
+      for (let tv = 0; tv <= 10; tv += 2) {
+        const gx = px0 + (tv / maxT) * plotW;
+        addSvgText(svg, gx, py0 + 18, `${tv} s`, 'axis-tick', 'middle');
+      }
+
+      // Full context lines up to t=10s
+      const yOut10 = py0 - ((F * a * maxT) / maxP) * plotH;
+      const yIn10 = py0 - (((F * a * maxT) / eta) / maxP) * plotH;
+      svg.appendChild(createSvgEl('line', { x1: px0, y1: py0, x2: px1, y2: yOut10, class: 'series-context' }));
+      svg.appendChild(createSvgEl('line', { x1: px0, y1: py0, x2: px1, y2: yIn10, class: 'series-context' }));
+
+      // Active lines up to tEval
+      const xEnd = px0 + (tEval / maxT) * plotW;
+      const yOutEnd = py0 - (Pout / maxP) * plotH;
+      const yInEnd = py0 - (Pin / maxP) * plotH;
+      const yAvg = py0 - (Pavg / maxP) * plotH;
+
+      if (a <= 0) {
+        addSvgText(svg, (px0 + px1) / 2, py0 - 24, `F ≤ F_f (${Ff.toFixed(0)} N): el cuerpo permanece en reposo (P = 0 W)`, 'label-compare', 'middle');
+      } else {
+        // Average power dashed line
+        svg.appendChild(createSvgEl('line', {
+          x1: px0, y1: yAvg, x2: xEnd, y2: yAvg,
+          stroke: 'var(--on-surface-variant)',
+          'stroke-width': '1.5',
+          'stroke-dasharray': '4 4'
+        }));
+        addSvgText(svg, px0 + 8, yAvg - 6, `P̄ = ${Pavg.toFixed(0)} W`, 'axis-tick', 'start');
+
+        // P_in (compare blue)
+        svg.appendChild(createSvgEl('line', { x1: px0, y1: py0, x2: xEnd, y2: yInEnd, class: 'series-compare' }));
+        svg.appendChild(createSvgEl('circle', { cx: xEnd, cy: yInEnd, r: 4, class: 'series-compare-end' }));
+
+        // P_out (story orange)
+        svg.appendChild(createSvgEl('line', { x1: px0, y1: py0, x2: xEnd, y2: yOutEnd, class: 'series-story' }));
+        svg.appendChild(createSvgEl('circle', { cx: xEnd, cy: yOutEnd, r: 4.5, class: 'series-story-end' }));
+
+        const lblAnchor = xEnd > px1 - 125 ? 'end' : 'start';
+        const lblShift = xEnd > px1 - 125 ? -8 : 8;
+        const outYText = Math.min(py0 - 8, yOutEnd + 14);
+        addSvgText(svg, xEnd + lblShift, yInEnd - 6, `P_ent = ${Pin.toFixed(0)} W`, 'label-compare', lblAnchor);
+        addSvgText(svg, xEnd + lblShift, outYText, `P_sal = ${Pout.toFixed(0)} W`, 'label-story', lblAnchor);
+      }
+    }
+
+    /* =====================================================================
+       AUTOEVALUACIÓN RÁPIDA (3 PREGUNTAS)
+       ===================================================================== */
+    function checkQuiz(qNum, btn, isCorrect) {
+      const item = btn.closest('.quiz-item');
+      if (item) {
+        const opts = item.querySelectorAll('.quiz-opt');
+        opts.forEach(o => {
+          o.classList.remove('is-correct', 'is-wrong');
+        });
+      }
+      btn.classList.add(isCorrect ? 'is-correct' : 'is-wrong');
+
+      const fb = document.getElementById(`quiz-fb-${qNum}`);
+      if (!fb) return;
+
+      const messages = {
+        1: {
+          ok: `Correcto. Aplicando T₁ + ΣU = T₂ con T₁ = 0: T₂ = 250 − 50 = 200 J. Despejando v₂ = √(2·200 / 4) = √100 = 10.00 m/s.`,
+          bad: `Revisa los signos: la fricción disipa energía (trabajo negativo). El trabajo neto es 250 − 50 = 200 J, luego v₂ = √(2·200 / 4).`
+        },
+        2: {
+          ok: `Correcto. El resorte vuelve hacia su posición sin estirar (s₂ = 0), por lo que empuja en el mismo sentido del desplazamiento: U_s = ½(200)(0.30)² − 0 = +9.0 J.`,
+          bad: `Atención al sentido: al pasar de x₁ = 0.30 m a x₂ = 0, el resorte libera energía sobre el cuerpo, por lo que U_s = ½k·x₁² − ½k·x₂² resulta positivo (+9.0 J).`
+        },
+        3: {
+          ok: `Correcto. La potencia útil de salida es P_sal = F·v = 1 000 N × 3.0 m/s = 3 000 W. Con η = 0.75, la potencia de entrada es P_ent = 3 000 / 0.75 = 4 000 W.`,
+          bad: `Recuerda que la eficiencia siempre exige mayor potencia de entrada que de salida: P_sal = 1 000 × 3 = 3 000 W, y P_ent = P_sal / η = 3 000 / 0.75.`
+        }
+      };
+
+      fb.className = isCorrect ? 'quiz-feedback ok' : 'quiz-feedback bad';
+      fb.textContent = isCorrect ? messages[qNum].ok : messages[qNum].bad;
+    }
+
+    /* =====================================================================
+       INICIALIZACIÓN Y OBSERVADOR DE SCROLL
+       ===================================================================== */
+    document.addEventListener('DOMContentLoaded', function () {
+      lab1Update();
+      lab2Update();
+      lab3Update();
+      lab4Update();
+      lab5Update();
+
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\(', right: '\\)', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        reveals.forEach(function (el) { io.observe(el); });
+      } else {
+        reveals.forEach(function (el) { el.classList.add('is-visible'); });
+      }
+    });
+  </script>
+</body>
+</html>

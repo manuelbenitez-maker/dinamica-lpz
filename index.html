@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a101d">
+<meta name="description" content="Dinámica (I.M.2643) · Ingeniería Mecánica · Universidad La Paz. Presentaciones interactivas por unidad.">
+<title>Dinámica (I.M.2643) — Universidad La Paz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --background:#0a101d; --surface-low:#0e1626; --surface:#111b2e; --surface-high:#17243c;
+  --on-surface:#f2ece1; --on-variant:#9ba8bf;
+  --outline:#384d73; --outline-variant:#21304d;
+  --primary:#dfaa5b; --on-primary:#0a101d; --tertiary:#7cc4e8; --positive:#52d19c;
+  --font-headline:'EB Garamond',Georgia,serif;
+  --font-body:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-label:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  --rounded:.25rem; --rounded-lg:.375rem;
+  --hairline:1px solid var(--outline-variant);
+  --brass-glow:radial-gradient(circle at 88% 12%,rgba(223,170,91,.1),transparent 45%);
+  --brass-tint:color-mix(in srgb,var(--primary) 14%,transparent);
+  --sky-tint:color-mix(in srgb,var(--tertiary) 12%,transparent);
+  --mint-tint:color-mix(in srgb,var(--positive) 12%,transparent);
+  --display:clamp(2.6rem,1.5rem + 4.6vw,4.6rem);
+  --headline:clamp(1.7rem,1.2rem + 1.8vw,2.4rem);
+  --body:clamp(1rem,.97rem + .2vw,1.1rem);
+  --label:clamp(.72rem,.7rem + .12vw,.8rem);
+  --sp-sm:.5rem; --sp-md:1rem; --sp-lg:1.5rem; --sp-xl:2.5rem; --sp-2xl:4rem;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--background);color:var(--on-surface);font-family:var(--font-body);font-size:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-wrap:break-word;-webkit-tap-highlight-color:rgba(223,170,91,.18)}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+h1,h2,h3{font-family:var(--font-headline);font-weight:500;letter-spacing:-.015em;margin:0}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(var(--sp-lg),env(safe-area-inset-left)) 0 max(var(--sp-lg),env(safe-area-inset-right))}
+.label{font-family:var(--font-label);font-size:var(--label);letter-spacing:.06em;text-transform:uppercase}
+
+/* Hero */
+.hero{background-image:var(--brass-glow);border-bottom:var(--hairline);padding:max(var(--sp-xl),env(safe-area-inset-top)) 0 var(--sp-xl)}
+.hero .eyebrow{color:var(--tertiary)}
+.hero h1{font-size:var(--display);line-height:1.05;margin:var(--sp-md) 0 var(--sp-sm)}
+.hero h1 em{font-style:italic;font-weight:400;color:var(--primary)}
+.hero .deck{color:var(--primary);display:block}
+.lede{max-width:62ch;color:var(--on-variant);font-size:clamp(1.05rem,1rem + .3vw,1.22rem);margin:var(--sp-md) 0 var(--sp-lg)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:var(--sp-lg);align-items:stretch}
+.panel{background:var(--surface);border:var(--hairline);border-radius:var(--rounded-lg);padding:var(--sp-lg);box-shadow:inset 0 1px 0 rgba(242,236,225,.05)}
+.panel.low{background:var(--surface-low)}
+.panel h2{font-size:clamp(1.15rem,1.05rem + .5vw,1.4rem);line-height:1.25;margin:.3rem 0 var(--sp-sm)}
+.panel p{margin:0;color:var(--on-variant);font-size:.95em}
+.panel .label{color:var(--tertiary)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-md) var(--sp-md);margin:.6rem 0 0;padding:0;list-style:none}
+.facts li{min-width:0}
+.facts b{display:block;font-family:var(--font-label);font-size:var(--label);font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--on-variant)}
+.facts span{font-weight:600;font-size:.95em}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:44px;padding:.55rem 1rem;border-radius:var(--rounded);text-decoration:none;font-weight:600;font-size:.92rem;text-align:center;border:1px solid transparent;transition:background-color .2s,border-color .2s,transform .2s}
+.btn-primary{background:var(--primary);color:var(--on-primary)}
+.btn-primary:hover{background:#ecbc72}
+.btn-ghost{background:var(--sky-tint);color:var(--tertiary);border-color:color-mix(in srgb,var(--tertiary) 35%,transparent)}
+.btn-ghost:hover{background:color-mix(in srgb,var(--tertiary) 20%,transparent);border-color:var(--tertiary)}
+.btn-off{background:var(--surface-low);color:var(--on-variant);border-color:var(--outline-variant);cursor:not-allowed}
+.hero .btn{margin-top:var(--sp-md);width:100%}
+
+/* Sections */
+section{padding-top:var(--sp-2xl)}
+.sec-head{max-width:70ch;margin-bottom:var(--sp-lg)}
+.sec-head h2{font-size:var(--headline);line-height:1.12}
+.sec-head p{color:var(--on-variant);margin:.4rem 0 0}
+
+/* Unit cards */
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:var(--sp-lg)}
+.unit{display:flex;flex-direction:column;background:var(--surface);border:var(--hairline);border-radius:var(--rounded-lg);padding:var(--sp-lg);box-shadow:inset 0 1px 0 rgba(242,236,225,.05);transition:transform .25s,border-color .25s;min-width:0}
+.unit:hover{transform:translateY(-3px);border-color:var(--outline)}
+.unit-top{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-sm);margin-bottom:var(--sp-md)}
+.num{font-family:var(--font-headline);font-size:2.6rem;line-height:1;color:var(--primary);font-style:italic}
+.badge{display:inline-flex;align-items:center;padding:.2rem .55rem;border-radius:var(--rounded);font-family:var(--font-label);font-size:var(--label);border:1px solid}
+.badge.on{background:var(--mint-tint);color:var(--positive);border-color:color-mix(in srgb,var(--positive) 35%,transparent)}
+.badge.soon{background:var(--brass-tint);color:var(--primary);border-color:color-mix(in srgb,var(--primary) 35%,transparent)}
+.unit h3{font-size:clamp(1.3rem,1.15rem + .6vw,1.6rem);line-height:1.15;margin-bottom:.5rem}
+.unit .cap{color:var(--on-variant);font-size:.93rem;margin:0 0 var(--sp-md)}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:0 0 var(--sp-lg);padding:0}
+.chips li{font-family:var(--font-label);font-size:var(--label);color:var(--on-surface);background:var(--surface-high);border:var(--hairline);border-radius:var(--rounded);padding:.18rem .5rem}
+.unit .btn{margin-top:auto;width:100%}
+.unit.soon{background:var(--surface-low)}
+.unit.soon .num{color:var(--on-variant)}
+
+/* Activities */
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:var(--sp-lg)}
+.acts .panel h3{font-size:1.3rem;margin:.35rem 0 .5rem}
+.acts ul{margin:0;padding-left:1.1rem;color:var(--on-variant);font-size:.93rem}
+.acts li{margin:.25rem 0}
+
+footer{margin-top:var(--sp-2xl);border-top:var(--hairline);padding:var(--sp-xl) 0 max(var(--sp-xl),env(safe-area-inset-bottom));color:var(--on-variant);font-size:.85rem;text-align:center}
+footer p{margin:.2rem 0}
+
+/* Tablet / móvil */
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:480px){
+  .wrap{padding-left:max(1rem,env(safe-area-inset-left));padding-right:max(1rem,env(safe-area-inset-right))}
+  .panel,.unit{padding:1.15rem}
+  section{padding-top:var(--sp-xl)}
+  .facts{grid-template-columns:1fr 1fr;gap:.8rem}
+}
+@media (min-width:861px){.hero .btn{width:auto}}
+@media (hover:none){.unit:hover{transform:none;border-color:var(--outline-variant)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="label eyebrow">Universidad La Paz · Ingeniería Mecánica</span>
+    <h1><em>Dinámica</em>: el movimiento y las fuerzas que lo producen</h1>
+    <span class="label deck">Asignatura I.M.2643 · Cuarto semestre · Ciencias de la Ingeniería</span>
+    <p class="lede">Análisis del comportamiento de sistemas en movimiento mediante las leyes de Newton y la conservación de la energía, base para diseñar y evaluar mecanismos, estructuras y vehículos.</p>
+
+    <div class="hero-grid">
+      <div class="panel">
+        <span class="label">Competencia general</span>
+        <h2>Aplicar y resolver problemas dinámicos con análisis matemático e interpretación lógica</h2>
+        <p>Medición de los movimientos bajo la acción de fuerzas, desde la cinemática de partículas hasta la rotación de cuerpos rígidos.</p>
+      </div>
+      <div class="panel low">
+        <span class="label">Datos de la asignatura</span>
+        <ul class="facts">
+          <li><b>Carrera</b><span>Ingeniería Mecánica</span></li>
+          <li><b>Código</b><span>I.M.2643</span></li>
+          <li><b>Examen final</b><span>40 %</span></li>
+          <li><b>Parciales</b><span>25 % (dos pruebas)</span></li>
+          <li><b>Investigación</b><span>10 %</span></li>
+          <li><b>Asistencia mín.</b><span>75 %</span></li>
+        </ul>
+        <a class="btn btn-primary" href="DINAMICA-01_docx.pdf" target="_blank" rel="noopener">Programa de estudio (PDF)</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="unidades">
+    <div class="sec-head">
+      <span class="label" style="color:var(--tertiary)">Seis unidades</span>
+      <h2>Unidades programáticas y presentaciones</h2>
+      <p>Cada unidad abre una presentación interactiva con teoría, ecuaciones y ejercicios.</p>
+    </div>
+
+    <div class="units">
+      <article class="unit">
+        <div class="unit-top"><span class="num">I</span><span class="badge on">Disponible</span></div>
+        <h3>Movimientos de partículas</h3>
+        <p class="cap">Analiza el desplazamiento de las partículas en el espacio-tiempo.</p>
+        <ul class="chips"><li>MRU</li><li>Aceleración uniforme y variable</li><li>Caída libre</li><li>Tiro parabólico</li><li>Movimiento circular uniforme</li></ul>
+        <a class="btn btn-ghost" href="unidad-1.html">Abrir presentación →</a>
+      </article>
+
+      <article class="unit">
+        <div class="unit-top"><span class="num">II</span><span class="badge on">Disponible</span></div>
+        <h3>Leyes de Newton</h3>
+        <p class="cap">Conoce y aplica las distintas fuerzas aplicadas en un cuerpo.</p>
+        <ul class="chips"><li>Masa, aceleración y fuerza</li><li>Fricción</li><li>Gravitatoria</li><li>Normal y tensión</li><li>MCU dinámico</li></ul>
+        <a class="btn btn-ghost" href="unidad-2.html">Abrir presentación →</a>
+      </article>
+
+      <article class="unit">
+        <div class="unit-top"><span class="num">III</span><span class="badge on">Disponible</span></div>
+        <h3>Colisiones y momento</h3>
+        <p class="cap">Formula ecuaciones a partir del análisis lógico de movimientos.</p>
+        <ul class="chips"><li>Sistema de partículas</li><li>Momento lineal</li><li>Impulso</li><li>Colisiones</li><li>Conservación del momento</li></ul>
+        <a class="btn btn-ghost" href="unidad-3.html">Abrir presentación →</a>
+      </article>
+
+      <article class="unit">
+        <div class="unit-top"><span class="num">IV</span><span class="badge on">Disponible</span></div>
+        <h3>Energía y trabajo</h3>
+        <p class="cap">Calcula las diversas energías aplicadas en un cuerpo desde el reposo.</p>
+        <ul class="chips"><li>Fuerza constante y variable</li><li>Potencia</li><li>Energía cinética</li><li>Teorema trabajo-energía</li></ul>
+        <a class="btn btn-ghost" href="unidad-4.html">Abrir presentación →</a>
+      </article>
+
+      <article class="unit">
+        <div class="unit-top"><span class="num">V</span><span class="badge on">Disponible</span></div>
+        <h3>Energía potencial y conservación</h3>
+        <p class="cap">Formula ecuaciones en casos de conservación mecánica y movimiento rotacional.</p>
+        <ul class="chips"><li>Fuerzas conservativas</li><li>Campos conservativos</li><li>Conservación de la energía mecánica</li><li>Caso rotacional</li></ul>
+        <a class="btn btn-ghost" href="unidad-5.html">Abrir presentación →</a>
+      </article>
+
+      <article class="unit soon">
+        <div class="unit-top"><span class="num">VI</span><span class="badge soon">Próximamente</span></div>
+        <h3>Rotación lineal y angular</h3>
+        <p class="cap">Identifica las variables lineales y angulares aplicadas en un espacio.</p>
+        <ul class="chips"><li>Variables rotacionales</li><li>Aceleración angular constante</li><li>Torca</li><li>Inercia rotacional</li></ul>
+        <span class="btn btn-off" aria-disabled="true">Presentación en preparación</span>
+      </article>
+    </div>
+  </section>
+
+  <section id="practica">
+    <div class="sec-head">
+      <h2>Estrategias y actividades</h2>
+      <p>Cómo se trabaja la asignatura durante el semestre.</p>
+    </div>
+    <div class="acts">
+      <div class="panel">
+        <span class="label">Didáctica</span>
+        <h3>Simulación y laboratorio</h3>
+        <ul><li>Simulación de sistemas mecánicos con MATLAB o Simulink.</li><li>Péndulo simple: relación entre longitud y periodo.</li><li>Proyecto: análisis de la suspensión de un vehículo.</li></ul>
+      </div>
+      <div class="panel">
+        <span class="label">Metodología</span>
+        <h3>Problemas y casos reales</h3>
+        <ul><li>Resolución de problemas de equilibrio y movimiento.</li><li>Casos de estudio en equipo sobre sistemas mecánicos.</li><li>Dinámica aplicada al diseño de vehículos y estructuras.</li></ul>
+      </div>
+      <div class="panel">
+        <span class="label">Extensión universitaria</span>
+        <h3>Física aplicada en escuelas</h3>
+        <ul><li>Investigación sobre movimientos de partículas presentada en escuelas y colegios públicos.</li><li>Fomento del interés por la física aplicada.</li></ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Plataforma educativa · Universidad La Paz · Ingeniería Mecánica</p>
+    <p>Monseñor Rodríguez e/ Mayor Juan Martinich · Ruta Internacional Km. 5½ · Tel. 061-570.442</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,2335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>Unidad V: Energía Potencial y Conservación de la Energía</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+  <script defer src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Nocturne: Prussian midnight steps */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Text */
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Semantic */
+      --positive: #52d19c;
+      --warning: #dfaa5b;
+      --focus: #dfaa5b;
+
+      /* Fonts */
+      --font-headline: 'EB Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.08), transparent 45%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --mint-tint: color-mix(in srgb, var(--positive) 12%, transparent);
+      --coral-tint: color-mix(in srgb, var(--data-4) 12%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 12%, transparent);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.5rem, 1.5rem + 4vw, 4.4rem);
+      --headline-size: clamp(1.85rem, 1.25rem + 2vw, 2.6rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.22vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.14vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .title {
+      font-size: var(--display-size);
+      line-height: 1.06;
+    }
+    .title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      margin-bottom: var(--space-xs);
+    }
+    .subhead {
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin-bottom: var(--space-sm);
+    }
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-top: var(--space-sm);
+      display: block;
+    }
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+    .prose p {
+      margin: 0 0 var(--space-md);
+    }
+    .prose strong {
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .muted {
+      color: var(--on-surface-variant);
+    }
+
+    /* Hero Header */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-xl);
+    }
+    .hero-lede {
+      max-width: 64ch;
+      font-size: clamp(1.1rem, 1.02rem + 0.35vw, 1.28rem);
+      color: var(--on-surface-variant);
+      margin: var(--space-md) 0 var(--space-lg);
+      line-height: 1.55;
+    }
+    .capacity-strip {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+      margin-top: var(--space-lg);
+    }
+
+    /* Panels & Observation Wells */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .panel-low {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      color: var(--on-surface);
+    }
+    .formula-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0;
+      overflow-x: auto;
+    }
+    .formula-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    /* Index navigation strip */
+    .unit-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .unit-nav a {
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      background: var(--sky-tint);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .unit-nav a:hover {
+      background: color-mix(in srgb, var(--tertiary) 20%, transparent);
+      border-color: var(--tertiary);
+    }
+
+    /* Section Architecture */
+    .unit-section {
+      border-top: var(--hairline);
+      padding-top: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+    .section-header {
+      max-width: 70ch;
+    }
+
+    /* Asymmetric two-column splits: Narrative + Interactive Anchor */
+    .split-anchor {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .split-anchor.reverse {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    }
+
+    /* Card grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Badges & Tags */
+    .badge {
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    .badge-mint {
+      background: var(--mint-tint);
+      color: var(--positive);
+      border: 1px solid color-mix(in srgb, var(--positive) 35%, transparent);
+    }
+    .badge-coral {
+      background: var(--coral-tint);
+      color: var(--data-4);
+      border: 1px solid color-mix(in srgb, var(--data-4) 35%, transparent);
+    }
+
+    /* Controls: Buttons, Inputs, Sliders */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: flex-end;
+    }
+    .btn {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      border: var(--hairline-strong);
+      background: transparent;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--tertiary);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+      color: var(--on-primary);
+    }
+    .btn.active-btn {
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border-color: var(--tertiary);
+    }
+
+    .control-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 180px;
+    }
+    .control-field label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .control-field label span.val-readout {
+      color: var(--primary);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      min-height: 36px;
+      background: transparent;
+    }
+    select {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    /* Telemetry / Readout Tiles */
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(135px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .telemetry-tile {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .telemetry-tile .t-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      display: block;
+    }
+    .telemetry-tile .t-value {
+      font-family: var(--font-label);
+      font-size: 1.25rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      display: block;
+      margin-top: var(--space-xs);
+    }
+    .t-value.brass { color: var(--primary); }
+    .t-value.sky { color: var(--tertiary); }
+    .t-value.mint { color: var(--positive); }
+    .t-value.coral { color: var(--data-4); }
+
+    /* Canvas containers */
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      min-height: 290px;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .canvas-wrap canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Energy Stacked Bars */
+    .energy-bars {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 110px minmax(0, 1fr) 74px;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+    .bar-track {
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      transition: width var(--dur-micro) var(--ease-out);
+      border-radius: var(--rounded);
+    }
+    .bar-fill.kinetic { background: var(--data-2); }
+    .bar-fill.potential { background: var(--data-1); }
+    .bar-fill.total { background: var(--data-3); }
+    .bar-fill.thermal { background: var(--data-4); }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    th, td {
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      border-bottom: var(--hairline);
+    }
+    tr:last-child td { border-bottom: none; }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      background: var(--surface-container-low);
+      font-weight: 500;
+    }
+    td.num, th.num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Callouts & Details */
+    details.theory-drawer {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      margin-top: var(--space-sm);
+    }
+    details.theory-drawer summary {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      list-style: none;
+    }
+    details.theory-drawer summary::-webkit-details-marker { display: none; }
+    details.theory-drawer[open] summary {
+      margin-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+
+    /* Equation Formulator Interactive Matrix */
+    .term-matrix {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .term-group {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .term-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+    .term-chip {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .term-chip.selected {
+      background: var(--brass-tint);
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .feedback-box {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+      border: var(--hairline);
+      display: none;
+    }
+    .feedback-box.visible { display: block; }
+    .feedback-box.success {
+      background: var(--mint-tint);
+      border-color: var(--positive);
+    }
+    .feedback-box.warning {
+      background: var(--coral-tint);
+      border-color: var(--data-4);
+    }
+
+    /* Footer */
+    .sources-footer {
+      border-top: var(--hairline);
+      padding-top: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+    }
+    .sources-footer ul {
+      padding-left: var(--space-lg);
+      margin: var(--space-sm) 0 0;
+    }
+    .sources-footer li { margin-bottom: var(--space-xs); }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 860px) {
+      .capacity-strip,
+      .split-anchor,
+      .split-anchor.reverse {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .bar-row {
+        grid-template-columns: 88px minmax(0, 1fr) 64px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="page-grid">
+
+    <!-- HERO HEADER -->
+    <header class="hero-header">
+      <span class="coord-label">DINÁMICA · MECÁNICA CLÁSICA E INGENIERÍA</span>
+      <h1 class="title">Energía Potencial y <em>Conservación</em> de la Energía</h1>
+      <span class="deck-brass">UNIDAD V · CONTENIDOS TEÓRICOS Y FORMULACIÓN DE ECUACIONES</span>
+
+      <p class="hero-lede">
+        Cuando un sistema mecánico evoluciona bajo fuerzas cuyo trabajo depende únicamente de las configuraciones inicial y final, las ecuaciones diferenciales del movimiento se integran en una invariante escalar: la energía mecánica total. Esta unidad desarrolla el marco matemático de los campos conservativos y extiende el principio de conservación al movimiento plano y rotacional de cuerpos rígidos.
+      </p>
+
+      <div class="capacity-strip">
+        <div class="panel">
+          <span class="coord-label">CAPACIDAD DE LA UNIDAD</span>
+          <h2 class="subhead" style="margin-top: var(--space-xs);">Formula ecuaciones en los casos de conservación mecánica y movimiento rotacional</h2>
+          <p class="muted" style="margin: 0;">
+            Identifica fuerzas conservativas mediante el criterio del gradiente y el rotacional, selecciona planos de referencia estratégicos y acopla la energía cinética traslacional con la rotacional ($\frac{1}{2}m\bar{v}^2 + \frac{1}{2}\bar{I}\omega^2$) para plantear sistemas de ecuaciones exactos sin recurrir a la integración directa de fuerzas.
+          </p>
+        </div>
+
+        <div class="panel-low">
+          <span class="coord-label">RECORRIDO TEÓRICO</span>
+          <nav class="unit-nav" aria-label="Navegación de secciones de la Unidad V">
+            <a href="#sec-1">01 · Energía potencial</a>
+            <a href="#sec-2">02 · Fuerzas conservativas</a>
+            <a href="#sec-3">03 · Campos y gradiente</a>
+            <a href="#sec-4">04 · Conservación mecánica</a>
+            <a href="#sec-5">05 · Movimiento rotacional</a>
+            <a href="#sec-6">06 · Taller de ecuaciones</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECCIÓN 1: ENERGÍA POTENCIAL -->
+    <section id="sec-1" class="unit-section reveal">
+      <div class="section-header">
+        <span class="coord-label">01 · ENERGÍA POTENCIAL Y CONSERVACIÓN DE ENERGÍA</span>
+        <h2 class="section-title">El trabajo de una fuerza conservativa depende solo de los extremos, no de la ruta</h2>
+        <span class="deck-brass">INVARIANCIA DEL CAMBIO $\Delta V$ RESPECTO AL PLANO DE REFERENCIA</span>
+      </div>
+
+      <div class="split-anchor">
+        <div class="prose">
+          <p>
+            En cinética, la <strong>energía</strong> mide la capacidad de realizar trabajo. Mientras la energía cinética $T = \frac{1}{2}mv^2$ cuantifica el estado de movimiento, la <strong>energía potencial</strong> $V$ mide el trabajo almacenado en virtud de la posición o configuración del cuerpo respecto a un nivel o plano de referencia arbitrario.
+          </p>
+          <p>
+            Para la fuerza gravitacional constante $W = mg$ cerca de la superficie terrestre, el trabajo efectuado al pasar de una elevación $y_1$ a $y_2$ es $U_{1\to 2} = Wy_1 - Wy_2 = (V_g)_1 - (V_g)_2$. Si el cuerpo se encuentra a una distancia $y$ por encima del plano de referencia, su energía potencial gravitacional es positiva ($V_g = +Wy$); si se halla por debajo, es negativa ($V_g = -Wy$). Como solo interviene la diferencia $(V_g)_1 - (V_g)_2$, el nivel cero puede elegirse libremente por conveniencia geométrica.
+          </p>
+          <p>
+            Para una fuerza elástica ideal $F = ks$, la energía potencial elástica $V_e = \frac{1}{2}ks^2$ depende exclusivamente de la deformación $s$ medida desde la longitud sin estirar del resorte ($s = 0$). A diferencia de $V_g$, la energía potencial elástica <strong>siempre es positiva o nula</strong>, tanto si el resorte está comprimido como estirado.
+          </p>
+
+          <div class="formula-well">
+            <div class="formula-label">
+              <span>Ecuaciones fundamentales de energía potencial</span>
+              <span>Sistema Internacional (J)</span>
+            </div>
+            $$V = V_g + V_e \qquad V_g = \pm W y \quad \left(\text{o } V_g = -\frac{GMm}{r}\text{ en órbitas}\right) \qquad V_e = +\frac{1}{2}ks^2$$
+          </div>
+
+          <details class="theory-drawer">
+            <summary><i data-lucide="compass" aria-hidden="true"></i> Extensión orbital: gravitación a gran escala</summary>
+            <p class="muted" style="margin:0;">
+              Cuando los desplazamientos son comparables al radio terrestre (satélites o vehículos espaciales), el peso deja de ser constante y obedece a $F = GMm/r^2$. Integrando desde el infinito ($V_g = 0$ cuando $r \to \infty$), la función potencial gravitacional adopta la forma $V_g = -\frac{GMm}{r}$, garantizando que $U_{1\to 2} = V_1 - V_2$ siga siendo válido.
+            </p>
+          </details>
+        </div>
+
+        <!-- ANCLA INTERACTIVA 1: PLANO DE REFERENCIA -->
+        <div class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap; margin-bottom:var(--space-sm);">
+            <div>
+              <span class="coord-label">SIMULADOR INTERACTIVO · INVARIANCIA DE $\Delta V$</span>
+              <h3 class="subhead" style="margin:var(--space-xs) 0 0;">Plano de referencia arbitrario y resorte vertical</h3>
+            </div>
+            <span class="badge badge-brass">$m = 2.0\text{ kg},\; k = 40\text{ N/m}$</span>
+          </div>
+
+          <div class="canvas-wrap" style="min-height: 290px;">
+            <canvas id="canvas-refplane" height="290" aria-label="Diagrama interactivo de masa colgada de resorte y plano de referencia móvil"></canvas>
+          </div>
+
+          <div class="controls-row" style="margin-top: var(--space-md);">
+            <div class="control-field">
+              <label for="slider-y2">Posición del bloque $s$ (desde $s=0$) <span id="readout-s2" class="val-readout">0.60 m</span></label>
+              <input type="range" id="slider-y2" min="0.10" max="1.20" step="0.05" value="0.60" oninput="updateRefPlane()">
+            </div>
+            <div class="control-field">
+              <label for="slider-yref">Nivel del plano de referencia $y_{\text{ref}}$ <span id="readout-yref" class="val-readout">0.00 m</span></label>
+              <input type="range" id="slider-yref" min="-1.00" max="1.00" step="0.10" value="0.00" oninput="updateRefPlane()">
+            </div>
+          </div>
+
+          <div class="telemetry-grid" style="margin-top: var(--space-md);">
+            <div class="telemetry-tile">
+              <span class="t-label">$V_{1}$ (en $s_1 = 0$)</span>
+              <span id="out-v1" class="t-value sky">0.00 J</span>
+            </div>
+            <div class="telemetry-tile">
+              <span class="t-label">$V_{2}$ (en $s_2$)</span>
+              <span id="out-v2" class="t-value brass">-4.57 J</span>
+            </div>
+            <div class="telemetry-tile">
+              <span class="t-label">Trabajo $U_{1\to 2} = V_1 - V_2$</span>
+              <span id="out-u12" class="t-value mint">+4.57 J</span>
+            </div>
+          </div>
+          <p class="muted" style="font-size: 0.9rem; margin: var(--space-sm) 0 0;">
+            Desplaza el plano de referencia $y_{\text{ref}}$: observa que $V_1$ y $V_2$ cambian por igual, pero el trabajo neto $U_{1\to 2} = V_1 - V_2$ permanece idéntico.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: FUERZAS CONSERVATIVAS -->
+    <section id="sec-2" class="unit-section reveal">
+      <div class="section-header">
+        <span class="coord-label">02 · FUERZAS CONSERVATIVAS Y NO CONSERVATIVAS</span>
+        <h2 class="section-title">En un ciclo cerrado, el trabajo de toda fuerza conservativa es exactamente cero</h2>
+        <span class="deck-brass">INDEPENDENCIA DE LA TRAYECTORIA VS. DISIPACIÓN POR FRICCIÓN</span>
+      </div>
+
+      <div class="split-anchor reverse">
+        <!-- ANCLA INTERACTIVA 2: PRUEBA DE TRAYECTORIA -->
+        <div class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+            <div>
+              <span class="coord-label">EXPERIMENTO VIRTUAL · INTEGRAL DE LÍNEA</span>
+              <h3 class="subhead" style="margin:var(--space-xs) 0 0;">Comparación entre dos rutas y ciclo cerrado</h3>
+            </div>
+            <span id="badge-cons-status" class="badge badge-mint">Conservativo ($\mu_k = 0$)</span>
+          </div>
+
+          <div class="canvas-wrap" style="min-height: 280px;">
+            <canvas id="canvas-path" height="280" aria-label="Comparación de trabajo en trayectoria recta, trayectoria escalonada y trayectoria cerrada"></canvas>
+          </div>
+
+          <div class="controls-row" style="margin-top: var(--space-md);">
+            <button type="button" class="btn active-btn" id="btn-path-a" onclick="selectPathMode('A')">Ruta A (Directa)</button>
+            <button type="button" class="btn" id="btn-path-b" onclick="selectPathMode('B')">Ruta B (Escalonada)</button>
+            <button type="button" class="btn" id="btn-path-loop" onclick="selectPathMode('LOOP')">Ciclo cerrado $A_1 \to A_2 \to A_1$</button>
+          </div>
+
+          <div class="controls-row" style="margin-top: var(--space-sm);">
+            <div class="control-field">
+              <label for="slider-muk">Coeficiente de fricción cinética $\mu_k$ <span id="readout-muk" class="val-readout">0.00</span></label>
+              <input type="range" id="slider-muk" min="0" max="0.50" step="0.05" value="0" oninput="updatePathExperiment()">
+            </div>
+          </div>
+
+          <div class="telemetry-grid" style="margin-top: var(--space-md);">
+            <div class="telemetry-tile">
+              <span class="t-label">Trabajo del peso $U_W$</span>
+              <span id="out-uw" class="t-value mint">-58.9 J</span>
+            </div>
+            <div class="telemetry-tile">
+              <span class="t-label">Trabajo de fricción $U_f$</span>
+              <span id="out-uf" class="t-value coral">0.0 J</span>
+            </div>
+            <div class="telemetry-tile">
+              <span class="t-label">Trabajo neto $U_{\text{total}}$</span>
+              <span id="out-utot" class="t-value brass">-58.9 J</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="prose">
+          <p>
+            Una fuerza $\mathbf{F}$ que actúa sobre una partícula es <strong>conservativa</strong> si el trabajo que realiza cuando la partícula se desplaza de $A_1$ a $A_2$ es independiente de la trayectoria seguida:
+          </p>
+          <div class="formula-well">
+            <div class="formula-label">
+              <span>Criterio integral y diferencial</span>
+              <span>Trayectoria cerrada</span>
+            </div>
+            $$U_{1\to 2} = \int_{A_1}^{A_2} \mathbf{F} \cdot d\mathbf{r} = V_1 - V_2 \qquad \Longleftrightarrow \qquad \oint \mathbf{F} \cdot d\mathbf{r} = 0$$
+          </div>
+          <p>
+            Cuando la trayectoria es cerrada ($A_2$ coincide con $A_1$), la energía potencial inicial y final son iguales ($V_1 = V_2$), de modo que la integral de línea cerrada se anula. En términos diferenciales, el trabajo elemental $dU = -dV(x,y,z)$ constituye una <strong>diferencial exacta</strong>.
+          </p>
+          <p>
+            En contraste, las fuerzas <strong>no conservativas</strong> —como la fricción cinética o el arrastre en un fluido— realizan un trabajo que depende de la longitud total del recorrido ($\alpha = 180^\circ$ respecto al desplazamiento). Su trabajo es siempre negativo, disipa energía mecánica en forma de calor y, en un ciclo cerrado, $\oint \mathbf{F}_{\text{fric}} \cdot d\mathbf{r} \neq 0$.
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tipo de fuerza</th>
+                  <th>Dependencia</th>
+                  <th>$\oint \mathbf{F}\cdot d\mathbf{r}$</th>
+                  <th>Ejemplo típico</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Conservativa</strong></td>
+                  <td>Solo puntos $A_1, A_2$</td>
+                  <td class="num">$= 0$</td>
+                  <td>Peso $W$, resorte $kx$, gravitación</td>
+                </tr>
+                <tr>
+                  <td><strong>No conservativa</strong></td>
+                  <td>Trayectoria y velocidad</td>
+                  <td class="num">$&lt; 0$</td>
+                  <td>Fricción cinética, amortiguamiento</td>
+                </tr>
+                <tr>
+                  <td><strong>Trabajo nulo</strong></td>
+                  <td>Normal al movimiento</td>
+                  <td class="num">$= 0$</td>
+                  <td>Reacción normal, fricción estática en rodadura</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: CAMPOS CONSERVATIVOS -->
+    <section id="sec-3" class="unit-section reveal">
+      <div class="section-header">
+        <span class="coord-label">03 · ENERGÍA POTENCIAL Y CAMPOS CONSERVATIVOS</span>
+        <h2 class="section-title">Todo campo conservativo deriva del gradiente negativo de un potencial escalar</h2>
+        <span class="deck-brass">OPERADOR NABLA $\mathbf{F} = -\nabla V$ Y CONDICIÓN DE DERIVADAS CRUZADAS</span>
+      </div>
+
+      <div class="split-anchor">
+        <div class="prose">
+          <p>
+            Sustituyendo $dU = F_x\,dx + F_y\,dy + F_z\,dz$ en la relación de diferencial exacta $dU = -dV(x,y,z)$ y aplicando la regla de la cadena para funciones de varias variables, se deduce que las componentes de toda fuerza conservativa dependen únicamente de la posición y equivalen a las derivadas parciales cambiadas de signo de la función potencial $V$:
+          </p>
+          <div class="formula-well">
+            <div class="formula-label">
+              <span>Relación fuerza-potencial</span>
+              <span>Gradiente negativo</span>
+            </div>
+            $$F_x = -\frac{\partial V}{\partial x}, \quad F_y = -\frac{\partial V}{\partial y}, \quad F_z = -\frac{\partial V}{\partial z} \qquad \Longrightarrow \qquad \mathbf{F} = -\mathrm{grad}\,V = -\nabla V$$
+          </div>
+          <p>
+            Geométricamente, el vector fuerza $\mathbf{F}$ apunta siempre en la dirección de <strong>máximo decrecimiento</strong> de la energía potencial $V$ y resulta perpendicular en cada punto a las curvas o superficies equipotenciales ($V = \text{constante}$).
+          </p>
+          <p>
+            Si se conoce un campo vectorial $\mathbf{F}(x,y,z)$ pero no su función potencial, la condición necesaria y suficiente para confirmar que el campo es conservativo (rotacional nulo, $\nabla \times \mathbf{F} = \mathbf{0}$) exige la igualdad de sus derivadas parciales cruzadas:
+          </p>
+          <div class="formula-well">
+            <div class="formula-label">
+              <span>Criterio matemático de campo conservativo</span>
+              <span>Integrabilidad</span>
+            </div>
+            $$\frac{\partial F_x}{\partial y} = \frac{\partial F_y}{\partial x}, \qquad \frac{\partial F_y}{\partial z} = \frac{\partial F_z}{\partial y}, \qquad \frac{\partial F_z}{\partial x} = \frac{\partial F_x}{\partial z}$$
+          </div>
+          <p class="muted" style="font-size:0.95rem;">
+            Por ejemplo, $\mathbf{F} = k(y\mathbf{i} + x\mathbf{j})$ satisface $\partial F_x/\partial y = k = \partial F_y/\partial x$ (conservativo con $V = -kxy$), mientras que $\mathbf{F} = ky\,\mathbf{i}$ incumple el criterio ($k \neq 0$) y no admite función potencial.
+          </p>
+        </div>
+
+        <!-- ANCLA INTERACTIVA 3: CAMPOS VECTORIALES -->
+        <div class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+            <div>
+              <span class="coord-label">LABORATORIO DE CAMPOS · CURVAS EQUIPOTENCIALES</span>
+              <h3 class="subhead" style="margin:var(--space-xs) 0 0;">Explorador de campo $\mathbf{F}(x,y)$ y líneas de nivel $V$</h3>
+            </div>
+            <span id="field-badge" class="badge badge-mint">Conservativo</span>
+          </div>
+
+          <div class="control-field" style="margin-bottom: var(--space-sm);">
+            <label for="select-field">Selecciona un campo de fuerza</label>
+            <select id="select-field" onchange="changeFieldPreset(this.value)">
+              <option value="elastic">1. Campo elástico central: F = -k(xi + yj)</option>
+              <option value="hyperbolic">2. Campo hiperbólico (Beer 13.81b): F = k(yi + xj)</option>
+              <option value="gravity">3. Campo gravitacional uniforme: F = -mg j</option>
+              <option value="noncons">4. Campo cortante no conservativo (Beer 13.81a): F = ky i</option>
+            </select>
+          </div>
+
+          <div class="canvas-wrap" style="min-height: 310px; cursor: crosshair;">
+            <canvas id="canvas-field" height="310" aria-label="Mapa de campo vectorial y curvas equipotenciales"></canvas>
+          </div>
+
+          <div class="telemetry-grid" style="margin-top: var(--space-md);">
+            <div class="telemetry-tile">
+              <span class="t-label">Coordenada $(x, y)$</span>
+              <span id="field-coord" class="t-value sky">(1.0, 1.0)</span>
+            </div>
+            <div class="telemetry-tile">
+              <span class="t-label">Potencial $V(x,y)$</span>
+              <span id="field-pot" class="t-value brass">1.00 J</span>
+            </div>
+            <div class="telemetry-tile">
+              <span class="t-label">$\partial F_x / \partial y$ vs $\partial F_y / \partial x$</span>
+              <span id="field-curl" class="t-value mint">0 = 0</span>
+            </div>
+          </div>
+          <p id="field-explain" class="muted" style="font-size: 0.9rem; margin: var(--space-sm) 0 0;">
+            Mueve el cursor o toca dentro del plano para inspeccionar el vector $\mathbf{F} = -\nabla V$ perpendicular a las curvas equipotenciales.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: CONSERVACIÓN DE LA ENERGÍA MECÁNICA -->
+    <section id="sec-4" class="unit-section reveal">
+      <div class="section-header">
+        <span class="coord-label">04 · CONSERVACIÓN DE LA ENERGÍA MECÁNICA</span>
+        <h2 class="section-title">La suma $E = T + V$ permanece invariante cuando solo actúan fuerzas conservativas</h2>
+        <span class="deck-brass">INTERCAMBIO CONTINUO ENTRE ENERGÍA CINÉTICA Y POTENCIAL</span>
+      </div>
+
+      <div class="split-anchor reverse">
+        <!-- ANCLA INTERACTIVA 4: SIMULADOR PÉNDULO Y COLLARÍN -->
+        <div class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+            <div>
+              <span class="coord-label">DINÁMICA EN TIEMPO REAL · BALANCE ENERGÉTICO</span>
+              <h3 class="subhead" style="margin:var(--space-xs) 0 0;">Simulación del péndulo simple y oscilador con fricción</h3>
+            </div>
+            <button type="button" class="btn btn-primary" id="btn-sim-toggle" onclick="togglePendulumPause()">Pausar</button>
+          </div>
+
+          <div class="canvas-wrap" style="min-height: 290px;">
+            <canvas id="canvas-pendulum" height="290" aria-label="Simulación animada de péndulo simple con intercambio de energía cinética y potencial"></canvas>
+          </div>
+
+          <div class="energy-bars">
+            <div class="bar-row">
+              <span>Cinética $T$</span>
+              <div class="bar-track"><div id="bar-k" class="bar-fill kinetic" style="width:0%"></div></div>
+              <span id="val-k" style="text-align:right; color:var(--tertiary);">0.00 J</span>
+            </div>
+            <div class="bar-row">
+              <span>Potencial $V_g$</span>
+              <div class="bar-track"><div id="bar-p" class="bar-fill potential" style="width:100%"></div></div>
+              <span id="val-p" style="text-align:right; color:var(--primary);">0.00 J</span>
+            </div>
+            <div class="bar-row">
+              <span>Total $E = T+V$</span>
+              <div class="bar-track"><div id="bar-e" class="bar-fill total" style="width:100%"></div></div>
+              <span id="val-e" style="text-align:right; color:var(--positive);">0.00 J</span>
+            </div>
+            <div class="bar-row">
+              <span>Disipada $Q$</span>
+              <div class="bar-track"><div id="bar-q" class="bar-fill thermal" style="width:0%"></div></div>
+              <span id="val-q" style="text-align:right; color:var(--data-4);">0.00 J</span>
+            </div>
+          </div>
+
+          <div class="controls-row" style="margin-top: var(--space-md);">
+            <div class="control-field">
+              <label for="slider-theta0">Ángulo inicial $\theta_0$ <span id="readout-theta0" class="val-readout">60°</span></label>
+              <input type="range" id="slider-theta0" min="15" max="85" step="5" value="60" oninput="resetPendulum()">
+            </div>
+            <div class="control-field">
+              <label for="slider-damp">Amortiguamiento no conservativo <span id="readout-damp" class="val-readout">0.00</span></label>
+              <input type="range" id="slider-damp" min="0" max="0.30" step="0.05" value="0" oninput="updateDampingLabel(this.value)">
+            </div>
+            <button type="button" class="btn" onclick="resetPendulum()">Reiniciar</button>
+          </div>
+        </div>
+
+        <div class="prose">
+          <p>
+            Al sustituir la definición de energía potencial $U_{1\to 2} = V_1 - V_2$ dentro del principio del trabajo y la energía ($T_1 + U_{1\to 2} = T_2$), se obtiene el <strong>teorema de conservación de la energía mecánica</strong>:
+          </p>
+          <div class="formula-well">
+            <div class="formula-label">
+              <span>Conservación de la energía mecánica</span>
+              <span>Partícula y sistemas de partículas</span>
+            </div>
+            $$T_1 + V_1 = T_2 + V_2 \qquad \Longleftrightarrow \qquad E = T + V = \text{constante}$$
+          </div>
+          <p>
+            Cuando también intervienen fuerzas no conservativas (como la fricción), su trabajo se incorpora explícitamente mediante la forma ampliada:
+          </p>
+          <div class="formula-well">
+            <div class="formula-label">
+              <span>Balance generalizado con disipación</span>
+              <span>Hibbeler ec. (14-20)</span>
+            </div>
+            $$T_1 + V_1 + \left(\Sigma U_{1\to 2}\right)_{\text{no cons.}} = T_2 + V_2$$
+          </div>
+          <p>
+            En un péndulo ideal que parte del reposo desde $\theta_0$, toda la energía es potencial en los extremos ($T_1 = 0$, $V_1 = Wl(1 - \cos\theta_0)$) y se transforma íntegramente en energía cinética al pasar por el punto más bajo ($V_2 = 0$, $T_2 = \frac{1}{2}mv_2^2$), resultando $v_{\max} = \sqrt{2gl(1-\cos\theta_0)}$.
+          </p>
+          <p>
+            <strong>Alcance sistémico:</strong> En un <em>sistema de partículas</em> ($\Sigma T_1 + \Sigma V_1 = \Sigma T_2 + \Sigma V_2$), las fuerzas internas ocurren en pares acción-reacción colineales cuyo trabajo neto es cero cuando las ligaduras son inextensibles o lisas. Si la única fuerza externa es una fuerza central conservativa, se conservan simultáneamente la energía mecánica $E$ y la cantidad de movimiento angular $H_O$.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 5: MOVIMIENTO ROTACIONAL -->
+    <section id="sec-5" class="unit-section reveal">
+      <div class="section-header">
+        <span class="coord-label">05 · CONSERVACIÓN DE LA ENERGÍA EN EL MOVIMIENTO ROTACIONAL</span>
+        <h2 class="section-title">Un cuerpo rígido reparte su energía cinética entre la traslación del centro de masa y la rotación</h2>
+        <span class="deck-brass">TÉRMINO ROTACIONAL $\frac{1}{2}\bar{I}\omega^2$, RODADURA SIN DESLIZAMIENTO Y CENTRO INSTANTÁNEO</span>
+      </div>
+
+      <div class="split-anchor">
+        <div class="prose">
+          <p>
+            En el movimiento plano general de un cuerpo rígido, cada partícula posee velocidad propia debida tanto a la traslación del centro de masa $G$ como a la rotación angular $\omega$ alrededor de $G$. Sumando las energías cinéticas elementales, la energía cinética total adopta dos contribuciones aditivas:
+          </p>
+          <div class="formula-well">
+            <div class="formula-label">
+              <span>Energía cinética en movimiento plano</span>
+              <span>Beer (17.9) · Hibbeler (18-2)</span>
+            </div>
+            $$T = \frac{1}{2}m\bar{v}^2 + \frac{1}{2}\bar{I}\omega^2$$
+          </div>
+          <p>
+            Donde $\bar{v}$ (o $v_G$) es la rapidez del centro de masa $G$, $\omega$ es la velocidad angular del cuerpo y $\bar{I}$ (o $I_G$) es el momento de inercia centroidal respecto al eje perpendicular al plano del movimiento.
+          </p>
+          <p>
+            Para formular correctamente la ecuación de conservación $T_1 + V_1 = T_2 + V_2$, el paso decisivo consiste en <strong>relacionar cinemáticamente $\bar{v}$ y $\omega$</strong> según el tipo de restricción geométrica:
+          </p>
+          <ul style="padding-left: var(--space-lg); margin: 0 0 var(--space-md);">
+            <li style="margin-bottom: var(--space-xs);"><strong>Rotación alrededor de un eje fijo $O$:</strong> $\bar{v} = \bar{r}\omega$, por lo que aplicando el teorema de los ejes paralelos ($I_O = \bar{I} + m\bar{r}^2$) la expresión se compacta en $T = \frac{1}{2}I_O \omega^2$.</li>
+            <li style="margin-bottom: var(--space-xs);"><strong>Rodadura sin deslizamiento:</strong> el punto de contacto $C$ con el suelo tiene velocidad instantánea nula ($CI$). Así, $\bar{v} = r\omega$, y la fricción estática <em>no realiza trabajo</em>, conservándose la energía mecánica: $T = \frac{1}{2}m(r\omega)^2 + \frac{1}{2}\bar{I}\omega^2 = \frac{1}{2}I_{CI}\omega^2$.</li>
+            <li><strong>Movimiento plano general con correderas o eslabones:</strong> se ubica el Centro Instantáneo de Velocidad Cero ($CI$) para expresar $\bar{v} = r_{G/CI}\,\omega$ en el instante de estudio.</li>
+          </ul>
+          <p class="muted" style="font-size:0.95rem;">
+            Nota metodológica: el principio de conservación resuelve directamente velocidades angulares y lineales ($\omega$, $\bar{v}$) en función de la posición, pero si se requieren reacciones en pasadores o fuerzas normales, debe complementarse con las ecuaciones de movimiento (principio de d'Alembert).
+          </p>
+        </div>
+
+        <!-- ANCLA INTERACTIVA 5: CARRERA EN PLANO INCLINADO -->
+        <div class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+            <div>
+              <span class="coord-label">SIMULACIÓN COMPARATIVA · RODADURA SIN DESLIZAR</span>
+              <h3 class="subhead" style="margin:var(--space-xs) 0 0;">Carrera energética por una pendiente ($\bar{I} = c\,mr^2$)</h3>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="restartRace()">Lanzar carrera</button>
+          </div>
+
+          <div class="canvas-wrap" style="min-height: 280px;">
+            <canvas id="canvas-race" height="280" aria-label="Animación comparativa de bloque sin fricción, esfera sólida, cilindro sólido y aro delgado bajando por una rampa"></canvas>
+          </div>
+
+          <div class="controls-row" style="margin-top: var(--space-md);">
+            <div class="control-field">
+              <label for="slider-ramp-angle">Inclinación de la rampa $\beta$ <span id="readout-ramp-angle" class="val-readout">25°</span></label>
+              <input type="range" id="slider-ramp-angle" min="10" max="40" step="5" value="25" oninput="restartRace()">
+            </div>
+          </div>
+
+          <div class="table-wrap" style="margin-top: var(--space-md);">
+            <table>
+              <thead>
+                <tr>
+                  <th>Cuerpo rígido</th>
+                  <th class="num">Factor $c = \bar{I}/(mr^2)$</th>
+                  <th class="num">% $T_{\text{rot}}$</th>
+                  <th class="num">$v_G$ al final</th>
+                </tr>
+              </thead>
+              <tbody id="race-table-body">
+                <tr>
+                  <td><span style="color:var(--positive);">●</span> Bloque liso (solo traslación)</td>
+                  <td class="num">0</td>
+                  <td class="num">0%</td>
+                  <td class="num" id="race-v-0">—</td>
+                </tr>
+                <tr>
+                  <td><span style="color:var(--tertiary);">●</span> Esfera sólida</td>
+                  <td class="num">2/5 (0.40)</td>
+                  <td class="num">28.6%</td>
+                  <td class="num" id="race-v-1">—</td>
+                </tr>
+                <tr>
+                  <td><span style="color:var(--primary);">●</span> Cilindro / disco sólido</td>
+                  <td class="num">1/2 (0.50)</td>
+                  <td class="num">33.3%</td>
+                  <td class="num" id="race-v-2">—</td>
+                </tr>
+                <tr>
+                  <td><span style="color:var(--data-4);">●</span> Aro / anillo delgado</td>
+                  <td class="num">1 (1.00)</td>
+                  <td class="num">50.0%</td>
+                  <td class="num" id="race-v-3">—</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="muted" style="font-size: 0.9rem; margin: var(--space-sm) 0 0;">
+            Como $mgh = \frac{1}{2}m v_G^2 (1 + c)$, la rapidez final $v_G = \sqrt{2gh/(1+c)}$ es independiente de la masa $m$ y del radio $r$: cuanto menor es $c$, mayor fracción de energía potencial pasa a traslación.
+          </p>
+        </div>
+      </div>
+
+      <!-- TABLA DE REFERENCIA RÁPIDA DE INERCIAS Y ENERGÍA -->
+      <div class="card-grid" style="margin-top: var(--space-md);">
+        <div class="panel-low">
+          <span class="coord-label">CASO DE REFERENCIA 1 · EJE FIJO</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Péndulo rígido o barra articulada</h3>
+          <div class="formula-well">
+            $$T = \frac{1}{2}I_O\omega^2, \qquad I_O = \bar{I} + md^2$$
+          </div>
+          <p class="muted" style="margin:0;">
+            Para una barra esbelta homogénea de longitud $L$ articulada en un extremo $O$: $\bar{I} = \frac{1}{12}mL^2$, por lo que $I_O = \frac{1}{3}mL^2$ y $y_G$ desciende $\frac{L}{2}\sin\theta$.
+          </p>
+        </div>
+        <div class="panel-low">
+          <span class="coord-label">CASO DE REFERENCIA 2 · MOVIMIENTO PLANO</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Barra deslizante en correderas</h3>
+          <div class="formula-well">
+            $$v_G = \frac{L}{2}\omega \quad \Longrightarrow \quad T = \frac{1}{2}\left(\frac{1}{3}mL^2\right)\omega^2$$
+          </div>
+          <p class="muted" style="margin:0;">
+            En el problema clásico de la barra $AB$ en guías perpendiculares (Beer §17.6, Hibbeler ej. 18.6), la distancia del $CI$ al centro $G$ es siempre $L/2$, manteniendo constante la inercia efectiva respecto al $CI$.
+          </p>
+        </div>
+        <div class="panel-low">
+          <span class="coord-label">CASO DE REFERENCIA 3 · VIBRACIÓN</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Frecuencia natural vía energía</h3>
+          <div class="formula-well">
+            $$\frac{d}{dt}(T + V) = 0 \quad \Longrightarrow \quad \ddot{q} + \omega_n^2 q = 0$$
+          </div>
+          <p class="muted" style="margin:0;">
+            En oscilaciones conservativas de pequeña amplitud ($\theta \ll 1$), derivar la ecuación de conservación respecto al tiempo o igualar $V_{\max} = T_{\max}$ permite hallar $\omega_n$ sin descomponer fuerzas de enlace.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 6: TALLER DE FORMULACIÓN DE ECUACIONES -->
+    <section id="sec-6" class="unit-section reveal">
+      <div class="section-header">
+        <span class="coord-label">06 · APLICACIÓN DE LA CAPACIDAD</span>
+        <h2 class="section-title">Taller guiado: formula la ecuación de conservación paso a paso</h2>
+        <span class="deck-brass">SELECCIONA LOS TÉRMINOS ACTIVOS EN LOS ESTADOS 1 Y 2 Y VERIFICA TU MODELO</span>
+      </div>
+
+      <div class="panel">
+        <div class="controls-row" style="justify-content: space-between; align-items: center;">
+          <div class="control-field" style="max-width: 540px;">
+            <label for="select-scenario">Escenario de análisis dinámico</label>
+            <select id="select-scenario" onchange="loadScenario(this.value)">
+              <option value="pendulum">A. Partícula: Esfera en péndulo suelta desde reposo (Beer 13.8)</option>
+              <option value="rolling">B. Cuerpo rígido: Cilindro que rueda sin deslizar por pendiente (Hibbeler 18.5)</option>
+              <option value="rod_spring">C. Cuerpo rígido: Barra en correderas con resorte (Hibbeler Ej. 18.6)</option>
+              <option value="incline_fric">D. Partícula con rozamiento: Paquete sobre plano inclinado (Beer 13.10)</option>
+            </select>
+          </div>
+          <span id="scenario-type-badge" class="badge badge-brass">Partícula · Conservativo</span>
+        </div>
+
+        <div id="scenario-prompt" class="observation-well" style="margin-top: var(--space-md); font-family: var(--font-body);">
+          Una esfera de masa $m$ atada a una cuerda inextensible de longitud $l$ se suelta desde el reposo en la posición horizontal (1). Formula la ecuación para hallar su rapidez $v_2$ al pasar por el punto más bajo (2), tomando el plano de referencia en el punto (2).
+        </div>
+
+        <div class="term-matrix">
+          <div class="term-group">
+            <span class="coord-label">ESTADO INICIAL (1) Y TRABAJO NO CONS.</span>
+            <div class="term-chips" id="chips-state-1">
+              <button type="button" class="term-chip" data-term="T1_tr" onclick="toggleTerm(this)">$T_1 = \frac{1}{2}m\bar{v}_1^2$</button>
+              <button type="button" class="term-chip" data-term="T1_rot" onclick="toggleTerm(this)">$T_{1,\text{rot}} = \frac{1}{2}\bar{I}\omega_1^2$</button>
+              <button type="button" class="term-chip" data-term="Vg1" onclick="toggleTerm(this)">$V_{g1} = W y_1$</button>
+              <button type="button" class="term-chip" data-term="Ve1" onclick="toggleTerm(this)">$V_{e1} = \frac{1}{2}ks_1^2$</button>
+              <button type="button" class="term-chip" data-term="Unc" onclick="toggleTerm(this)">$U_{1\to 2,\text{nc}} = -f_k d$</button>
+            </div>
+          </div>
+
+          <div class="term-group">
+            <span class="coord-label">ESTADO FINAL (2)</span>
+            <div class="term-chips" id="chips-state-2">
+              <button type="button" class="term-chip" data-term="T2_tr" onclick="toggleTerm(this)">$T_2 = \frac{1}{2}m\bar{v}_2^2$</button>
+              <button type="button" class="term-chip" data-term="T2_rot" onclick="toggleTerm(this)">$T_{2,\text{rot}} = \frac{1}{2}\bar{I}\omega_2^2$</button>
+              <button type="button" class="term-chip" data-term="Vg2" onclick="toggleTerm(this)">$V_{g2} = W y_2$</button>
+              <button type="button" class="term-chip" data-term="Ve2" onclick="toggleTerm(this)">$V_{e2} = \frac{1}{2}ks_2^2$</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="formula-well" style="margin-top: var(--space-sm);">
+          <div class="formula-label">
+            <span>Ecuación formulada en construcción</span>
+            <span id="eq-preview-status">Selecciona los términos no nulos</span>
+          </div>
+          <div id="eq-preview-math" style="min-height: 2.2rem; display: flex; align-items: center;">
+            $$0 = 0$$
+          </div>
+        </div>
+
+        <div class="controls-row" style="margin-top: var(--space-md);">
+          <button type="button" class="btn btn-primary" onclick="verifyEquation()">Verificar formulación</button>
+          <button type="button" class="btn" onclick="showSolutionEquation()">Mostrar ecuación modelo</button>
+          <button type="button" class="btn" onclick="clearEquationTerms()">Limpiar selección</button>
+        </div>
+
+        <div id="scenario-feedback" class="feedback-box" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- FUENTES -->
+    <footer class="sources-footer">
+      <span class="coord-label">FUENTES BIBLIOGRÁFICAS DE REFERENCIA</span>
+      <ul>
+        <li>Beer, F. P., Johnston, E. R., Mazurek, D. F., y Cornwell, P. J. <em>Mecánica vectorial para ingenieros: Dinámica</em> (9.ª ed.). Cap. 13 (Energía potencial, fuerzas conservativas y conservación de la energía) y Cap. 17 (Movimiento plano de cuerpos rígidos: métodos de la energía).</li>
+        <li>Hibbeler, R. C. <em>Ingeniería mecánica: Dinámica</em> (14.ª ed.). Pearson. Cap. 14 (Fuerzas conservativas, operador $\nabla$, conservación de la energía) y Cap. 18 (Cinética plana de un cuerpo rígido: trabajo y energía).</li>
+        <li>Tipler, P. A., y Mosca, G. <em>Física para la ciencia y la tecnología</em> (6.ª ed., Vol. 1). Editorial Reverté. Cap. 7 (Conservación de la energía).</li>
+      </ul>
+    </footer>
+
+  </main>
+
+  <script>
+    // Leer paleta desde :root para mantener fidelidad absoluta a los tokens Nocturne
+    function getThemeColors() {
+      const st = getComputedStyle(document.documentElement);
+      return {
+        bg: st.getPropertyValue('--background').trim() || '#0a101d',
+        surface: st.getPropertyValue('--surface-container').trim() || '#111b2e',
+        surfaceHigh: st.getPropertyValue('--surface-container-high').trim() || '#17243c',
+        text: st.getPropertyValue('--on-surface').trim() || '#f2ece1',
+        muted: st.getPropertyValue('--on-surface-variant').trim() || '#9ba8bf',
+        outline: st.getPropertyValue('--outline').trim() || '#384d73',
+        hairline: st.getPropertyValue('--outline-variant').trim() || '#21304d',
+        brass: st.getPropertyValue('--primary').trim() || '#dfaa5b',
+        sky: st.getPropertyValue('--tertiary').trim() || '#7cc4e8',
+        mint: st.getPropertyValue('--positive').trim() || '#52d19c',
+        coral: st.getPropertyValue('--data-4').trim() || '#e07a5f',
+        context: st.getPropertyValue('--data-context').trim() || '#4a5d80',
+        mono: st.getPropertyValue('--font-label').trim() || 'monospace'
+      };
+    }
+
+    let C = getThemeColors();
+
+    function renderMathTarget(el) {
+      if (typeof renderMathInElement === 'function' && el) {
+        renderMathInElement(el, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function sizeCanvas(canvas) {
+      if (!canvas || !canvas.parentElement) return null;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(300, Math.floor(rect.width));
+      const h = Math.max(260, Math.floor(parseInt(canvas.getAttribute('height') || '290', 10)));
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      canvas.style.width = w + 'px';
+      canvas.style.height = h + 'px';
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w, h };
+    }
+
+    function drawArrow(ctx, x1, y1, x2, y2, color, width) {
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const len = Math.hypot(dx, dy);
+      if (len < 2) return;
+      const angle = Math.atan2(dy, dx);
+      const head = Math.min(10, Math.max(5, len * 0.28));
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = width || 2;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - head * Math.cos(angle - Math.PI / 6), y2 - head * Math.sin(angle - Math.PI / 6));
+      ctx.lineTo(x2 - head * Math.cos(angle + Math.PI / 6), y2 - head * Math.sin(angle + Math.PI / 6));
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // =========================================================================
+    // SECCIÓN 1: SIMULADOR PLANO DE REFERENCIA + RESORTE VERTICAL
+    // =========================================================================
+    function updateRefPlane() {
+      const s2El = document.getElementById('slider-y2');
+      const yrefEl = document.getElementById('slider-yref');
+      const canvas = document.getElementById('canvas-refplane');
+      if (!s2El || !yrefEl || !canvas) return;
+
+      const s2 = parseFloat(s2El.value);
+      const yref = parseFloat(yrefEl.value);
+
+      const rS2 = document.getElementById('readout-s2');
+      const rYref = document.getElementById('readout-yref');
+      if (rS2) rS2.textContent = s2.toFixed(2) + ' m';
+      if (rYref) rYref.textContent = yref.toFixed(2) + ' m';
+
+      const m = 2.0;
+      const g = 9.81;
+      const k = 40.0;
+      const W = m * g;
+
+      // Posición 1 está en s1 = 0 (y_fisico = 0, hacia abajo positivo s)
+      // Si y_fisico hacia arriba es y = -s, entonces elevación respecto a yref es (y - yref)
+      const y1 = 0 - yref;
+      const y2 = -s2 - yref;
+
+      const V1 = W * y1 + 0;
+      const V2 = W * y2 + 0.5 * k * s2 * s2;
+      const U12 = V1 - V2;
+
+      const o1 = document.getElementById('out-v1');
+      const o2 = document.getElementById('out-v2');
+      const oU = document.getElementById('out-u12');
+      if (o1) o1.textContent = V1.toFixed(2) + ' J';
+      if (o2) o2.textContent = V2.toFixed(2) + ' J';
+      if (oU) oU.textContent = (U12 >= 0 ? '+' : '') + U12.toFixed(2) + ' J';
+
+      const sized = sizeCanvas(canvas);
+      if (!sized) return;
+      const { ctx, w, h } = sized;
+      ctx.clearRect(0, 0, w, h);
+
+      const topY = 28;
+      const zeroSpringY = 105; // s = 0
+      const pxPerM = 95;
+      const blockX = w * 0.36;
+      const blockY = zeroSpringY + s2 * pxPerM;
+      const refScreenY = zeroSpringY - yref * pxPerM;
+
+      // Rejilla sutil
+      ctx.strokeStyle = C.hairline;
+      ctx.lineWidth = 1;
+      for (let gy = 40; gy < h; gy += 35) {
+        ctx.beginPath();
+        ctx.moveTo(0, gy);
+        ctx.lineTo(w, gy);
+        ctx.stroke();
+      }
+
+      // Techo fijo
+      ctx.strokeStyle = C.outline;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(blockX - 50, topY);
+      ctx.lineTo(blockX + 50, topY);
+      ctx.stroke();
+
+      // Resorte en zig-zag desde techo hasta bloque
+      ctx.strokeStyle = C.sky;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      const coils = 10;
+      const spStart = topY;
+      const spEnd = blockY - 18;
+      ctx.moveTo(blockX, spStart);
+      for (let i = 1; i <= coils; i++) {
+        const py = spStart + ((spEnd - spStart) * i) / (coils + 1);
+        const px = blockX + (i % 2 === 0 ? -12 : 12);
+        ctx.lineTo(px, py);
+      }
+      ctx.lineTo(blockX, spEnd);
+      ctx.stroke();
+
+      // Línea s = 0 (longitud sin estirar)
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = C.context;
+      ctx.beginPath();
+      ctx.moveTo(blockX - 80, zeroSpringY);
+      ctx.lineTo(w - 24, zeroSpringY);
+      ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = C.muted;
+      ctx.font = '12px ' + C.mono;
+      ctx.fillText('s = 0 (Posición 1, sin estirar)', w * 0.52, zeroSpringY - 6);
+
+      // Bloque en Posición 2
+      ctx.fillStyle = C.surfaceHigh;
+      ctx.strokeStyle = C.brass;
+      ctx.lineWidth = 2;
+      ctx.fillRect(blockX - 24, blockY - 18, 48, 36);
+      ctx.strokeRect(blockX - 24, blockY - 18, 48, 36);
+      ctx.fillStyle = C.text;
+      ctx.font = '600 12px ' + C.mono;
+      ctx.fillText('2 kg', blockX - 14, blockY + 4);
+
+      // Marca de cota s2
+      drawArrow(ctx, blockX - 58, zeroSpringY, blockX - 58, blockY, C.sky, 1.5);
+      ctx.fillStyle = C.sky;
+      ctx.font = '12px ' + C.mono;
+      ctx.fillText('s₂=' + s2.toFixed(2) + 'm', blockX - 125, (zeroSpringY + blockY) / 2 + 4);
+
+      // Plano de Referencia móvil
+      const clampedRefY = Math.max(18, Math.min(h - 18, refScreenY));
+      ctx.strokeStyle = C.brass;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(20, clampedRefY);
+      ctx.lineTo(w - 20, clampedRefY);
+      ctx.stroke();
+      ctx.fillStyle = C.brass;
+      ctx.font = '600 12px ' + C.mono;
+      ctx.fillText('PLANO DE REFERENCIA (Vg = 0)', w * 0.50, clampedRefY - 7);
+
+      // Vector diferencia y2 respecto al plano de referencia
+      if (Math.abs(blockY - clampedRefY) > 10) {
+        drawArrow(ctx, blockX + 42, clampedRefY, blockX + 42, blockY, C.mint, 1.8);
+        ctx.fillStyle = C.mint;
+        ctx.fillText('y₂=' + y2.toFixed(2) + 'm', blockX + 50, (clampedRefY + blockY) / 2 + 4);
+      }
+    }
+
+    // =========================================================================
+    // SECCIÓN 2: PRUEBA DE TRAYECTORIA (CONSERVATIVA VS FRICCIÓN)
+    // =========================================================================
+    let currentPathMode = 'A';
+
+    function selectPathMode(mode) {
+      currentPathMode = mode;
+      const btns = {
+        A: document.getElementById('btn-path-a'),
+        B: document.getElementById('btn-path-b'),
+        LOOP: document.getElementById('btn-path-loop')
+      };
+      Object.keys(btns).forEach(function (k) {
+        if (btns[k]) {
+          btns[k].classList.toggle('active-btn', k === mode);
+        }
+      });
+      updatePathExperiment();
+    }
+
+    function updatePathExperiment() {
+      const mukEl = document.getElementById('slider-muk');
+      const canvas = document.getElementById('canvas-path');
+      if (!mukEl || !canvas) return;
+      const muk = parseFloat(mukEl.value);
+
+      const rMuk = document.getElementById('readout-muk');
+      if (rMuk) rMuk.textContent = muk.toFixed(2);
+
+      const badge = document.getElementById('badge-cons-status');
+      if (badge) {
+        if (muk === 0) {
+          badge.textContent = 'Conservativo (μk = 0)';
+          badge.className = 'badge badge-mint';
+        } else {
+          badge.textContent = 'No conservativo (disipativo)';
+          badge.className = 'badge badge-coral';
+        }
+      }
+
+      // Dimensiones físicas: dx = 4.0 m, dy = 3.0 m (altura subida), masa = 2 kg
+      const m = 2.0;
+      const g = 9.81;
+      const W = m * g;
+      const dx = 4.0;
+      const dy = 3.0;
+      const diag = Math.hypot(dx, dy); // 5.0 m
+
+      let uw = 0;
+      let uf = 0;
+      if (currentPathMode === 'A') {
+        uw = -W * dy;
+        // Normal en plano inclinado cos(theta) = dx / diag
+        uf = -muk * W * (dx / diag) * diag; // = -muk * W * dx
+      } else if (currentPathMode === 'B') {
+        uw = -W * dy;
+        // Tramo horizontal dx (N=W) + tramo vertical dy (N=0 si no hay pared, pero con rozamiento constante sobre guía sería más largo; aquí N=W en horizontal y N=0.6W en vertical o guía)
+        uf = -muk * W * dx - muk * (0.4 * W) * dy;
+      } else {
+        // Ciclo cerrado A1 -> A2 (Ruta A) -> A1 (Ruta B retorno)
+        uw = 0;
+        uf = -muk * W * dx - (muk * W * dx + muk * (0.4 * W) * dy);
+      }
+      const utot = uw + uf;
+
+      const elUw = document.getElementById('out-uw');
+      const elUf = document.getElementById('out-uf');
+      const elUtot = document.getElementById('out-utot');
+      if (elUw) elUw.textContent = uw.toFixed(1) + ' J';
+      if (elUf) elUf.textContent = uf.toFixed(1) + ' J';
+      if (elUtot) elUtot.textContent = utot.toFixed(1) + ' J';
+
+      const sized = sizeCanvas(canvas);
+      if (!sized) return;
+      const { ctx, w, h } = sized;
+      ctx.clearRect(0, 0, w, h);
+
+      const x1 = w * 0.16;
+      const y1 = h * 0.78;
+      const x2 = w * 0.80;
+      const y2 = h * 0.24;
+
+      // Rejilla
+      ctx.strokeStyle = C.hairline;
+      ctx.lineWidth = 1;
+      for (let gx = 40; gx < w; gx += 50) {
+        ctx.beginPath(); ctx.moveTo(gx, 16); ctx.lineTo(gx, h - 16); ctx.stroke();
+      }
+      for (let gy = 25; gy < h; gy += 45) {
+        ctx.beginPath(); ctx.moveTo(16, gy); ctx.lineTo(w - 16, gy); ctx.stroke();
+      }
+
+      // Ruta B guía de fondo
+      ctx.save();
+      ctx.setLineDash([5, 5]);
+      ctx.strokeStyle = currentPathMode === 'B' || currentPathMode === 'LOOP' ? C.sky : C.context;
+      ctx.lineWidth = currentPathMode === 'B' || currentPathMode === 'LOOP' ? 2.5 : 1.5;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+      ctx.restore();
+
+      // Ruta A directa
+      ctx.strokeStyle = currentPathMode === 'A' || currentPathMode === 'LOOP' ? C.brass : C.context;
+      ctx.lineWidth = currentPathMode === 'A' || currentPathMode === 'LOOP' ? 3 : 1.5;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+
+      // Flechas direccionales según modo
+      if (currentPathMode === 'A') {
+        drawArrow(ctx, x1, y1, (x1 + x2) * 0.52, (y1 + y2) * 0.48, C.brass, 2.5);
+      } else if (currentPathMode === 'B') {
+        drawArrow(ctx, x1, y1, (x1 + x2) * 0.55, y1, C.sky, 2.5);
+        drawArrow(ctx, x2, y1, x2, (y1 + y2) * 0.48, C.sky, 2.5);
+      } else {
+        drawArrow(ctx, x1, y1, (x1 + x2) * 0.52, (y1 + y2) * 0.48, C.brass, 2.5);
+        drawArrow(ctx, x2, y2, x2, (y1 + y2) * 0.55, C.sky, 2.5);
+        drawArrow(ctx, x2, y1, (x1 + x2) * 0.45, y1, C.sky, 2.5);
+      }
+
+      // Puntos A1 y A2
+      [
+        { x: x1, y: y1, lbl: 'A₁ (0, 0)' },
+        { x: x2, y: y2, lbl: 'A₂ (4 m, 3 m)' }
+      ].forEach(function (pt) {
+        ctx.fillStyle = C.brass;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = C.text;
+        ctx.font = '600 12px ' + C.mono;
+        ctx.fillText(pt.lbl, pt.x - 24, pt.y + (pt.y === y1 ? 20 : -12));
+      });
+
+      // Vector Peso W
+      drawArrow(ctx, (x1 + x2) / 2, (y1 + y2) / 2, (x1 + x2) / 2, (y1 + y2) / 2 + 45, C.mint, 2);
+      ctx.fillStyle = C.mint;
+      ctx.font = '12px ' + C.mono;
+      ctx.fillText('W = 19.6 N', (x1 + x2) / 2 + 8, (y1 + y2) / 2 + 34);
+    }
+
+    // =========================================================================
+    // SECCIÓN 3: CAMPOS VECTORIALES CONSERVATIVOS Y EQUIPOTENCIALES
+    // =========================================================================
+    let activeField = 'elastic';
+    let fieldCursor = { x: 1.0, y: 1.0 };
+
+    const FIELD_DEFS = {
+      elastic: {
+        name: 'Campo elástico central',
+        conservative: true,
+        V: function (x, y) { return 0.5 * (x * x + y * y); },
+        F: function (x, y) { return { fx: -x, fy: -y }; },
+        curlText: '0 = 0',
+        explain: `Campo central F = -k(xi + yj) con V = ½k(x²+y²). Las curvas equipotenciales son círculos concéntricos y F apunta radialmente hacia el centro.`
+      },
+      hyperbolic: {
+        name: 'Campo hiperbólico (Beer 13.81b)',
+        conservative: true,
+        V: function (x, y) { return -x * y; },
+        F: function (x, y) { return { fx: y, fy: x }; },
+        curlText: 'k = k',
+        explain: `∂Fx/∂y = k = ∂Fy/∂x. Es conservativo con función potencial V = -kxy; las equipotenciales forman hipérbolas ortogonales al campo.`
+      },
+      gravity: {
+        name: 'Campo gravitacional uniforme',
+        conservative: true,
+        V: function (x, y) { return 2.0 * y; },
+        F: function (x, y) { return { fx: 0, fy: -2.0 }; },
+        curlText: '0 = 0',
+        explain: `∂Fx/∂y = 0 = ∂Fy/∂x. Las equipotenciales son rectas horizontales y = cte y F apunta hacia abajo (-∇V).`
+      },
+      noncons: {
+        name: 'Campo cortante no conservativo (Beer 13.81a)',
+        conservative: false,
+        V: null,
+        F: function (x, y) { return { fx: 1.4 * y, fy: 0 }; },
+        curlText: 'k ≠ 0',
+        explain: `∂Fx/∂y = k ≠ 0 = ∂Fy/∂x. No existe función potencial V; una trayectoria cerrada acumula trabajo neto no nulo.`
+      }
+    };
+
+    function changeFieldPreset(val) {
+      if (FIELD_DEFS[val]) {
+        activeField = val;
+        renderFieldCanvas();
+      }
+    }
+
+    function renderFieldCanvas() {
+      const canvas = document.getElementById('canvas-field');
+      if (!canvas) return;
+      const sized = sizeCanvas(canvas);
+      if (!sized) return;
+      const { ctx, w, h } = sized;
+      const def = FIELD_DEFS[activeField];
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Ejes coordenados (-2.5 a +2.5)
+      const cx = w / 2;
+      const cy = h / 2;
+      const scale = Math.min(w, h) / 5.4;
+
+      // Curvas equipotenciales si existen
+      if (def.conservative && def.V) {
+        ctx.save();
+        ctx.strokeStyle = C.outline;
+        ctx.lineWidth = 1;
+        if (activeField === 'elastic') {
+          [0.6, 1.2, 1.8, 2.4].forEach(function (r) {
+            ctx.beginPath();
+            ctx.arc(cx, cy, r * scale, 0, Math.PI * 2);
+            ctx.stroke();
+          });
+        } else if (activeField === 'gravity') {
+          [-2, -1, 0, 1, 2].forEach(function (yv) {
+            const sy = cy - yv * scale;
+            ctx.beginPath();
+            ctx.moveTo(16, sy);
+            ctx.lineTo(w - 16, sy);
+            ctx.stroke();
+          });
+        } else if (activeField === 'hyperbolic') {
+          [-2.0, -0.8, 0.8, 2.0].forEach(function (c) {
+            ctx.beginPath();
+            let started = false;
+            for (let px = -2.4; px <= 2.4; px += 0.08) {
+              if (Math.abs(px) < 0.15) { started = false; continue; }
+              const py = -c / px;
+              if (Math.abs(py) > 2.3) { started = false; continue; }
+              const sx = cx + px * scale;
+              const sy = cy - py * scale;
+              if (!started) { ctx.moveTo(sx, sy); started = true; }
+              else ctx.lineTo(sx, sy);
+            }
+            ctx.stroke();
+          });
+        }
+        ctx.restore();
+      }
+
+      // Ejes
+      ctx.strokeStyle = C.context;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(12, cy); ctx.lineTo(w - 12, cy);
+      ctx.moveTo(cx, 12); ctx.lineTo(cx, h - 12);
+      ctx.stroke();
+
+      // Rejilla de vectores
+      for (let gx = -2.0; gx <= 2.0; gx += 0.65) {
+        for (let gy = -1.8; gy <= 1.8; gy += 0.65) {
+          const vec = def.F(gx, gy);
+          const mag = Math.hypot(vec.fx, vec.fy);
+          if (mag < 0.05) continue;
+          const maxL = 22;
+          const drawLen = Math.min(maxL, mag * 9);
+          const ux = (vec.fx / mag) * drawLen;
+          const uy = -(vec.fy / mag) * drawLen; // invertido para pantalla
+          const sx = cx + gx * scale;
+          const sy = cy - gy * scale;
+          drawArrow(ctx, sx, sy, sx + ux, sy + uy, def.conservative ? C.sky : C.coral, 1.4);
+        }
+      }
+
+      // Vector resaltado en cursor
+      const pSx = cx + fieldCursor.x * scale;
+      const pSy = cy - fieldCursor.y * scale;
+      const pVec = def.F(fieldCursor.x, fieldCursor.y);
+      const pMag = Math.hypot(pVec.fx, pVec.fy);
+      if (pMag > 0.01) {
+        const len = Math.min(54, Math.max(18, pMag * 18));
+        drawArrow(ctx, pSx, pSy, pSx + (pVec.fx / pMag) * len, pSy - (pVec.fy / pMag) * len, C.brass, 2.8);
+      }
+      ctx.fillStyle = C.brass;
+      ctx.beginPath();
+      ctx.arc(pSx, pSy, 5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Actualizar telemetría
+      const badge = document.getElementById('field-badge');
+      const coordEl = document.getElementById('field-coord');
+      const potEl = document.getElementById('field-pot');
+      const curlEl = document.getElementById('field-curl');
+      const expEl = document.getElementById('field-explain');
+
+      if (badge) {
+        badge.textContent = def.conservative ? 'Conservativo' : 'No conservativo';
+        badge.className = def.conservative ? 'badge badge-mint' : 'badge badge-coral';
+      }
+      if (coordEl) coordEl.textContent = '(' + fieldCursor.x.toFixed(1) + ', ' + fieldCursor.y.toFixed(1) + ')';
+      if (potEl) {
+        if (def.V) potEl.textContent = def.V(fieldCursor.x, fieldCursor.y).toFixed(2) + ' J';
+        else potEl.textContent = 'No existe V';
+      }
+      if (curlEl) {
+        curlEl.textContent = def.curlText;
+        curlEl.className = def.conservative ? 't-value mint' : 't-value coral';
+      }
+      if (expEl) expEl.textContent = def.explain;
+    }
+
+    function initFieldPointer() {
+      const canvas = document.getElementById('canvas-field');
+      if (!canvas) return;
+      function handleMove(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        const cx = rect.width / 2;
+        const cy = rect.height / 2;
+        const scale = Math.min(rect.width, rect.height) / 5.4;
+        const x = (clientX - rect.left - cx) / scale;
+        const y = -(clientY - rect.top - cy) / scale;
+        fieldCursor.x = Math.max(-2.2, Math.min(2.2, x));
+        fieldCursor.y = Math.max(-2.0, Math.min(2.0, y));
+        renderFieldCanvas();
+      }
+      canvas.addEventListener('pointermove', function (e) { handleMove(e.clientX, e.clientY); });
+      canvas.addEventListener('pointerdown', function (e) { handleMove(e.clientX, e.clientY); });
+    }
+
+    // =========================================================================
+    // SECCIÓN 4: SIMULADOR PÉNDULO (T + V = E)
+    // =========================================================================
+    let pendState = {
+      theta: Math.PI / 3,
+      omega: 0,
+      paused: false,
+      E0: 0,
+      lastTs: 0,
+      animId: 0
+    };
+
+    function updateDampingLabel(val) {
+      const el = document.getElementById('readout-damp');
+      if (el) el.textContent = parseFloat(val).toFixed(2);
+    }
+
+    function resetPendulum() {
+      const thEl = document.getElementById('slider-theta0');
+      const deg = thEl ? parseFloat(thEl.value) : 60;
+      const rTh = document.getElementById('readout-theta0');
+      if (rTh) rTh.textContent = deg + '°';
+
+      const rad = (deg * Math.PI) / 180;
+      pendState.theta = rad;
+      pendState.omega = 0;
+      const m = 2.0, g = 9.81, L = 1.5;
+      pendState.E0 = m * g * L * (1 - Math.cos(rad));
+    }
+
+    function togglePendulumPause() {
+      pendState.paused = !pendState.paused;
+      const btn = document.getElementById('btn-sim-toggle');
+      if (btn) btn.textContent = pendState.paused ? 'Reanudar' : 'Pausar';
+    }
+
+    function stepPendulum(ts) {
+      const canvas = document.getElementById('canvas-pendulum');
+      if (!canvas) return;
+      if (!pendState.lastTs) pendState.lastTs = ts;
+      const dt = Math.min(0.032, (ts - pendState.lastTs) / 1000);
+      pendState.lastTs = ts;
+
+      const m = 2.0, g = 9.81, L = 1.5;
+      const dampEl = document.getElementById('slider-damp');
+      const damp = dampEl ? parseFloat(dampEl.value) : 0;
+
+      if (!pendState.paused && dt > 0) {
+        // Sub-stepping RK2 / semi-implicit Euler para precisión energética cuando damp=0
+        const steps = 6;
+        const h = dt / steps;
+        for (let i = 0; i < steps; i++) {
+          const alpha = -(g / L) * Math.sin(pendState.theta) - damp * 1.8 * pendState.omega;
+          pendState.omega += alpha * h;
+          pendState.theta += pendState.omega * h;
+        }
+      }
+
+      const v = L * Math.abs(pendState.omega);
+      const T = 0.5 * m * v * v;
+      const V = m * g * L * (1 - Math.cos(pendState.theta));
+      const E = T + V;
+      const Q = Math.max(0, pendState.E0 - E);
+      const refE = Math.max(0.01, pendState.E0);
+
+      const barK = document.getElementById('bar-k');
+      const barP = document.getElementById('bar-p');
+      const barE = document.getElementById('bar-e');
+      const barQ = document.getElementById('bar-q');
+      if (barK) barK.style.width = Math.min(100, (T / refE) * 100).toFixed(1) + '%';
+      if (barP) barP.style.width = Math.min(100, (V / refE) * 100).toFixed(1) + '%';
+      if (barE) barE.style.width = Math.min(100, (E / refE) * 100).toFixed(1) + '%';
+      if (barQ) barQ.style.width = Math.min(100, (Q / refE) * 100).toFixed(1) + '%';
+
+      const valK = document.getElementById('val-k');
+      const valP = document.getElementById('val-p');
+      const valE = document.getElementById('val-e');
+      const valQ = document.getElementById('val-q');
+      if (valK) valK.textContent = T.toFixed(2) + ' J';
+      if (valP) valP.textContent = V.toFixed(2) + ' J';
+      if (valE) valE.textContent = E.toFixed(2) + ' J';
+      if (valQ) valQ.textContent = Q.toFixed(2) + ' J';
+
+      const sized = sizeCanvas(canvas);
+      if (sized) {
+        const { ctx, w, h } = sized;
+        ctx.clearRect(0, 0, w, h);
+
+        const pivotX = w / 2;
+        const pivotY = 38;
+        const rodPx = Math.min(h - 72, 185);
+        const bobX = pivotX + rodPx * Math.sin(pendState.theta);
+        const bobY = pivotY + rodPx * Math.cos(pendState.theta);
+
+        // Arco guía de trayectoria
+        ctx.save();
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = C.outline;
+        ctx.beginPath();
+        ctx.arc(pivotX, pivotY, rodPx, Math.PI * 0.08, Math.PI * 0.92);
+        ctx.stroke();
+        ctx.restore();
+
+        // Nivel de referencia en punto más bajo A2
+        const lowestY = pivotY + rodPx;
+        ctx.strokeStyle = C.context;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(28, lowestY);
+        ctx.lineTo(w - 28, lowestY);
+        ctx.stroke();
+        ctx.fillStyle = C.muted;
+        ctx.font = '12px ' + C.mono;
+        ctx.fillText('Nivel de referencia Vg = 0', 30, lowestY + 18);
+
+        // Pivote y cuerda
+        ctx.strokeStyle = C.text;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(pivotX, pivotY);
+        ctx.lineTo(bobX, bobY);
+        ctx.stroke();
+
+        ctx.fillStyle = C.sky;
+        ctx.beginPath();
+        ctx.arc(pivotX, pivotY, 5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Esfera
+        ctx.fillStyle = C.brass;
+        ctx.beginPath();
+        ctx.arc(bobX, bobY, 15, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Vector velocidad tangencial
+        if (Math.abs(pendState.omega) > 0.05) {
+          const vScale = 20;
+          const vx = pendState.omega * Math.cos(pendState.theta) * vScale;
+          const vy = -pendState.omega * Math.sin(pendState.theta) * vScale;
+          drawArrow(ctx, bobX, bobY, bobX + vx, bobY + vy, C.sky, 2.2);
+        }
+
+        // Etiqueta de rapidez
+        ctx.fillStyle = C.sky;
+        ctx.font = '600 12px ' + C.mono;
+        ctx.fillText('v = ' + v.toFixed(2) + ' m/s', 24, 30);
+      }
+
+      pendState.animId = requestAnimationFrame(stepPendulum);
+    }
+
+    // =========================================================================
+    // SECCIÓN 5: CARRERA EN PLANO INCLINADO (TRASLACIÓN VS ROTACIÓN)
+    // =========================================================================
+    const RACE_BODIES = [
+      { id: 0, name: 'Bloque liso', c: 0.0, colorKey: 'mint', kind: 'block' },
+      { id: 1, name: 'Esfera sólida', c: 0.4, colorKey: 'sky', kind: 'sphere' },
+      { id: 2, name: 'Cilindro sólido', c: 0.5, colorKey: 'brass', kind: 'disk' },
+      { id: 3, name: 'Aro delgado', c: 1.0, colorKey: 'coral', kind: 'ring' }
+    ];
+
+    let raceState = {
+      t: 0,
+      lastTs: 0,
+      animId: 0,
+      running: true,
+      sLen: 4.0 // metros de rampa
+    };
+
+    function restartRace() {
+      const angEl = document.getElementById('slider-ramp-angle');
+      const deg = angEl ? parseFloat(angEl.value) : 25;
+      const rAng = document.getElementById('readout-ramp-angle');
+      if (rAng) rAng.textContent = deg + '°';
+      raceState.t = 0;
+      raceState.running = true;
+
+      // Actualizar velocidades finales teóricas en la tabla
+      const g = 9.81;
+      const rad = (deg * Math.PI) / 180;
+      const hDrop = raceState.sLen * Math.sin(rad);
+      RACE_BODIES.forEach(function (b) {
+        const vFinal = Math.sqrt((2 * g * hDrop) / (1 + b.c));
+        const cell = document.getElementById('race-v-' + b.id);
+        if (cell) cell.textContent = vFinal.toFixed(2) + ' m/s';
+      });
+    }
+
+    function stepRace(ts) {
+      const canvas = document.getElementById('canvas-race');
+      if (!canvas) return;
+      if (!raceState.lastTs) raceState.lastTs = ts;
+      const dt = Math.min(0.032, (ts - raceState.lastTs) / 1000);
+      raceState.lastTs = ts;
+
+      const angEl = document.getElementById('slider-ramp-angle');
+      const deg = angEl ? parseFloat(angEl.value) : 25;
+      const rad = (deg * Math.PI) / 180;
+      const g = 9.81;
+
+      if (raceState.running) {
+        raceState.t += dt;
+      }
+
+      const sized = sizeCanvas(canvas);
+      if (sized) {
+        const { ctx, w, h } = sized;
+        ctx.clearRect(0, 0, w, h);
+
+        const padX = 36;
+        const startX = padX;
+        const endX = w - padX;
+        const rampSpanX = endX - startX;
+        const rampSpanY = Math.min(h - 70, rampSpanX * Math.tan(rad) * 0.72);
+        const baseBottomY = h - 30;
+        const topY = baseBottomY - rampSpanY;
+
+        // 4 carriles horizontales apilados visualmente con igual inclinación
+        const laneH = 44;
+        const allFinished = RACE_BODIES.every(function (b) {
+          const a = (g * Math.sin(rad)) / (1 + b.c);
+          return 0.5 * a * raceState.t * raceState.t >= raceState.sLen;
+        });
+        if (allFinished) raceState.running = false;
+
+        // Dibujar rampa base
+        ctx.strokeStyle = C.outline;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(startX, topY + 70);
+        ctx.lineTo(endX, baseBottomY);
+        ctx.lineTo(startX, baseBottomY);
+        ctx.closePath();
+        ctx.fillStyle = C.surface;
+        ctx.fill();
+        ctx.stroke();
+
+        // Línea de meta
+        ctx.save();
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = C.brass;
+        ctx.beginPath();
+        ctx.moveTo(endX, 18);
+        ctx.lineTo(endX, baseBottomY);
+        ctx.stroke();
+        ctx.restore();
+        ctx.fillStyle = C.brass;
+        ctx.font = '12px ' + C.mono;
+        ctx.fillText('META', endX - 32, 16);
+
+        // Dibujar los 4 cuerpos desplazándose a lo largo de la pendiente proyectada
+        RACE_BODIES.forEach(function (b, idx) {
+          const a = (g * Math.sin(rad)) / (1 + b.c);
+          const s = Math.min(raceState.sLen, 0.5 * a * raceState.t * raceState.t);
+          const frac = s / raceState.sLen;
+
+          const laneOffsetY = (idx - 1.5) * 26;
+          const bx = startX + frac * (endX - startX - 24) + 12;
+          const by = (topY + 70) + frac * (baseBottomY - (topY + 70)) - 14 + laneOffsetY * 0.55;
+          const color = C[b.colorKey];
+
+          // Carril guía sutil
+          ctx.strokeStyle = C.hairline;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(startX + 12, topY + 70 - 14 + laneOffsetY * 0.55);
+          ctx.lineTo(endX - 12, baseBottomY - 14 + laneOffsetY * 0.55);
+          ctx.stroke();
+
+          const r = 11;
+          const angleRot = (s / 0.35); // rotación visual proporcional a s/r
+
+          ctx.save();
+          ctx.translate(bx, by);
+          if (b.kind === 'block') {
+            ctx.rotate(Math.atan2(baseBottomY - (topY + 70), endX - startX));
+            ctx.fillStyle = color;
+            ctx.fillRect(-r, -r * 0.8, r * 2, r * 1.6);
+          } else {
+            ctx.rotate(angleRot);
+            ctx.strokeStyle = color;
+            ctx.lineWidth = b.kind === 'ring' ? 3.5 : 2;
+            ctx.fillStyle = b.kind === 'ring' ? 'transparent' : color;
+            ctx.beginPath();
+            ctx.arc(0, 0, r, 0, Math.PI * 2);
+            if (b.kind !== 'ring') {
+              ctx.globalAlpha = 0.25;
+              ctx.fill();
+              ctx.globalAlpha = 1;
+            }
+            ctx.stroke();
+            // Radio indicador de giro
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(r, 0);
+            ctx.stroke();
+          }
+          ctx.restore();
+        });
+      }
+
+      raceState.animId = requestAnimationFrame(stepRace);
+    }
+
+    // =========================================================================
+    // SECCIÓN 6: TALLER DE FORMULACIÓN DE ECUACIONES
+    // =========================================================================
+    const SCENARIOS = {
+      pendulum: {
+        badge: 'Partícula · Conservativo',
+        badgeClass: 'badge badge-brass',
+        prompt: `Una esfera de masa $m$ atada a una cuerda inextensible de longitud $l$ se suelta desde el reposo en la posición horizontal (1). Formula la ecuación para hallar su rapidez $v_2$ al pasar por el punto más bajo (2), tomando el plano de referencia en el punto (2).`,
+        expected: ['Vg1', 'T2_tr'],
+        modelLatex: `0 + W l = \\frac{1}{2}m v_2^2 + 0 \\quad \\Longrightarrow \\quad v_2 = \\sqrt{2gl}`,
+        rationale: `En (1) parte del reposo ($T_1=0$) a altura $y_1 = l$ ($V_{g1}=Wl$). En (2) está en el plano de referencia ($V_{g2}=0$) y toda su energía es cinética traslacional ($T_2 = \\frac{1}{2}mv_2^2$). La tensión de la cuerda es normal al desplazamiento y no realiza trabajo.`
+      },
+      rolling: {
+        badge: 'Cuerpo rígido · Rodadura sin deslizar',
+        badgeClass: 'badge badge-mint',
+        prompt: `Un cilindro sólido de masa $m$ y radio $r$ se suelta desde el reposo en lo alto de una pendiente a una altura $h$ (1) y rueda sin deslizarse hasta la base (2), donde se ubica el plano de referencia.`,
+        expected: ['Vg1', 'T2_tr', 'T2_rot'],
+        modelLatex: `mgh = \\frac{1}{2}m\\bar{v}_2^2 + \\frac{1}{2}\\bar{I}\\omega_2^2 \\quad \\text{con } \\bar{v}_2 = r\\omega_2,\\; \\bar{I} = \\frac{1}{2}mr^2`,
+        rationale: `Como rueda sin deslizarse, la fricción estática actúa en el Centro Instantáneo de velocidad nula y no realiza trabajo ($U_{1\\to 2,\\text{nc}} = 0$). En (2) la energía potencial se convierte tanto en energía cinética traslacional como rotacional.`
+      },
+      rod_spring: {
+        badge: 'Cuerpo rígido · Movimiento plano + Resorte',
+        badgeClass: 'badge badge-brass',
+        prompt: `Una barra esbelta $AB$ de masa $m$ y longitud $L$ desliza en ranuras lisas (vertical y horizontal). Se suelta desde el reposo inclinada un ángulo $\\theta_1$ con el resorte estirado una deformación $s_1$ (1). En la posición horizontal (2), el resorte queda sin estirar ($s_2=0$) y el plano de referencia coincide con el suelo horizontal.`,
+        expected: ['Vg1', 'Ve1', 'T2_tr', 'T2_rot'],
+        modelLatex: `W\\bar{y}_1 + \\frac{1}{2}ks_1^2 = \\frac{1}{2}m\\bar{v}_2^2 + \\frac{1}{2}\\bar{I}\\omega_2^2 \\quad \\text{con } \\bar{v}_2 = \\frac{L}{2}\\omega_2`,
+        rationale: `Las guías son lisas ($U_{\\text{nc}} = 0$). En (1) el centro de masa está elevado ($V_{g1}$) y el resorte tiene energía elástica ($V_{e1}$). En (2) $\\bar{y}_2 = 0$ y $s_2 = 0$, quedando solo las dos componentes de energía cinética del movimiento plano.`
+      },
+      incline_fric: {
+        badge: 'Partícula · No conservativo',
+        badgeClass: 'badge badge-coral',
+        prompt: `Un paquete de masa $m$ se proyecta hacia arriba con rapidez inicial $v_1$ desde la base de un plano inclinado rugoso (1, nivel de referencia), recorriendo una distancia $d$ hasta detenerse momentáneamente a una altura $y_2 = d\\sin\\theta$ (2).`,
+        expected: ['T1_tr', 'Unc', 'Vg2'],
+        modelLatex: `\\frac{1}{2}mv_1^2 - f_k d = mgy_2 \\quad \\text{con } f_k = \\mu_k mg\\cos\\theta`,
+        rationale: `En (1) posee energía cinética ($T_1$) y $V_{g1}=0$. Durante el ascenso la fricción cinética realiza trabajo negativo no conservativo ($U_{1\\to 2,\\text{nc}} = -f_k d$). En (2) se detiene ($T_2 = 0$) alcanzando energía potencial $V_{g2} = Wy_2$.`
+      }
+    };
+
+    const TERM_LATEX = {
+      T1_tr: '\\frac{1}{2}m\\bar{v}_1^2',
+      T1_rot: '\\frac{1}{2}\\bar{I}\\omega_1^2',
+      Vg1: 'W y_1',
+      Ve1: '\\frac{1}{2}ks_1^2',
+      Unc: 'U_{1\\to 2,\\text{nc}}',
+      T2_tr: '\\frac{1}{2}m\\bar{v}_2^2',
+      T2_rot: '\\frac{1}{2}\\bar{I}\\omega_2^2',
+      Vg2: 'W y_2',
+      Ve2: '\\frac{1}{2}ks_2^2'
+    };
+
+    let activeScenarioId = 'pendulum';
+
+    function loadScenario(id) {
+      if (!SCENARIOS[id]) return;
+      activeScenarioId = id;
+      const sc = SCENARIOS[id];
+      const badge = document.getElementById('scenario-type-badge');
+      const promptEl = document.getElementById('scenario-prompt');
+      if (badge) {
+        badge.textContent = sc.badge;
+        badge.className = sc.badgeClass;
+      }
+      if (promptEl) {
+        promptEl.textContent = sc.prompt;
+        renderMathTarget(promptEl);
+      }
+      clearEquationTerms();
+    }
+
+    function toggleTerm(btn) {
+      if (!btn) return;
+      btn.classList.toggle('selected');
+      updateEquationPreview();
+    }
+
+    function getSelectedTerms() {
+      const chips = document.querySelectorAll('.term-chip.selected');
+      const list = [];
+      chips.forEach(function (c) {
+        const key = c.getAttribute('data-term');
+        if (key) list.push(key);
+      });
+      return list;
+    }
+
+    function updateEquationPreview() {
+      const selected = getSelectedTerms();
+      const s1Keys = ['T1_tr', 'T1_rot', 'Vg1', 'Ve1', 'Unc'];
+      const s2Keys = ['T2_tr', 'T2_rot', 'Vg2', 'Ve2'];
+
+      const leftParts = selected.filter(function (k) { return s1Keys.indexOf(k) !== -1; }).map(function (k) { return TERM_LATEX[k]; });
+      const rightParts = selected.filter(function (k) { return s2Keys.indexOf(k) !== -1; }).map(function (k) { return TERM_LATEX[k]; });
+
+      const lhs = leftParts.length ? leftParts.join(' + ') : '0';
+      const rhs = rightParts.length ? rightParts.join(' + ') : '0';
+      const eqEl = document.getElementById('eq-preview-math');
+      const stEl = document.getElementById('eq-preview-status');
+
+      if (eqEl) {
+        eqEl.textContent = '$$' + lhs + ' = ' + rhs + '$$';
+        renderMathTarget(eqEl);
+      }
+      if (stEl) {
+        stEl.textContent = selected.length + ' términos seleccionados';
+      }
+    }
+
+    function clearEquationTerms() {
+      document.querySelectorAll('.term-chip.selected').forEach(function (c) {
+        c.classList.remove('selected');
+      });
+      const fb = document.getElementById('scenario-feedback');
+      if (fb) {
+        fb.className = 'feedback-box';
+        fb.innerHTML = '';
+      }
+      updateEquationPreview();
+    }
+
+    function verifyEquation() {
+      const sc = SCENARIOS[activeScenarioId];
+      const fb = document.getElementById('scenario-feedback');
+      if (!sc || !fb) return;
+
+      const selected = getSelectedTerms().slice().sort();
+      const expected = sc.expected.slice().sort();
+      const isExact = selected.length === expected.length && selected.every(function (v, idx) { return v === expected[idx]; });
+
+      if (isExact) {
+        fb.className = 'feedback-box success visible';
+        fb.innerHTML = `<strong>Formulación correcta.</strong> ${sc.rationale}<div style="margin-top:0.6rem;">$$${sc.modelLatex}$$</div>`;
+      } else {
+        const missing = expected.filter(function (x) { return selected.indexOf(x) === -1; });
+        const extra = selected.filter(function (x) { return expected.indexOf(x) === -1; });
+        let detail = '';
+        if (missing.length > 0) detail += `Faltan términos activos (${missing.map(function (m) { return '$' + TERM_LATEX[m] + '$'; }).join(', ')}). `;
+        if (extra.length > 0) detail += `Hay términos que valen cero o no intervienen (${extra.map(function (e) { return '$' + TERM_LATEX[e] + '$'; }).join(', ')}). `;
+        fb.className = 'feedback-box warning visible';
+        fb.innerHTML = `<strong>Revisa tu selección:</strong> ${detail}Recuerda verificar si parte del reposo, dónde se ubica el plano de referencia y si existen fuerzas disipativas que realicen trabajo.`;
+      }
+      renderMathTarget(fb);
+    }
+
+    function showSolutionEquation() {
+      const sc = SCENARIOS[activeScenarioId];
+      if (!sc) return;
+      document.querySelectorAll('.term-chip').forEach(function (c) {
+        const key = c.getAttribute('data-term');
+        c.classList.toggle('selected', sc.expected.indexOf(key) !== -1);
+      });
+      updateEquationPreview();
+      verifyEquation();
+    }
+
+    // =========================================================================
+    // INICIALIZACIÓN Y REVELADO AL DESPLAZARSE
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', function () {
+      C = getThemeColors();
+      if (typeof lucide !== 'undefined' && lucide.createIcons) {
+        lucide.createIcons();
+      }
+      renderMathTarget(document.body);
+
+      updateRefPlane();
+      updatePathExperiment();
+      initFieldPointer();
+      renderFieldCanvas();
+      resetPendulum();
+      cancelAnimationFrame(pendState.animId);
+      pendState.animId = requestAnimationFrame(stepPendulum);
+      restartRace();
+      cancelAnimationFrame(raceState.animId);
+      raceState.animId = requestAnimationFrame(stepRace);
+      loadScenario('pendulum');
+
+      // IntersectionObserver para revelado sutil
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        reveals.forEach(function (el) { io.observe(el); });
+      } else {
+        reveals.forEach(function (el) { el.classList.add('in-view'); });
+      }
+
+      window.addEventListener('resize', function () {
+        updateRefPlane();
+        updatePathExperiment();
+        renderFieldCanvas();
+      });
+    });
+  </script>
+</body>
+</html>
