@@ -1,0 +1,2738 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="figure">
+  <title>Unidad VI — Rotación Lineal y Angular</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Roboto+Mono:wght@100..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Figure style) */
+      --background: #ffffff;
+      --surface-container-low: #f7f7f7;
+      --surface-container: #f2f2f2;
+      --surface-container-high: #ececec;
+
+      /* Ink */
+      --on-surface: #121212;
+      --on-surface-variant: #5f5f5f;
+
+      /* Rules */
+      --outline: #8a8a8a;
+      --outline-variant: #e3e3e3;
+
+      /* Accents */
+      --primary: #121212;
+      --on-primary: #ffffff;
+      --primary-container: #e8e8e8;
+      --on-primary-container: #121212;
+      --secondary: #1f5fa8;
+      --tertiary: #b43c0b;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #e8590c;
+      --data-2: #2f6db5;
+      --data-3: #146d54;
+      --data-4: #8e5bb5;
+      --data-context: #c4c4c4;
+
+      /* Semantic */
+      --positive: #146d54;
+      --warning: #b45309;
+      --focus: #121212;
+
+      /* Fonts */
+      --font-headline: 'Schibsted Grotesk', sans-serif;
+      --font-body: 'Newsreader', serif;
+      --font-label: 'Roboto Mono', monospace;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --ink-rule: 1px solid var(--on-surface);
+      --hairline: 1px solid var(--outline-variant);
+      --grid-dash: 2 3;
+      --story-stroke: 3px;
+      --compare-stroke: 2px;
+      --context-stroke: 1.4px;
+      --bar-height: 6px;
+      --highlight-1: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-1) 15%, var(--background)) 60%);
+      --highlight-2: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-2) 15%, var(--background)) 60%);
+      --highlight-3: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-3) 14%, var(--background)) 60%);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Prose column */
+    .prose {
+      max-width: 65ch;
+    }
+    .prose p {
+      margin: 0 0 var(--space-md);
+    }
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Typography & Voices */
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-sm);
+    }
+
+    h1 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+    }
+
+    .deck {
+      font-family: var(--font-body);
+      font-style: italic;
+      font-size: calc(var(--body-size) * 1.12);
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+      margin: 0 0 var(--space-lg);
+    }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      margin: var(--space-lg) 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+
+    .section-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Color-keyed inline prose highlights */
+    .hl-1 {
+      background: var(--highlight-1);
+      color: var(--tertiary);
+      font-weight: 500;
+      padding-inline: var(--space-xs);
+    }
+    .hl-2 {
+      background: var(--highlight-2);
+      color: var(--secondary);
+      font-weight: 500;
+      padding-inline: var(--space-xs);
+    }
+    .hl-3 {
+      background: var(--highlight-3);
+      color: var(--data-3);
+      font-weight: 500;
+      padding-inline: var(--space-xs);
+    }
+
+    /* Mono numeric & labels */
+    .figure-value {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .chart-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    .chart-sub, .source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .source {
+      margin-top: var(--space-xs);
+    }
+
+    /* Header & Index */
+    .hero {
+      border-bottom: var(--ink-rule);
+      padding-bottom: var(--space-xl);
+    }
+    .capacity-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .stat {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-sm);
+      border-radius: var(--rounded-lg);
+    }
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .stat-val {
+      font-family: var(--font-label);
+      font-size: 1.5rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+      display: block;
+    }
+    .stat-val.ang { color: var(--tertiary); }
+    .stat-val.lin { color: var(--secondary); }
+    .stat-val.norm { color: var(--data-3); }
+    .stat-delta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: block;
+      margin-top: var(--space-xs);
+    }
+    .stat-bar {
+      height: var(--bar-height);
+      background: var(--surface-container-high);
+      margin-top: var(--space-sm);
+      overflow: hidden;
+    }
+    .stat-bar > span {
+      display: block;
+      height: 100%;
+      background: var(--data-1);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .stat-bar.lin-bar > span {
+      background: var(--data-2);
+    }
+
+    /* Jump navigation chips */
+    .topic-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+    .topic-chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      border-radius: var(--rounded-full);
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .topic-chip:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+    .topic-chip:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Sections */
+    .unit-section {
+      padding-top: var(--space-xl);
+      border-top: var(--hairline);
+    }
+    .unit-section:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    /* Interactive figure / lab layout */
+    .figure-block {
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--ink-rule);
+    }
+    .figure-head {
+      margin-bottom: var(--space-md);
+    }
+    .lab-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .lab-canvas-wrap {
+      background: var(--background);
+      border-bottom: var(--ink-rule);
+      padding: var(--space-sm) 0;
+      position: relative;
+    }
+    .lab-canvas-wrap canvas,
+    .lab-canvas-wrap svg {
+      display: block;
+      width: 100%;
+    }
+    .lab-canvas-box {
+      width: 100%;
+      min-height: 300px;
+      height: 320px;
+      position: relative;
+    }
+    .lab-controls {
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Controls & Inputs */
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .control-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    label.ctrl-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+    .ctrl-readout {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--tertiary);
+    }
+    .ctrl-readout.lin {
+      color: var(--secondary);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      min-height: 32px;
+    }
+    input[type="number"], select {
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-variant-numeric: tabular-nums;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      width: 100%;
+    }
+    select {
+      padding-right: var(--space-xl);
+    }
+    input[type="number"]:focus-visible,
+    select:focus-visible,
+    input[type="range"]:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+      border-color: var(--on-surface);
+    }
+
+    /* Buttons & Segmented controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    button.btn {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.875rem;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    button.btn:hover {
+      border-color: var(--on-surface);
+      background: var(--surface-container);
+    }
+    button.btn.primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    button.btn.primary:hover {
+      background: var(--on-surface-variant);
+      border-color: var(--on-surface-variant);
+    }
+    button.btn.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--on-surface);
+    }
+    button.btn:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+    button.btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Stats grid under interactive labs */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    /* Equation callout & Formula strip */
+    .formula-band {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-lg) 0;
+    }
+    .formula-item {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-sm);
+    }
+    .formula-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .formula-math {
+      font-family: var(--font-body);
+      font-size: 1.15rem;
+      color: var(--on-surface);
+      padding: var(--space-xs) 0;
+    }
+    .formula-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Tables (Figure rules: no vertical lines, no zebra fills) */
+    .table-wrap {
+      overflow-x: auto;
+      margin: var(--space-lg) 0;
+    }
+    table.fig-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    table.fig-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: var(--ink-rule);
+    }
+    table.fig-table tbody td {
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    table.fig-table th.num,
+    table.fig-table td.num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      padding-right: 0;
+      padding-left: var(--space-md);
+    }
+    .mono-cell {
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .ang-text { color: var(--tertiary); font-weight: 500; }
+    .lin-text { color: var(--secondary); font-weight: 500; }
+
+    /* SVG Chart tokens */
+    .series-context { stroke: var(--data-context); stroke-width: var(--context-stroke); fill: none; }
+    .series-compare { stroke: var(--data-2); stroke-width: var(--compare-stroke); fill: none; stroke-linejoin: round; }
+    .series-story { stroke: var(--data-1); stroke-width: var(--story-stroke); fill: none; stroke-linejoin: round; }
+    .series-third { stroke: var(--data-3); stroke-width: var(--compare-stroke); fill: none; stroke-linejoin: round; }
+    .series-story-end { fill: var(--data-1); }
+    .series-compare-end { fill: var(--data-2); }
+    .gridline { stroke: var(--outline-variant); stroke-width: 1; stroke-dasharray: var(--grid-dash); }
+    .baseline { stroke: var(--on-surface); stroke-width: 1; }
+    .tick-label {
+      fill: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 11px;
+    }
+    .label-story { fill: var(--tertiary); font-family: var(--font-label); font-size: 11px; font-weight: 500; }
+    .label-compare { fill: var(--secondary); font-family: var(--font-label); font-size: 11px; font-weight: 500; }
+    .label-third { fill: var(--data-3); font-family: var(--font-label); font-size: 11px; font-weight: 500; }
+    .label-ink { fill: var(--on-surface); font-family: var(--font-label); font-size: 11px; font-weight: 500; }
+
+    /* Worked examples (practical content) */
+    .problems-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .problem-item {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .problem-step {
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      border-left: 2px solid var(--on-surface);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .problem-step.hidden {
+      display: none;
+    }
+
+    /* Quiz section */
+    .quiz-list {
+      display: grid;
+      gap: var(--space-xl);
+      margin-top: var(--space-lg);
+    }
+    .quiz-q {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-md);
+      max-width: 68ch;
+    }
+    .quiz-opts {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    button.quiz-opt {
+      text-align: left;
+      justify-content: flex-start;
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 1rem;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    button.quiz-opt:hover {
+      border-color: var(--on-surface);
+      background: var(--surface-container-low);
+    }
+    button.quiz-opt:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+    button.quiz-opt.is-correct {
+      border-color: var(--positive);
+      background: color-mix(in srgb, var(--positive) 10%, var(--background));
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+    button.quiz-opt.is-wrong {
+      border-color: var(--error);
+      background: color-mix(in srgb, var(--error) 8%, var(--background));
+      color: var(--error);
+    }
+    .quiz-feedback {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      margin-top: var(--space-sm);
+      color: var(--on-surface-variant);
+      min-height: 1.4em;
+    }
+    .quiz-feedback.ok { color: var(--positive); }
+    .quiz-feedback.err { color: var(--error); }
+
+    /* Quick converter grid */
+    .converter-box {
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+      margin-top: var(--space-md);
+    }
+
+    /* Solid geometry card list */
+    .inertia-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+    .inertia-card {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-sm);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .inertia-svg {
+      width: 100%;
+      height: 100px;
+    }
+
+    /* Footer sources */
+    .unit-footer {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Container & Mobile Responsiveness */
+    .lab-split-container { container-type: inline-size; }
+    @container (max-width: 720px) {
+      .lab-split { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-lg) var(--space-md) var(--space-2xl); gap: var(--space-lg); }
+      .lab-split { grid-template-columns: 1fr; }
+      .lab-canvas-box { min-height: 250px; height: 260px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO / ENCABEZADO -->
+    <header class="hero">
+      <p class="kicker">Unidad VI · Mecánica Vectorial y Dinámica</p>
+      <h1>Rotación Lineal y Angular</h1>
+      <p class="deck">Cómo un cuerpo rígido acopla su movimiento angular en el espacio con las magnitudes lineales de traslación, velocidad, aceleración, torca e inercia rotacional.</p>
+
+      <div class="capacity-strip">
+        <div class="stat">
+          <span class="stat-label">Capacidad de la unidad</span>
+          <span class="figure-value" style="font-size:1rem; line-height:1.4; display:block;">Identifica las variables lineales y angulares aplicadas en un espacio (contenidos teóricos y prácticos).</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Código visual del texto</span>
+          <span class="stat-val ang">Variables angulares</span>
+          <span class="stat-delta"><span class="tex" data-tex="\theta,\ \omega,\ \alpha,\ \tau,\ I">&theta;, &omega;, &alpha;, &tau;, I</span> en naranja</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Contraparte espacial</span>
+          <span class="stat-val lin">Variables lineales</span>
+          <span class="stat-delta"><span class="tex" data-tex="s,\ v,\ a_t,\ F,\ m">s, v, a<sub>t</sub>, F, m</span> en azul</span>
+        </div>
+      </div>
+
+      <nav class="topic-nav" aria-label="Índice de temas de la Unidad VI">
+        <a class="topic-chip" href="#t1">1. Rotación y traslación</a>
+        <a class="topic-chip" href="#t2">2. Variables rotacionales</a>
+        <a class="topic-chip" href="#t3">3. Aceleración angular constante</a>
+        <a class="topic-chip" href="#t4">4. Relación lineal–angular</a>
+        <a class="topic-chip" href="#t5">5. La torca</a>
+        <a class="topic-chip" href="#t6">6. Inercia y 2ª Ley de Newton</a>
+        <a class="topic-chip" href="#t7">7. Inercia de sólidos</a>
+        <a class="topic-chip" href="#t8">8. Torca por gravedad</a>
+        <a class="topic-chip" href="#practica">Práctica y autoevaluación</a>
+      </nav>
+    </header>
+
+    <!-- TEMA 1: ROTACIÓN Y TRASLACIÓN -->
+    <section class="unit-section" id="t1">
+      <span class="section-num">Sección 01 · Movimiento rotacional</span>
+      <h2>Todo movimiento plano combina traslación y rotación</h2>
+      <div class="prose">
+        <p>En la mecánica de cuerpos rígidos, el desplazamiento de un cuerpo en un plano nunca es arbitrario: siempre puede descomponerse en dos movimientos elementales. En la <span class="hl-2">traslación pura</span>, cualquier línea recta trazada sobre el cuerpo conserva su orientación y todos sus puntos describen trayectorias paralelas con idéntica velocidad lineal <span class="tex" data-tex="\vec{v}_G">v<sub>G</sub></span>. En la <span class="hl-1">rotación alrededor de un eje fijo</span>, todos los puntos trazan circunferencias concéntricas alrededor del eje con la misma velocidad angular <span class="tex" data-tex="\omega">&omega;</span>.</p>
+        <p>Cuando una rueda avanza rodando sin deslizarse, ejecuta un <strong>movimiento plano general</strong>: su centro de masa <span class="tex" data-tex="G">G</span> se traslada hacia adelante a rapidez <span class="hl-2"><span class="tex" data-tex="v_G = \omega R">v<sub>G</sub> = &omega;R</span></span> mientras el disco gira alrededor de <span class="tex" data-tex="G">G</span>. El resultado espacial es asimétrico: en el punto de contacto <span class="tex" data-tex="C">C</span> con el suelo, la velocidad de traslación y la tangencial de rotación se cancelan (<span class="tex" data-tex="v_C = 0">v<sub>C</sub> = 0</span>), convirtiendo a <span class="tex" data-tex="C">C</span> en el centro instantáneo de rotación; en cambio, en la cima <span class="tex" data-tex="B">B</span> se suman y alcanzan el doble de rapidez (<span class="tex" data-tex="v_B = 2v_G">v<sub>B</sub> = 2v<sub>G</sub></span>).</p>
+      </div>
+
+      <div class="figure-block lab-split-container">
+        <div class="figure-head">
+          <h3 class="chart-title">Descomposición vectorial en un disco de radio R</h3>
+          <p class="chart-sub">Vectores de velocidad en traslación pura (azul), rotación (naranja) y velocidad resultante en el espacio</p>
+        </div>
+
+        <div class="lab-split">
+          <div class="lab-canvas-wrap">
+            <div class="lab-canvas-box">
+              <canvas id="canvas-roll" aria-label="Simulación de traslación, rotación y rodamiento sin deslizamiento"></canvas>
+            </div>
+            <div class="stat-grid">
+              <div class="stat">
+                <span class="stat-label">Cima B (v_B)</span>
+                <span class="stat-val lin" id="out-roll-vb">4.00 m/s</span>
+                <span class="stat-delta" id="out-roll-vb-desc">v_G + &omega;R</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Centro G (v_G)</span>
+                <span class="stat-val" id="out-roll-vg">2.00 m/s</span>
+                <span class="stat-delta" id="out-roll-vg-desc">Traslación pura de G</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Contacto C (v_C)</span>
+                <span class="stat-val ang" id="out-roll-vc">0.00 m/s</span>
+                <span class="stat-delta" id="out-roll-vc-desc">Centro instantáneo</span>
+              </div>
+            </div>
+            <p class="source">Modelo cinemático plano: v_P = v_G + &omega; &times; r_{P/G} (Beer Cap. 15; Hibbeler Cap. 16).</p>
+          </div>
+
+          <div class="lab-controls">
+            <div class="control-group">
+              <span class="ctrl-label">Régimen de movimiento</span>
+              <div class="btn-row">
+                <button type="button" class="btn" id="mode-trans" onclick="setRollMode('translation')">Traslación</button>
+                <button type="button" class="btn" id="mode-rot" onclick="setRollMode('rotation')">Rotación fija</button>
+                <button type="button" class="btn active" id="mode-roll" onclick="setRollMode('rolling')">Rodamiento</button>
+              </div>
+            </div>
+            <div class="control-group">
+              <div class="control-row">
+                <label class="ctrl-label" for="slider-roll-v">Rapidez de referencia (v_G o &omega;R)</label>
+                <span class="ctrl-readout lin" id="val-roll-v">2.0 m/s</span>
+              </div>
+              <input type="range" id="slider-roll-v" min="0.5" max="5.0" step="0.5" value="2.0" oninput="updateRollParams()">
+            </div>
+            <div class="control-group">
+              <div class="control-row">
+                <label class="ctrl-label" for="slider-roll-r">Radio del disco (R)</label>
+                <span class="ctrl-readout" id="val-roll-r">0.50 m</span>
+              </div>
+              <input type="range" id="slider-roll-r" min="0.25" max="1.00" step="0.05" value="0.50" oninput="updateRollParams()">
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn primary" id="btn-roll-toggle" onclick="toggleRollAnim()">Pausar</button>
+              <button type="button" class="btn" onclick="resetRollAnim()">Reiniciar</button>
+            </div>
+            <p class="chart-sub" id="roll-mode-explain">En rodamiento sin deslizamiento, &omega; = v_G / R = 4.00 rad/s. El punto C tiene velocidad instantánea cero respecto al suelo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEMA 2: VARIABLES ROTACIONALES -->
+    <section class="unit-section" id="t2">
+      <span class="section-num">Sección 02 · Cinemática angular</span>
+      <h2>Las variables rotacionales: posición, velocidad y aceleración angular</h2>
+      <div class="prose">
+        <p>Como un punto carece de dimensiones, el movimiento angular solo pertenece a líneas o cuerpos completos. La orientación de un cuerpo rígido respecto a un eje fijo se describe mediante la <span class="hl-1">coordenada angular <span class="tex" data-tex="\theta">&theta;</span></span> medida desde una línea de referencia fija. Su unidad fundamental en el Sistema Internacional es el <strong>radián (rad)</strong>, una razón adimensional entre la longitud del arco <span class="tex" data-tex="s">s</span> y el radio <span class="tex" data-tex="r">r</span>: una vuelta completa equivale a <span class="tex" data-tex="2\pi\text{ rad} = 360^\circ">2&pi; rad = 360&deg;</span>.</p>
+        <p>La rapidez con que cambia esa orientación define la <span class="hl-1">velocidad angular <span class="tex" data-tex="\omega = d\theta/dt">&omega; = d&theta;/dt</span></span> (en rad/s, o en revoluciones por minuto, rpm), y la tasa a la que varía dicha velocidad angular define la <span class="hl-1">aceleración angular <span class="tex" data-tex="\alpha = d\omega/dt = d^2\theta/dt^2">&alpha; = d&omega;/dt = d<sup>2</sup>&theta;/dt<sup>2</sup></span></span> (en rad/s<sup>2</sup>). Mediante la regla de la mano derecha, ambos vectores apuntan a lo largo del eje de rotación; por convención, el giro antihorario en el plano es positivo (<span class="tex" data-tex="+\mathbf{k}">+k</span>).</p>
+      </div>
+
+      <div class="formula-band">
+        <div class="formula-item">
+          <span class="formula-label">Posición angular</span>
+          <div class="formula-math"><span class="tex" data-tex="\theta = \frac{s}{r}\quad [\text{rad}]">&theta; = s / r [rad]</span></div>
+          <p class="formula-note">1 rev = 2&pi; rad &approx; 6.2832 rad</p>
+        </div>
+        <div class="formula-item">
+          <span class="formula-label">Velocidad angular</span>
+          <div class="formula-math"><span class="tex" data-tex="\omega = \frac{d\theta}{dt} = \frac{2\pi n}{60}">&omega; = d&theta;/dt = 2&pi;n/60</span></div>
+          <p class="formula-note">n en rpm, &omega; en rad/s</p>
+        </div>
+        <div class="formula-item">
+          <span class="formula-label">Aceleración angular</span>
+          <div class="formula-math"><span class="tex" data-tex="\alpha = \frac{d\omega}{dt} = \omega\frac{d\omega}{d\theta}">&alpha; = d&omega;/dt = &omega;(d&omega;/d&theta;)</span></div>
+          <p class="formula-note">Si &alpha; y &omega; tienen signos opuestos, el giro desacelera</p>
+        </div>
+      </div>
+
+      <div class="figure-block">
+        <div class="figure-head">
+          <h3 class="chart-title">Conversor práctico de magnitudes rotacionales</h3>
+          <p class="chart-sub">Edita cualquiera de las medidas de ángulo o rapidez angular para verificar su equivalencia en radianes</p>
+        </div>
+        <div class="converter-box">
+          <div class="control-group">
+            <label class="ctrl-label" for="conv-deg">Ángulo en grados (&deg;)</label>
+            <input type="number" id="conv-deg" value="90" step="15" oninput="convertFromDeg(this.value)">
+          </div>
+          <div class="control-group">
+            <label class="ctrl-label" for="conv-rad">Ángulo en radianes (rad)</label>
+            <input type="number" id="conv-rad" value="1.5708" step="0.1" oninput="convertFromRad(this.value)">
+          </div>
+          <div class="control-group">
+            <label class="ctrl-label" for="conv-rev">Revoluciones (rev)</label>
+            <input type="number" id="conv-rev" value="0.2500" step="0.25" oninput="convertFromRev(this.value)">
+          </div>
+          <div class="control-group">
+            <label class="ctrl-label" for="conv-rpm">Frecuencia (rpm)</label>
+            <input type="number" id="conv-rpm" value="120" step="10" oninput="convertFromRpm(this.value)">
+          </div>
+          <div class="control-group">
+            <label class="ctrl-label" for="conv-w">Velocidad angular &omega; (rad/s)</label>
+            <input type="number" id="conv-w" value="12.5664" step="0.5" oninput="convertFromOmega(this.value)">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEMA 3: ROTACIÓN CON ACELERACIÓN ANGULAR CONSTANTE -->
+    <section class="unit-section" id="t3">
+      <span class="section-num">Sección 03 · Movimiento uniformemente acelerado</span>
+      <h2>Rotación con aceleración angular constante</h2>
+      <div class="prose">
+        <p>Cuando un rotor arranca desde el reposo bajo un par motor constante o frena por fricción uniforme, su aceleración angular <span class="hl-1"><span class="tex" data-tex="\alpha_c">&alpha;<sub>c</sub></span></span> permanece invariable en el tiempo. Al integrar <span class="tex" data-tex="\alpha_c = d\omega/dt">&alpha;<sub>c</sub> = d&omega;/dt</span> y <span class="tex" data-tex="\omega = d\theta/dt">&omega; = d&theta;/dt</span>, emergen tres ecuaciones idénticas en estructura a las de la cinemática rectilínea, sustituyendo <span class="hl-2"><span class="tex" data-tex="x, v, a">x, v, a</span></span> por <span class="hl-1"><span class="tex" data-tex="\theta, \omega, \alpha">&theta;, &omega;, &alpha;</span></span>.</p>
+      </div>
+
+      <div class="formula-band">
+        <div class="formula-item">
+          <span class="formula-label">Velocidad vs. tiempo</span>
+          <div class="formula-math"><span class="tex" data-tex="\omega = \omega_0 + \alpha_c t">&omega; = &omega;<sub>0</sub> + &alpha;<sub>c</sub>t</span></div>
+          <p class="formula-note">Relación lineal con pendiente &alpha;<sub>c</sub></p>
+        </div>
+        <div class="formula-item">
+          <span class="formula-label">Posición vs. tiempo</span>
+          <div class="formula-math"><span class="tex" data-tex="\theta = \theta_0 + \omega_0 t + \frac{1}{2}\alpha_c t^2">&theta; = &theta;<sub>0</sub> + &omega;<sub>0</sub>t + &frac12;&alpha;<sub>c</sub>t<sup>2</sup></span></div>
+          <p class="formula-note">Trayectoria parabólica de &theta;(t)</p>
+        </div>
+        <div class="formula-item">
+          <span class="formula-label">Sin variable temporal</span>
+          <div class="formula-math"><span class="tex" data-tex="\omega^2 = \omega_0^2 + 2\alpha_c(\theta - \theta_0)">&omega;<sup>2</sup> = &omega;<sub>0</sub><sup>2</sup> + 2&alpha;<sub>c</sub>(&theta; &minus; &theta;<sub>0</sub>)</span></div>
+          <p class="formula-note">Útil cuando se conocen vueltas o ángulos</p>
+        </div>
+      </div>
+
+      <div class="figure-block lab-split-container">
+        <div class="figure-head">
+          <h3 class="chart-title">Evolución temporal de &theta;(t) y &omega;(t) con &alpha; constante</h3>
+          <p class="chart-sub">Curva de posición angular acumulada (naranja) frente a velocidad angular (azul) en el intervalo 0 a t_f</p>
+        </div>
+
+        <div class="lab-split">
+          <div class="lab-canvas-wrap">
+            <svg id="svg-const-alpha" viewBox="0 0 640 280" style="min-height:260px; height:auto;" aria-label="Gráficas de posición angular y velocidad angular en función del tiempo"></svg>
+            <div class="stat-grid">
+              <div class="stat">
+                <span class="stat-label">Velocidad final &omega;(t_f)</span>
+                <span class="stat-val lin" id="out-ca-wf">16.0 rad/s</span>
+                <span class="stat-delta" id="out-ca-rpm">152.8 rpm</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Desplazamiento &Delta;&theta;</span>
+                <span class="stat-val ang" id="out-ca-theta">56.0 rad</span>
+                <span class="stat-delta" id="out-ca-rev">8.91 revoluciones</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Estado del giro</span>
+                <span class="stat-val" id="out-ca-state">Acelerando</span>
+                <span class="stat-delta" id="out-ca-dir">Sentido antihorario (+)</span>
+              </div>
+            </div>
+            <p class="source">Ecuaciones cinemáticas de rotación con aceleración uniforme (Beer 15.4; Hibbeler 16.3).</p>
+          </div>
+
+          <div class="lab-controls">
+            <div class="control-group">
+              <span class="ctrl-label">Escenarios típicos</span>
+              <div class="btn-row">
+                <button type="button" class="btn" onclick="loadAlphaPreset(0, 2.5, 6)">Arranque motor</button>
+                <button type="button" class="btn" onclick="loadAlphaPreset(18, -3.0, 6)">Frenado total</button>
+                <button type="button" class="btn" onclick="loadAlphaPreset(-8, 4.0, 6)">Inversión giro</button>
+              </div>
+            </div>
+            <div class="control-group">
+              <div class="control-row">
+                <label class="ctrl-label" for="slider-ca-w0">Velocidad inicial (&omega;<sub>0</sub>)</label>
+                <span class="ctrl-readout lin" id="val-ca-w0">2.0 rad/s</span>
+              </div>
+              <input type="range" id="slider-ca-w0" min="-20" max="20" step="1" value="2" oninput="updateConstAlpha()">
+            </div>
+            <div class="control-group">
+              <div class="control-row">
+                <label class="ctrl-label" for="slider-ca-a">Aceleración angular (&alpha;<sub>c</sub>)</label>
+                <span class="ctrl-readout" id="val-ca-a">2.0 rad/s&sup2;</span>
+              </div>
+              <input type="range" id="slider-ca-a" min="-6.0" max="6.0" step="0.5" value="2.0" oninput="updateConstAlpha()">
+            </div>
+            <div class="control-group">
+              <div class="control-row">
+                <label class="ctrl-label" for="slider-ca-t">Tiempo de observación (t_f)</label>
+                <span class="ctrl-readout" id="val-ca-t">6.0 s</span>
+              </div>
+              <input type="range" id="slider-ca-t" min="2" max="12" step="1" value="6" oninput="updateConstAlpha()">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEMA 4: RELACIÓN ENTRE VARIABLES LINEALES Y ANGULARES -->
+    <section class="unit-section" id="t4">
+      <span class="section-num">Sección 04 · El puente geométrico</span>
+      <h2>Relación entre variables lineales y angulares en el espacio</h2>
+      <div class="prose">
+        <p>En un cuerpo rígido en rotación, todas las partículas comparten exactamente las mismas magnitudes <span class="hl-1">angulares (<span class="tex" data-tex="\theta, \omega, \alpha">&theta;, &omega;, &alpha;</span>)</span>. Sin embargo, sus magnitudes <span class="hl-2">lineales (<span class="tex" data-tex="s, v, a_t, a_n">s, v, a<sub>t</sub>, a<sub>n</sub></span>)</span> dependen directamente de la distancia perpendicular <span class="tex" data-tex="r">r</span> al eje de rotación. A mayor radio, mayor es la circunferencia que debe recorrer el punto en el mismo intervalo de tiempo.</p>
+        <p>La aceleración lineal de un punto <span class="tex" data-tex="P">P</span> se descompone en dos direcciones perpendiculares fundamentales: la <span class="hl-2">aceleración tangencial <span class="tex" data-tex="a_t = \alpha r">a<sub>t</sub> = &alpha;r</span></span>, tangente a la trayectoria circular, que mide el cambio de rapidez; y la <span class="hl-3">aceleración normal o centrípeta <span class="tex" data-tex="a_n = \omega^2 r = v^2/r">a<sub>n</sub> = &omega;<sup>2</sup>r = v<sup>2</sup>/r</span></span>, dirigida siempre hacia el eje de giro, que obliga al vector velocidad a cambiar de dirección. Incluso cuando un rotor gira a velocidad angular constante (<span class="tex" data-tex="\alpha = 0">&alpha; = 0</span>), sus partículas experimentan aceleración normal no nula.</p>
+      </div>
+
+      <div class="figure-block lab-split-container">
+        <div class="figure-head">
+          <h3 class="chart-title">Comparación espacial: punto interior fijo (r<sub>1</sub>) frente a punto móvil (r<sub>2</sub>)</h3>
+          <p class="chart-sub">Vectores de velocidad tangencial v (azul), aceleración tangencial a<sub>t</sub> (naranja), normal a<sub>n</sub> (verde) y resultante a (negro)</p>
+        </div>
+
+        <div class="lab-split">
+          <div class="lab-canvas-wrap">
+            <div class="lab-canvas-box">
+              <canvas id="canvas-coupling" aria-label="Disco giratorio comparando vectores lineales a distintos radios"></canvas>
+            </div>
+            <div class="stat-grid">
+              <div class="stat">
+                <span class="stat-label">Rapidez v_2 = &omega;&middot;r_2</span>
+                <span class="stat-val lin" id="out-coup-v">3.20 m/s</span>
+                <span class="stat-delta" id="out-coup-v1">Ref. r_1=0.30 m: 1.20 m/s</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Tangencial a_t = &alpha;&middot;r_2</span>
+                <span class="stat-val ang" id="out-coup-at">1.60 m/s&sup2;</span>
+                <span class="stat-delta">Paralela a la tangente</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Normal a_n = &omega;&sup2;&middot;r_2</span>
+                <span class="stat-val norm" id="out-coup-an">12.80 m/s&sup2;</span>
+                <span class="stat-delta">Siempre hacia el centro O</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Aceleración total |a_2|</span>
+                <span class="stat-val" id="out-coup-atot">12.90 m/s&sup2;</span>
+                <span class="stat-delta" id="out-coup-angle">&phi;_a = 7.1&deg; respecto al radio</span>
+              </div>
+            </div>
+            <p class="source">Ecuaciones vectoriales: v = &omega;&times;r, a_t = &alpha;&times;r, a_n = &omega;&times;(&omega;&times;r) = &minus;&omega;&sup2;r (Beer 15.11'; Hibbeler 16.3).</p>
+          </div>
+
+          <div class="lab-controls">
+            <div class="control-group">
+              <div class="control-row">
+                <label class="ctrl-label" for="slider-coup-r2">Radio del punto P_2 (r_2)</label>
+                <span class="ctrl-readout" id="val-coup-r2">0.80 m</span>
+              </div>
+              <input type="range" id="slider-coup-r2" min="0.20" max="1.00" step="0.05" value="0.80" oninput="updateCouplingParams()">
+            </div>
+            <div class="control-group">
+              <div class="control-row">
+                <label class="ctrl-label" for="slider-coup-w">Velocidad angular (&omega;)</label>
+                <span class="ctrl-readout lin" id="val-coup-w">4.0 rad/s</span>
+              </div>
+              <input type="range" id="slider-coup-w" min="0.5" max="8.0" step="0.5" value="4.0" oninput="updateCouplingParams()">
+            </div>
+            <div class="control-group">
+              <div class="control-row">
+                <label class="ctrl-label" for="slider-coup-a">Aceleración angular (&alpha;)</label>
+                <span class="ctrl-readout" id="val-coup-a">2.0 rad/s&sup2;</span>
+              </div>
+              <input type="range" id="slider-coup-a" min="-6.0" max="6.0" step="0.5" value="2.0" oninput="updateCouplingParams()">
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn primary" id="btn-coup-toggle" onclick="toggleCouplingAnim()">Pausar</button>
+            </div>
+            <p class="chart-sub">Aplicación en transmisión por banda: cuando una correa conecta dos poleas sin deslizar, comparten la misma rapidez lineal (<span class="tex" data-tex="v_A = v_B">v<sub>A</sub> = v<sub>B</sub></span>), de modo que <span class="tex" data-tex="\omega_A r_A = \omega_B r_B">&omega;<sub>A</sub>r<sub>A</sub> = &omega;<sub>B</sub>r<sub>B</sub></span>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEMA 5: LA TORCA -->
+    <section class="unit-section" id="t5">
+      <span class="section-num">Sección 05 · Causa de la rotación</span>
+      <h2>La torca o momento de una fuerza respecto a un eje</h2>
+      <div class="prose">
+        <p>Para modificar el estado de rotación de un cuerpo rígido no basta aplicar una fuerza <span class="hl-2"><span class="tex" data-tex="\vec{F}">F</span></span>: importa dónde y en qué dirección se aplica respecto al eje de giro <span class="tex" data-tex="O">O</span>. La medida vectorial de la tendencia de una fuerza a producir rotación se denomina <span class="hl-1">torca o momento <span class="tex" data-tex="\vec{\tau}_O = \vec{r} \times \vec{F}">&tau;<sub>O</sub> = r &times; F</span></span>, cuya magnitud en el plano está dada por <span class="tex" data-tex="\tau = r\,F\sin\phi = F\,d_\perp">&tau; = rF sin&phi; = Fd<sub>&perp;</sub></span>.</p>
+        <p>La geometría de la ecuación revela dos interpretaciones equivalentes: puedes proyectar la fuerza en su componente tangencial perpendicular al radio (<span class="tex" data-tex="F_t = F\sin\phi">F<sub>t</sub> = F sin&phi;</span>), ya que la componente radial <span class="tex" data-tex="F_r = F\cos\phi">F<sub>r</sub> = F cos&phi;</span> pasa por el eje y genera torca nula; o bien trazar el <strong>brazo de palanca</strong> <span class="tex" data-tex="d_\perp = r\sin\phi">d<sub>&perp;</sub> = r sin&phi;</span>, que es la distancia perpendicular desde el pivote <span class="tex" data-tex="O">O</span> hasta la línea de acción de la fuerza.</p>
+      </div>
+
+      <div class="figure-block lab-split-container">
+        <div class="figure-head">
+          <h3 class="chart-title">Geometría de la torca: brazo de palanca d<sub>&perp;</sub> y descomposición de fuerza</h3>
+          <p class="chart-sub">Manipula la fuerza F, la distancia r al pivote O y el ángulo &phi; para observar cómo varía &tau;(&phi;)</p>
+        </div>
+
+        <div class="lab-split">
+          <div class="lab-canvas-wrap">
+            <svg id="svg-torque" viewBox="0 0 640 300" style="min-height:270px; height:auto;" aria-label="Diagrama interactivo de brazo de palanca y torca"></svg>
+            <div class="stat-grid">
+              <div class="stat">
+                <span class="stat-label">Torca resultante (&tau;)</span>
+                <span class="stat-val ang" id="out-tq-tau">+43.3 N&middot;m</span>
+                <span class="stat-delta" id="out-tq-sense">Giro antihorario (+)</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Brazo de palanca (d<sub>&perp;</sub>)</span>
+                <span class="stat-val" id="out-tq-d">0.433 m</span>
+                <span class="stat-delta">d<sub>&perp;</sub> = r&middot;sen(&phi;)</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Comp. tangencial (F_t)</span>
+                <span class="stat-val lin" id="out-tq-ft">86.6 N</span>
+                <span class="stat-delta" id="out-tq-fr">F_r = 50.0 N (torca nula)</span>
+              </div>
+            </div>
+            <p class="source">Definición de momento de una fuerza: M_O = r &times; F en N&middot;m (Beer 3.18–3.19).</p>
+          </div>
+
+          <div class="lab-controls">
+            <div class="control-group">
+              <div class="control-row">
+                <label class="ctrl-label" for="slider-tq-f">Fuerza aplicada (F)</label>
+                <span class="ctrl-readout lin" id="val-tq-f">100 N</span>
+              </div>
+              <input type="range" id="slider-tq-f" min="20" max="200" step="10" value="100" oninput="updateTorque()">
+            </div>
+            <div class="control-group">
+              <div class="control-row">
+                <label class="ctrl-label" for="slider-tq-r">Distancia al pivote (r)</label>
+                <span class="ctrl-readout" id="val-tq-r">0.50 m</span>
+              </div>
+              <input type="range" id="slider-tq-r" min="0.10" max="1.00" step="0.05" value="0.50" oninput="updateTorque()">
+            </div>
+            <div class="control-group">
+              <div class="control-row">
+                <label class="ctrl-label" for="slider-tq-phi">Ángulo de aplicación (&phi;)</label>
+                <span class="ctrl-readout" id="val-tq-phi">60&deg;</span>
+              </div>
+              <input type="range" id="slider-tq-phi" min="-180" max="180" step="5" value="60" oninput="updateTorque()">
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn" onclick="setTorqueAngle(90)">Óptimo (90&deg;)</button>
+              <button type="button" class="btn" onclick="setTorqueAngle(0)">Colineal (0&deg;)</button>
+              <button type="button" class="btn" onclick="setTorqueAngle(-90)">Horario (&minus;90&deg;)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEMA 6: INERCIA ROTACIONAL Y SEGUNDA LEY DE NEWTON -->
+    <section class="unit-section" id="t6">
+      <span class="section-num">Sección 06 · Dinámica rotacional</span>
+      <h2>Inercia rotacional y la segunda ley de Newton para la rotación</h2>
+      <div class="prose">
+        <p>En traslación, la masa <span class="hl-2"><span class="tex" data-tex="m">m</span></span> cuantifica la resistencia de un cuerpo a acelerar (<span class="tex" data-tex="\Sigma F = ma">&Sigma;F = ma</span>). En rotación alrededor de un eje, esa oposición depende no solo de cuánta masa posee el cuerpo, sino de <strong>qué tan lejos del eje esté distribuida</strong>. Dividiendo el cuerpo en elementos diferenciales de masa <span class="tex" data-tex="dm">dm</span> situados a distancia <span class="tex" data-tex="r">r</span> del eje, se define el <span class="hl-1">momento de inercia de masa <span class="tex" data-tex="I = \int r^2\,dm">I = &int; r<sup>2</sup> dm</span></span> (en kg&middot;m<sup>2</sup>).</p>
+        <p>Al aplicar la segunda ley de Newton a cada elemento y sumar momentos alrededor del eje fijo <span class="tex" data-tex="O">O</span> (o del centro de masa <span class="tex" data-tex="G">G</span>), se obtiene la ecuación fundamental de la dinámica rotacional: <span class="hl-1"><span class="tex" data-tex="\Sigma \tau_O = I_O \alpha">&Sigma;&tau;<sub>O</sub> = I<sub>O</sub>&alpha;</span></span>. Además, si se conoce el momento de inercia centroidal <span class="tex" data-tex="I_G">I<sub>G</sub></span>, el <strong>teorema de los ejes paralelos (Steiner)</strong> permite trasladarlo a cualquier eje paralelo situado a distancia <span class="tex" data-tex="d">d</span> mediante <span class="tex" data-tex="I = I_G + md^2">I = I<sub>G</sub> + md<sup>2</sup></span>, y el radio de giro <span class="tex" data-tex="k = \sqrt{I/m}">k = &radic;(I/m)</span> indica la distancia equivalente a la que podría concentrarse toda la masa sin alterar <span class="tex" data-tex="I">I</span>.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="fig-table">
+          <thead>
+            <tr>
+              <th>Concepto físico</th>
+              <th>Movimiento Lineal (Traslación)</th>
+              <th>Movimiento Angular (Rotación)</th>
+              <th class="num">Vínculo espacial</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Posición</td>
+              <td class="mono-cell lin-text">x / s [m]</td>
+              <td class="mono-cell ang-text">&theta; [rad]</td>
+              <td class="num">s = r&theta;</td>
+            </tr>
+            <tr>
+              <td>Velocidad</td>
+              <td class="mono-cell lin-text">v = dx/dt [m/s]</td>
+              <td class="mono-cell ang-text">&omega; = d&theta;/dt [rad/s]</td>
+              <td class="num">v = r&omega;</td>
+            </tr>
+            <tr>
+              <td>Aceleración</td>
+              <td class="mono-cell lin-text">a = dv/dt [m/s&sup2;]</td>
+              <td class="mono-cell ang-text">&alpha; = d&omega;/dt [rad/s&sup2;]</td>
+              <td class="num">a_t = r&alpha;</td>
+            </tr>
+            <tr>
+              <td>Inercia</td>
+              <td class="mono-cell lin-text">m [kg]</td>
+              <td class="mono-cell ang-text">I = &int; r&sup2; dm [kg&middot;m&sup2;]</td>
+              <td class="num">I = mk&sup2;</td>
+            </tr>
+            <tr>
+              <td>Acción dinámica</td>
+              <td class="mono-cell lin-text">F [N]</td>
+              <td class="mono-cell ang-text">&tau; = rF sen&phi; [N&middot;m]</td>
+              <td class="num">&tau; = r &times; F</td>
+            </tr>
+            <tr>
+              <td>Segunda Ley de Newton</td>
+              <td class="mono-cell lin-text">&Sigma;F = ma</td>
+              <td class="mono-cell ang-text">&Sigma;&tau; = I&alpha;</td>
+              <td class="num">M_O = I_O&alpha;</td>
+            </tr>
+            <tr>
+              <td>Energía cinética</td>
+              <td class="mono-cell lin-text">K = &frac12;mv&sup2; [J]</td>
+              <td class="mono-cell ang-text">K = &frac12;I&omega;&sup2; [J]</td>
+              <td class="num">K_tot = &frac12;mv_G&sup2; + &frac12;I_G&omega;&sup2;</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="source">Síntesis comparativa entre cinética de traslación y rotación plana (Beer Cap. 16–17; Hibbeler Cap. 17–18).</p>
+      </div>
+    </section>
+
+    <!-- TEMA 7: INERCIA ROTACIONAL DE LOS CUERPOS SÓLIDOS -->
+    <section class="unit-section" id="t7">
+      <span class="section-num">Sección 07 · Geometría y distribución de masa</span>
+      <h2>Inercia rotacional de los cuerpos sólidos</h2>
+      <div class="prose">
+        <p>Cuanto más alejada del eje se concentra la masa de un sólido homogéneo de masa total <span class="tex" data-tex="m">m</span>, mayor es su coeficiente de inercia <span class="tex" data-tex="c = I_G/(mR^2)">c = I<sub>G</sub>/(mR<sup>2</sup>)</span>. Un aro hueco tiene toda su masa en el borde (<span class="tex" data-tex="c = 1">c = 1</span>), por lo que exige el doble de torca que un cilindro sólido (<span class="tex" data-tex="c = 1/2">c = 1/2</span>) y dos veces y media la de una esfera sólida (<span class="tex" data-tex="c = 2/5">c = 2/5</span>) para alcanzar la misma aceleración angular.</p>
+        <p>Esta diferencia tiene una consecuencia experimental inmediata en un plano inclinado: cuando distintos cuerpos ruedan sin deslizarse desde el reposo, el cuerpo con menor razón <span class="tex" data-tex="I_G/(mR^2)">I<sub>G</sub>/(mR<sup>2</sup>)</span> invierte menos energía potencial gravitacional en energía rotacional y acelera más rápido por la pendiente, <strong>sin importar cuál sea su masa ni su radio</strong>.</p>
+      </div>
+
+      <div class="inertia-grid">
+        <div class="inertia-card">
+          <svg class="inertia-svg" viewBox="0 0 180 90" aria-hidden="true">
+            <line x1="90" y1="6" x2="90" y2="84" stroke="var(--outline)" stroke-dasharray="3 3" stroke-width="1.2"/>
+            <circle cx="90" cy="45" r="28" fill="none" stroke="var(--on-surface)" stroke-width="6"/>
+            <circle cx="90" cy="45" r="2.5" fill="var(--data-1)"/>
+          </svg>
+          <span class="formula-label">Aro o cilindro hueco</span>
+          <div class="formula-math"><span class="tex" data-tex="I_G = mR^2">I<sub>G</sub> = mR<sup>2</sup></span></div>
+          <span class="stat-delta">c = 1.00 · k = R</span>
+        </div>
+        <div class="inertia-card">
+          <svg class="inertia-svg" viewBox="0 0 180 90" aria-hidden="true">
+            <line x1="90" y1="6" x2="90" y2="84" stroke="var(--outline)" stroke-dasharray="3 3" stroke-width="1.2"/>
+            <circle cx="90" cy="45" r="28" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="2"/>
+            <circle cx="90" cy="45" r="2.5" fill="var(--data-1)"/>
+          </svg>
+          <span class="formula-label">Disco o cilindro sólido</span>
+          <div class="formula-math"><span class="tex" data-tex="I_G = \frac{1}{2}mR^2">I<sub>G</sub> = &frac12;mR<sup>2</sup></span></div>
+          <span class="stat-delta">c = 0.50 · k = 0.707R</span>
+        </div>
+        <div class="inertia-card">
+          <svg class="inertia-svg" viewBox="0 0 180 90" aria-hidden="true">
+            <line x1="90" y1="6" x2="90" y2="84" stroke="var(--outline)" stroke-dasharray="3 3" stroke-width="1.2"/>
+            <circle cx="90" cy="45" r="28" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="2"/>
+            <ellipse cx="90" cy="45" rx="28" ry="10" fill="none" stroke="var(--outline)" stroke-width="1.2"/>
+            <circle cx="90" cy="45" r="2.5" fill="var(--data-1)"/>
+          </svg>
+          <span class="formula-label">Esfera sólida</span>
+          <div class="formula-math"><span class="tex" data-tex="I_G = \frac{2}{5}mR^2">I<sub>G</sub> = (2/5)mR<sup>2</sup></span></div>
+          <span class="stat-delta">c = 0.40 · k = 0.632R</span>
+        </div>
+        <div class="inertia-card">
+          <svg class="inertia-svg" viewBox="0 0 180 90" aria-hidden="true">
+            <line x1="90" y1="8" x2="90" y2="82" stroke="var(--outline)" stroke-dasharray="3 3" stroke-width="1.2"/>
+            <rect x="26" y="40" width="128" height="10" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="1.8"/>
+            <circle cx="90" cy="45" r="2.5" fill="var(--data-1)"/>
+          </svg>
+          <span class="formula-label">Varilla delgada (centro)</span>
+          <div class="formula-math"><span class="tex" data-tex="I_G = \frac{1}{12}mL^2">I<sub>G</sub> = (1/12)mL<sup>2</sup></span></div>
+          <span class="stat-delta">Extremo: I<sub>O</sub> = (1/3)mL&sup2;</span>
+        </div>
+      </div>
+
+      <div class="figure-block lab-split-container">
+        <div class="figure-head">
+          <h3 class="chart-title">Simulador de carrera en plano inclinado y Teorema de Steiner</h3>
+          <p class="chart-sub">Comparación dinámica de a = g&middot;sen(&beta;) / (1 + I_G/mR&sup2;) y reparto entre energía cinética traslacional y rotacional</p>
+        </div>
+
+        <div class="lab-split">
+          <div class="lab-canvas-wrap">
+            <div class="lab-canvas-box">
+              <canvas id="canvas-race" aria-label="Carrera de esfera, cilindro y aro rodando por un plano inclinado"></canvas>
+            </div>
+            <div class="stat-grid">
+              <div class="stat">
+                <span class="stat-label">1. Esfera sólida (c=2/5)</span>
+                <span class="stat-val norm" id="out-race-sphere">a = 3.50 m/s&sup2;</span>
+                <span class="stat-delta" id="out-race-sphere-e">71.4% traslación · 28.6% rotación</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">2. Cilindro sólido (c=1/2)</span>
+                <span class="stat-val lin" id="out-race-cyl">a = 3.27 m/s&sup2;</span>
+                <span class="stat-delta">66.7% traslación · 33.3% rotación</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">3. Aro hueco (c=1)</span>
+                <span class="stat-val ang" id="out-race-hoop">a = 2.45 m/s&sup2;</span>
+                <span class="stat-delta">50.0% traslación · 50.0% rotación</span>
+              </div>
+            </div>
+            <p class="source">Ecuación de rodamiento sin deslizamiento en rampa (Beer Prob. Resuelto Cap. 17; Hibbeler Ej. 18).</p>
+          </div>
+
+          <div class="lab-controls">
+            <div class="control-group">
+              <div class="control-row">
+                <label class="ctrl-label" for="slider-race-angle">Inclinación de la rampa (&beta;)</label>
+                <span class="ctrl-readout" id="val-race-angle">30&deg;</span>
+              </div>
+              <input type="range" id="slider-race-angle" min="10" max="45" step="5" value="30" oninput="resetRace()">
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn primary" onclick="startRace()">Soltar cuerpos</button>
+              <button type="button" class="btn" onclick="resetRace()">Colocar en inicio</button>
+            </div>
+            <div style="border-top:var(--hairline); padding-top:var(--space-md);">
+              <span class="ctrl-label" style="display:block; margin-bottom:var(--space-sm);">Calculadora rápida de Steiner (I = I_G + md&sup2;)</span>
+              <div class="control-group">
+                <div class="control-row">
+                  <label class="ctrl-label" for="slider-steiner-d">Desplazamiento del eje (d / L)</label>
+                  <span class="ctrl-readout" id="val-steiner-d">0.50 L</span>
+                </div>
+                <input type="range" id="slider-steiner-d" min="0" max="0.50" step="0.05" value="0.50" oninput="updateSteiner()">
+              </div>
+              <p class="chart-sub" id="out-steiner" style="margin-top:var(--space-xs); color:var(--on-surface);">Varilla (m=2 kg, L=1 m): I_G = 0.167 kg&middot;m&sup2; &rarr; I_O = 0.667 kg&middot;m&sup2; (4.0&times; mayor)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEMA 8: LA TORCA DEBIDA A LA GRAVEDAD -->
+    <section class="unit-section" id="t8">
+      <span class="section-num">Sección 08 · Gravedad, pivotes y oscilaciones</span>
+      <h2>La torca debida a la gravedad y el péndulo físico</h2>
+      <div class="prose">
+        <p>En un cuerpo rígido sumergido en un campo gravitacional uniforme, la suma de los pesos elementales equivale a una única fuerza <span class="hl-2"><span class="tex" data-tex="W = mg">W = mg</span></span> aplicada en su centro de gravedad <span class="tex" data-tex="G">G</span>. Si el cuerpo puede girar alrededor de un eje <span class="tex" data-tex="O">O</span> que no coincide con <span class="tex" data-tex="G">G</span> (separados una distancia <span class="tex" data-tex="r_G">r<sub>G</sub></span>), el peso genera una <span class="hl-1">torca gravitacional restauradora <span class="tex" data-tex="\tau_g = -m g r_G \sin\theta">&tau;<sub>g</sub> = &minus;mgr<sub>G</sub> sen&theta;</span></span>, donde <span class="tex" data-tex="\theta">&theta;</span> es el ángulo respecto a la vertical descendente.</p>
+        <p>Al aplicar <span class="tex" data-tex="\Sigma \tau_O = I_O \alpha">&Sigma;&tau;<sub>O</sub> = I<sub>O</sub>&alpha;</span> se obtiene la ecuación de movimiento de un <strong>péndulo físico</strong>: <span class="tex" data-tex="\ddot{\theta} + (mgr_G/I_O)\sin\theta = 0">&theta;&#776; + (mgr<sub>G</sub>/I<sub>O</sub>) sen&theta; = 0</span>. Si una barra uniforme de longitud <span class="tex" data-tex="L">L</span> pivoteada en un extremo (<span class="tex" data-tex="r_G = L/2">r<sub>G</sub> = L/2</span>, <span class="tex" data-tex="I_O = \frac{1}{3}mL^2">I<sub>O</sub> = (1/3)mL<sup>2</sup></span>) se suelta desde la posición horizontal (<span class="tex" data-tex="\theta_0 = 90^\circ">&theta;<sub>0</sub> = 90&deg;</span>), su aceleración angular inicial es <span class="tex" data-tex="\alpha_0 = 3g/(2L)">&alpha;<sub>0</sub> = 3g/(2L)</span>, lo que implica que su punta extrema desciende inicialmente con aceleración lineal <span class="tex" data-tex="a_t = L\alpha_0 = 1.5\,g">a<sub>t</sub> = L&alpha;<sub>0</sub> = 1.5g</span>, ¡más rápido que en caída libre!</p>
+      </div>
+
+      <div class="figure-block lab-split-container">
+        <div class="figure-head">
+          <h3 class="chart-title">Barra uniforme articulada bajo acción gravitacional</h3>
+          <p class="chart-sub">Observa la torca del peso en el centro de masa G, la aceleración angular instantánea &alpha;(&theta;) y la aceleración en la punta a_punta</p>
+        </div>
+
+        <div class="lab-split">
+          <div class="lab-canvas-wrap">
+            <div class="lab-canvas-box">
+              <canvas id="canvas-gravity" aria-label="Barra rígida oscilando bajo torca debida a la gravedad"></canvas>
+            </div>
+            <div class="stat-grid">
+              <div class="stat">
+                <span class="stat-label">Torca gravitacional &tau;_g</span>
+                <span class="stat-val ang" id="out-grav-tau">29.4 N&middot;m</span>
+                <span class="stat-delta" id="out-grav-ang">&theta; = 90.0&deg; (horizontal)</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Aceleración angular &alpha;</span>
+                <span class="stat-val ang" id="out-grav-alpha">12.26 rad/s&sup2;</span>
+                <span class="stat-delta">I_O = (1/3)mL&sup2;</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Acel. tangencial punta</span>
+                <span class="stat-val lin" id="out-grav-at">14.72 m/s&sup2;</span>
+                <span class="stat-delta" id="out-grav-g">1.50 g (supera caída libre)</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Periodo pequeñas oscil.</span>
+                <span class="stat-val" id="out-grav-period">1.79 s</span>
+                <span class="stat-delta">T = 2&pi;&radic;(2L / 3g)</span>
+              </div>
+            </div>
+            <p class="source">Dinámica del péndulo físico y barra esbelta (Beer ec. 19.16; Hibbeler Ej. 17 &amp; 22).</p>
+          </div>
+
+          <div class="lab-controls">
+            <div class="control-group">
+              <div class="control-row">
+                <label class="ctrl-label" for="slider-grav-l">Longitud de la barra (L)</label>
+                <span class="ctrl-readout" id="val-grav-l">1.20 m</span>
+              </div>
+              <input type="range" id="slider-grav-l" min="0.50" max="2.00" step="0.10" value="1.20" oninput="resetGrav()">
+            </div>
+            <div class="control-group">
+              <div class="control-row">
+                <label class="ctrl-label" for="slider-grav-m">Masa de la barra (m)</label>
+                <span class="ctrl-readout lin" id="val-grav-m">5.0 kg</span>
+              </div>
+              <input type="range" id="slider-grav-m" min="1.0" max="12.0" step="1.0" value="5.0" oninput="resetGrav()">
+            </div>
+            <div class="control-group">
+              <div class="control-row">
+                <label class="ctrl-label" for="slider-grav-th">Ángulo inicial desde vertical (&theta;<sub>0</sub>)</label>
+                <span class="ctrl-readout" id="val-grav-th">90&deg;</span>
+              </div>
+              <input type="range" id="slider-grav-th" min="15" max="90" step="5" value="90" oninput="resetGrav()">
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn primary" id="btn-grav-play" onclick="toggleGrav()">Soltar barra</button>
+              <button type="button" class="btn" onclick="resetGrav()">Reiniciar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRÁCTICA Y AUTOEVALUACIÓN -->
+    <section class="unit-section" id="practica">
+      <span class="section-num">Contenidos prácticos · Resolución y evaluación</span>
+      <h2>Problemas resueltos paso a paso y comprobación de capacidad</h2>
+      <div class="prose">
+        <p>Pon en práctica la identificación de variables lineales y angulares en tres situaciones clásicas de ingeniería mecánica. Despliega el análisis paso a paso solo después de intentar el planteamiento, y cierra la unidad con la autoevaluación conceptual.</p>
+      </div>
+
+      <div class="problems-grid">
+        <article class="problem-item">
+          <span class="formula-label">Problema práctico 01 · Poleas y banda</span>
+          <p style="margin:0;">Una polea motora A (<span class="tex" data-tex="r_A = 0.15\text{ m}">r<sub>A</sub> = 0.15 m</span>) parte del reposo con <span class="tex" data-tex="\alpha_A = 2\text{ rad/s}^2">&alpha;<sub>A</sub> = 2 rad/s<sup>2</sup></span> durante 2 revoluciones. La banda no desliza y acciona una rueda B de <span class="tex" data-tex="r_B = 0.40\text{ m}">r<sub>B</sub> = 0.40 m</span>. Calcula la rapidez y aceleración total de un punto P en el borde de B.</p>
+          <button type="button" class="btn" onclick="toggleSolution('sol-1', this)">Mostrar desarrollo</button>
+          <div class="problem-step hidden" id="sol-1">
+            <span class="formula-label">1. Cinemática angular de A</span>
+            <p class="mono-cell" style="margin:0;">&theta;_A = 2(2&pi;) = 12.57 rad &rarr; &omega;_A = &radic;(0 + 2&middot;2&middot;12.57) = 7.09 rad/s</p>
+            <span class="formula-label" style="margin-top:var(--space-xs);">2. Acoplamiento por banda (v_A = v_B)</span>
+            <p class="mono-cell" style="margin:0;">v_P = &omega;_A r_A = 7.09(0.15) = 1.06 m/s<br>a_t = &alpha;_A r_A = 2(0.15) = 0.30 m/s&sup2;</p>
+            <span class="formula-label" style="margin-top:var(--space-xs);">3. Aceleración normal y total en B</span>
+            <p class="mono-cell" style="margin:0;">a_n = v_P&sup2;/r_B = (1.06)&sup2;/0.40 = 2.83 m/s&sup2;<br>a_total = &radic;(0.30&sup2; + 2.83&sup2;) = 2.85 m/s&sup2;</p>
+          </div>
+        </article>
+
+        <article class="problem-item">
+          <span class="formula-label">Problema práctico 02 · Segunda ley rotacional</span>
+          <p style="margin:0;">Un carrete cilíndrico sólido de <span class="tex" data-tex="m_d = 12\text{ kg}">m<sub>d</sub> = 12 kg</span> y radio <span class="tex" data-tex="R = 0.40\text{ m}">R = 0.40 m</span> gira sin fricción alrededor de su eje fijo. Una cuerda enrollada en su borde tira con tensión constante <span class="tex" data-tex="T = 30\text{ N}">T = 30 N</span>. Halla la aceleración angular y la velocidad tras <span class="tex" data-tex="t = 3\text{ s}">t = 3 s</span>.</p>
+          <button type="button" class="btn" onclick="toggleSolution('sol-2', this)">Mostrar desarrollo</button>
+          <div class="problem-step hidden" id="sol-2">
+            <span class="formula-label">1. Momento de inercia del disco sólido</span>
+            <p class="mono-cell" style="margin:0;">I_O = &frac12; m_d R&sup2; = 0.5(12)(0.40)&sup2; = 0.96 kg&middot;m&sup2;</p>
+            <span class="formula-label" style="margin-top:var(--space-xs);">2. Torca y 2&ordf; Ley (&Sigma;&tau; = I&alpha;)</span>
+            <p class="mono-cell" style="margin:0;">&tau; = T&middot;R = 30(0.40) = 12.0 N&middot;m<br>&alpha; = &tau; / I_O = 12.0 / 0.96 = 12.5 rad/s&sup2;</p>
+            <span class="formula-label" style="margin-top:var(--space-xs);">3. Velocidad angular y lineal del cable</span>
+            <p class="mono-cell" style="margin:0;">&omega; = &alpha;t = 12.5(3) = 37.5 rad/s<br>v_cable = &omega;R = 37.5(0.40) = 15.0 m/s</p>
+          </div>
+        </article>
+
+        <article class="problem-item">
+          <span class="formula-label">Problema práctico 03 · Torca gravitacional y bloque</span>
+          <p style="margin:0;">Una varilla uniforme de <span class="tex" data-tex="m = 8\text{ kg}">m = 8 kg</span> y <span class="tex" data-tex="L = 1.5\text{ m}">L = 1.5 m</span> está articulada en su extremo O y se libera desde el reposo en posición horizontal (<span class="tex" data-tex="g = 9.81\text{ m/s}^2">g = 9.81 m/s<sup>2</sup></span>). Determina su aceleración angular inicial y la rapidez de su centro de masa al pasar por la vertical.</p>
+          <button type="button" class="btn" onclick="toggleSolution('sol-3', this)">Mostrar desarrollo</button>
+          <div class="problem-step hidden" id="sol-3">
+            <span class="formula-label">1. Inercia en el extremo O (Steiner)</span>
+            <p class="mono-cell" style="margin:0;">I_O = (1/3)mL&sup2; = (1/3)(8)(1.5)&sup2; = 6.00 kg&middot;m&sup2;</p>
+            <span class="formula-label" style="margin-top:var(--space-xs);">2. Aceleración angular inicial (&theta;=90&deg;)</span>
+            <p class="mono-cell" style="margin:0;">&tau;_g = mg(L/2) = 8(9.81)(0.75) = 58.86 N&middot;m<br>&alpha;_0 = 58.86 / 6.00 = 9.81 rad/s&sup2;</p>
+            <span class="formula-label" style="margin-top:var(--space-xs);">3. Rapidez de G en la vertical (Energía)</span>
+            <p class="mono-cell" style="margin:0;">mg(L/2) = &frac12; I_O &omega;&sup2; &rarr; &omega; = &radic;(3g/L) = 4.43 rad/s<br>v_G = &omega;(L/2) = 4.43(0.75) = 3.32 m/s</p>
+          </div>
+        </article>
+      </div>
+
+      <h3 style="margin-top:var(--space-2xl);">Autoevaluación rápida</h3>
+      <p class="chart-sub" id="quiz-score-line">Progreso: 0 de 5 preguntas respondidas correctamente.</p>
+
+      <div class="quiz-list" id="quiz-container">
+        <div class="quiz-q" data-q="0">
+          <span class="formula-label">Pregunta 01 · Acoplamiento espacial</span>
+          <p style="margin:0;">En un disco rígido que gira con velocidad angular creciente (<span class="tex" data-tex="\alpha \neq 0">&alpha; &ne; 0</span>), dos puntos A y B situados a radios <span class="tex" data-tex="r_A = R">r<sub>A</sub> = R</span> y <span class="tex" data-tex="r_B = 2R">r<sub>B</sub> = 2R</span> satisfacen que:</p>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" onclick="answerQuiz(0, 0, this)">A y B tienen la misma velocidad lineal v, pero distinta velocidad angular &omega;.</button>
+            <button type="button" class="quiz-opt" onclick="answerQuiz(0, 1, this)">A y B comparten las mismas &omega; y &alpha;, pero en B tanto v como a_t y a_n valen el doble.</button>
+            <button type="button" class="quiz-opt" onclick="answerQuiz(0, 2, this)">La aceleración normal a_n de B es cuatro veces la de A porque depende de r&sup2;.</button>
+          </div>
+          <div class="quiz-feedback" id="qfb-0"></div>
+        </div>
+
+        <div class="quiz-q" data-q="1">
+          <span class="formula-label">Pregunta 02 · Rodamiento sin deslizamiento</span>
+          <p style="margin:0;">Una rueda de radio R avanza rodando sin deslizar con centro de masa a rapidez <span class="tex" data-tex="v_G = 3\text{ m/s}">v<sub>G</sub> = 3 m/s</span>. ¿Cuáles son las rapideces instantáneas del punto de contacto C con el piso y del punto más alto B?</p>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" onclick="answerQuiz(1, 0, this)">v_C = 3 m/s hacia atrás y v_B = 3 m/s hacia adelante.</button>
+            <button type="button" class="quiz-opt" onclick="answerQuiz(1, 1, this)">v_C = 0 m/s y v_B = 6 m/s hacia adelante.</button>
+            <button type="button" class="quiz-opt" onclick="answerQuiz(1, 2, this)">v_C = 0 m/s y v_B = 3 m/s hacia adelante.</button>
+          </div>
+          <div class="quiz-feedback" id="qfb-1"></div>
+        </div>
+
+        <div class="quiz-q" data-q="2">
+          <span class="formula-label">Pregunta 03 · La torca y brazo de palanca</span>
+          <p style="margin:0;">Una fuerza de 50 N se aplica en el extremo de una llave de 0.40 m formando un ángulo de <span class="tex" data-tex="30^\circ">30&deg;</span> respecto al mango. ¿Cuál es la magnitud de la torca producida?</p>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" onclick="answerQuiz(2, 0, this)">20.0 N&middot;m</button>
+            <button type="button" class="quiz-opt" onclick="answerQuiz(2, 1, this)">17.3 N&middot;m</button>
+            <button type="button" class="quiz-opt" onclick="answerQuiz(2, 2, this)">10.0 N&middot;m</button>
+          </div>
+          <div class="quiz-feedback" id="qfb-2"></div>
+        </div>
+
+        <div class="quiz-q" data-q="3">
+          <span class="formula-label">Pregunta 04 · Inercia rotacional</span>
+          <p style="margin:0;">Se sueltan simultáneamente desde lo alto de una rampa una esfera sólida, un cilindro sólido y un aro hueco de igual masa y radio. ¿En qué orden llegan abajo sin deslizar?</p>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" onclick="answerQuiz(3, 0, this)">Empatan los tres al tener la misma masa y radio.</button>
+            <button type="button" class="quiz-opt" onclick="answerQuiz(3, 1, this)">Primero el aro, luego el cilindro y al final la esfera.</button>
+            <button type="button" class="quiz-opt" onclick="answerQuiz(3, 2, this)">Primero la esfera, luego el cilindro y al final el aro.</button>
+          </div>
+          <div class="quiz-feedback" id="qfb-3"></div>
+        </div>
+
+        <div class="quiz-q" data-q="4">
+          <span class="formula-label">Pregunta 05 · Torca debida a la gravedad</span>
+          <p style="margin:0;">Al soltar desde la horizontal una barra uniforme articulada en un extremo, ¿cuál es la aceleración tangencial inicial de su punta libre?</p>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" onclick="answerQuiz(4, 0, this)">g (igual que cualquier cuerpo en caída libre).</button>
+            <button type="button" class="quiz-opt" onclick="answerQuiz(4, 1, this)">1.5 g (supera la aceleración gravitacional).</button>
+            <button type="button" class="quiz-opt" onclick="answerQuiz(4, 2, this)">0.5 g (la mitad por estar sujeta al pivote).</button>
+          </div>
+          <div class="quiz-feedback" id="qfb-4"></div>
+        </div>
+      </div>
+
+      <div class="btn-row" style="margin-top:var(--space-lg);">
+        <button type="button" class="btn" onclick="resetQuiz()">Reiniciar autoevaluación</button>
+      </div>
+    </section>
+
+    <footer class="unit-footer">
+      <p class="source">Fuentes teóricas y de problemas: F. P. Beer, E. R. Johnston Jr. y P. J. Cornwell, Mecánica Vectorial para Ingenieros: Dinámica (9.&ordf; ed., caps. 3, 11, 15, 16, 17, 19 y Apéndice B); R. C. Hibbeler, Ingeniería Mecánica: Dinámica (14.&ordf; ed., caps. 12, 16, 17, 18 y 22); Fundamentos de Cinemática y Dinámica Rotacional (Cap. 9, Rotación).</p>
+    </footer>
+
+  </main>
+
+  <script>
+    // Read CSS custom properties so Canvas graphics adhere strictly to :root tokens
+    function getThemeColors() {
+      const s = getComputedStyle(document.documentElement);
+      const v = (name) => s.getPropertyValue(name).trim();
+      return {
+        bg: v('--background') || '#ffffff',
+        surfaceLow: v('--surface-container-low') || '#f7f7f7',
+        ink: v('--on-surface') || '#121212',
+        muted: v('--on-surface-variant') || '#5f5f5f',
+        outline: v('--outline') || '#8a8a8a',
+        hairline: v('--outline-variant') || '#e3e3e3',
+        orange: v('--data-1') || '#e8590c',
+        orangeText: v('--tertiary') || '#b43c0b',
+        blue: v('--data-2') || '#2f6db5',
+        blueText: v('--secondary') || '#1f5fa8',
+        green: v('--data-3') || '#1b8a6b',
+        context: v('--data-context') || '#c4c4c4'
+      };
+    }
+
+    const C = getThemeColors();
+
+    // Render KaTeX formulas safely when loaded
+    document.addEventListener('DOMContentLoaded', function() {
+      if (typeof katex !== 'undefined') {
+        document.querySelectorAll('.tex').forEach(function(el) {
+          const tex = el.getAttribute('data-tex');
+          if (tex) {
+            try {
+              katex.render(tex, el, { displayMode: false, throwOnError: false });
+            } catch (e) {
+              // Keep HTML math fallback
+            }
+          }
+        });
+      }
+      initAllLabs();
+    });
+
+    // Helper for HiDPI Canvas sizing
+    function fitCanvas(canvas) {
+      if (!canvas) return null;
+      const parent = canvas.parentElement;
+      if (!parent) return null;
+      const dpr = window.devicePixelRatio || 1;
+      const w = parent.clientWidth || 560;
+      const h = parent.clientHeight || 300;
+      if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w, h };
+    }
+
+    function drawArrow(ctx, x1, y1, x2, y2, color, width, label, labelDx, labelDy) {
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const len = Math.hypot(dx, dy);
+      if (len < 2) return;
+      const ux = dx / len;
+      const uy = dy / len;
+      const head = Math.min(9, Math.max(5, len * 0.25));
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = width;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2 - ux * (head * 0.6), y2 - uy * (head * 0.6));
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - ux * head - uy * (head * 0.45), y2 - uy * head + ux * (head * 0.45));
+      ctx.lineTo(x2 - ux * head + uy * (head * 0.45), y2 - uy * head - ux * (head * 0.45));
+      ctx.closePath();
+      ctx.fill();
+
+      if (label) {
+        ctx.font = '500 11px "Roboto Mono", monospace';
+        ctx.fillText(label, x2 + (labelDx || 6), y2 + (labelDy || -4));
+      }
+      ctx.restore();
+    }
+
+    // =========================================================
+    // LAB 1: ROLLING (TRANSLATION + ROTATION)
+    // =========================================================
+    const rollState = {
+      mode: 'rolling',
+      vRef: 2.0,
+      R: 0.50,
+      running: true,
+      angle: 0,
+      xNorm: 0.15
+    };
+
+    function setRollMode(mode) {
+      rollState.mode = mode;
+      const ids = { translation: 'mode-trans', rotation: 'mode-rot', rolling: 'mode-roll' };
+      Object.keys(ids).forEach(function(k) {
+        const b = document.getElementById(ids[k]);
+        if (b) b.classList.toggle('active', k === mode);
+      });
+      updateRollParams();
+    }
+
+    function updateRollParams() {
+      const sv = document.getElementById('slider-roll-v');
+      const sr = document.getElementById('slider-roll-r');
+      if (sv) rollState.vRef = parseFloat(sv.value);
+      if (sr) rollState.R = parseFloat(sr.value);
+
+      const vv = document.getElementById('val-roll-v');
+      const vr = document.getElementById('val-roll-r');
+      if (vv) vv.textContent = `${rollState.vRef.toFixed(1)} m/s`;
+      if (vr) vr.textContent = `${rollState.R.toFixed(2)} m`;
+
+      const omega = rollState.vRef / rollState.R;
+      const outB = document.getElementById('out-roll-vb');
+      const outG = document.getElementById('out-roll-vg');
+      const outC = document.getElementById('out-roll-vc');
+      const descB = document.getElementById('out-roll-vb-desc');
+      const descG = document.getElementById('out-roll-vg-desc');
+      const descC = document.getElementById('out-roll-vc-desc');
+      const exp = document.getElementById('roll-mode-explain');
+
+      if (rollState.mode === 'translation') {
+        if (outB) outB.textContent = `${rollState.vRef.toFixed(2)} m/s`;
+        if (outG) outG.textContent = `${rollState.vRef.toFixed(2)} m/s`;
+        if (outC) outC.textContent = `${rollState.vRef.toFixed(2)} m/s`;
+        if (descB) descB.textContent = `Igual a v_G (ω = 0)`;
+        if (descG) descG.textContent = `Traslación pura`;
+        if (descC) descC.textContent = `Desliza a v_G`;
+        if (exp) exp.textContent = `En traslación pura, todo el cuerpo avanza con la misma velocidad lineal v_G = ${rollState.vRef.toFixed(2)} m/s y ω = 0 rad/s.`;
+      } else if (rollState.mode === 'rotation') {
+        if (outB) outB.textContent = `+${rollState.vRef.toFixed(2)} m/s`;
+        if (outG) outG.textContent = `0.00 m/s`;
+        if (outC) outC.textContent = `−${rollState.vRef.toFixed(2)} m/s`;
+        if (descB) descB.textContent = `Tangencial (+ωR)`;
+        if (descG) descG.textContent = `Eje fijo en G`;
+        if (descC) descC.textContent = `Tangencial (−ωR)`;
+        if (exp) exp.textContent = `En rotación pura alrededor del eje fijo G, el centro no se traslada (v_G = 0) y el borde gira con ω = ${omega.toFixed(2)} rad/s.`;
+      } else {
+        const vb = 2 * rollState.vRef;
+        if (outB) outB.textContent = `${vb.toFixed(2)} m/s`;
+        if (outG) outG.textContent = `${rollState.vRef.toFixed(2)} m/s`;
+        if (outC) outC.textContent = `0.00 m/s`;
+        if (descB) descB.textContent = `v_G + ωR = 2v_G`;
+        if (descG) descG.textContent = `Traslación + rotación`;
+        if (descC) descC.textContent = `Centro instantáneo`;
+        if (exp) exp.textContent = `En rodamiento sin deslizamiento, ω = v_G / R = ${omega.toFixed(2)} rad/s. El punto C tiene velocidad instantánea cero respecto al suelo.`;
+      }
+    }
+
+    function toggleRollAnim() {
+      rollState.running = !rollState.running;
+      const btn = document.getElementById('btn-roll-toggle');
+      if (btn) btn.textContent = rollState.running ? `Pausar` : `Reanudar`;
+    }
+
+    function resetRollAnim() {
+      rollState.angle = 0;
+      rollState.xNorm = 0.15;
+    }
+
+    function drawRollFrame(dt) {
+      const canvas = document.getElementById('canvas-roll');
+      const fit = fitCanvas(canvas);
+      if (!fit) return;
+      const { ctx, w, h } = fit;
+
+      if (rollState.running) {
+        const speedPx = rollState.vRef * 42;
+        if (rollState.mode !== 'rotation') {
+          rollState.xNorm += (speedPx * dt) / w;
+          if (rollState.xNorm > 0.85) rollState.xNorm = 0.15;
+        } else {
+          rollState.xNorm = 0.5;
+        }
+        if (rollState.mode !== 'translation') {
+          const rPx = 40 + rollState.R * 44;
+          const omegaVisual = (rollState.vRef * 42) / rPx;
+          rollState.angle += omegaVisual * dt;
+        }
+      }
+
+      ctx.clearRect(0, 0, w, h);
+
+      const rPx = 40 + rollState.R * 44;
+      const groundY = h - 42;
+      const cx = rollState.mode === 'rotation' ? w * 0.5 : w * rollState.xNorm;
+      const cy = groundY - rPx;
+
+      // Ground line
+      ctx.strokeStyle = C.ink;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(16, groundY);
+      ctx.lineTo(w - 16, groundY);
+      ctx.stroke();
+
+      // Ground ticks
+      ctx.strokeStyle = C.hairline;
+      ctx.lineWidth = 1;
+      for (let gx = 20; gx < w - 16; gx += 20) {
+        ctx.beginPath();
+        ctx.moveTo(gx, groundY);
+        ctx.lineTo(gx - 6, groundY + 8);
+        ctx.stroke();
+      }
+
+      // Disc body
+      ctx.fillStyle = C.surfaceLow;
+      ctx.strokeStyle = C.ink;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.arc(cx, cy, rPx, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Spokes to show rotation clearly
+      ctx.strokeStyle = C.context;
+      ctx.lineWidth = 1.5;
+      for (let i = 0; i < 4; i++) {
+        const a = rollState.angle + i * (Math.PI / 2);
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(cx + Math.cos(a) * (rPx - 4), cy + Math.sin(a) * (rPx - 4));
+        ctx.stroke();
+      }
+      // Highlighted spoke dot
+      const markX = cx + Math.cos(rollState.angle) * (rPx - 12);
+      const markY = cy + Math.sin(rollState.angle) * (rPx - 12);
+      ctx.fillStyle = C.orange;
+      ctx.beginPath();
+      ctx.arc(markX, markY, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Points B (top), G (center), C (bottom)
+      const pts = [
+        { name: 'B', x: cx, y: cy - rPx },
+        { name: 'G', x: cx, y: cy },
+        { name: 'C', x: cx, y: cy + rPx }
+      ];
+      pts.forEach(function(p) {
+        ctx.fillStyle = C.ink;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.font = '600 11px "Roboto Mono", monospace';
+        ctx.fillStyle = C.ink;
+        ctx.fillText(p.name, p.x - 16, p.y + 4);
+      });
+
+      const vecScale = 14;
+      const vLen = rollState.vRef * vecScale;
+
+      // Draw velocity arrows according to mode
+      if (rollState.mode === 'translation') {
+        drawArrow(ctx, cx, cy - rPx, cx + vLen, cy - rPx, C.blue, 2.5, `v_B`, 6, 4);
+        drawArrow(ctx, cx, cy, cx + vLen, cy, C.blue, 2.5, `v_G`, 6, 4);
+        drawArrow(ctx, cx, cy + rPx, cx + vLen, cy + rPx, C.blue, 2.5, `v_C`, 6, 4);
+      } else if (rollState.mode === 'rotation') {
+        drawArrow(ctx, cx, cy - rPx, cx + vLen, cy - rPx, C.orange, 2.5, `+ωR`, 6, 4);
+        drawArrow(ctx, cx, cy + rPx, cx - vLen, cy + rPx, C.orange, 2.5, `−ωR`, -44, -6);
+      } else {
+        // Rolling: show translation + rotation breakdown faintly and net bold
+        drawArrow(ctx, cx, cy - rPx - 8, cx + vLen, cy - rPx - 8, C.blue, 1.4, null);
+        drawArrow(ctx, cx + vLen, cy - rPx - 8, cx + 2 * vLen, cy - rPx - 8, C.orange, 1.4, null);
+        drawArrow(ctx, cx, cy - rPx, cx + 2 * vLen, cy - rPx, C.ink, 2.8, `v_B = 2v_G`, 6, 4);
+
+        drawArrow(ctx, cx, cy, cx + vLen, cy, C.blue, 2.5, `v_G`, 6, 4);
+
+        // At C: cancel label
+        ctx.font = '500 11px "Roboto Mono", monospace';
+        ctx.fillStyle = C.orangeText;
+        ctx.fillText(`v_C = 0 (CIR)`, cx + 12, cy + rPx - 8);
+      }
+    }
+
+    // =========================================================
+    // CONVERTER (SECTION 02)
+    // =========================================================
+    function convertFromDeg(val) {
+      const deg = parseFloat(val);
+      if (isNaN(deg)) return;
+      const rad = deg * Math.PI / 180;
+      const rev = deg / 360;
+      const rEl = document.getElementById('conv-rad');
+      const vEl = document.getElementById('conv-rev');
+      if (rEl) rEl.value = rad.toFixed(4);
+      if (vEl) vEl.value = rev.toFixed(4);
+    }
+    function convertFromRad(val) {
+      const rad = parseFloat(val);
+      if (isNaN(rad)) return;
+      const deg = rad * 180 / Math.PI;
+      const rev = rad / (2 * Math.PI);
+      const dEl = document.getElementById('conv-deg');
+      const vEl = document.getElementById('conv-rev');
+      if (dEl) dEl.value = deg.toFixed(2);
+      if (vEl) vEl.value = rev.toFixed(4);
+    }
+    function convertFromRev(val) {
+      const rev = parseFloat(val);
+      if (isNaN(rev)) return;
+      const deg = rev * 360;
+      const rad = rev * 2 * Math.PI;
+      const dEl = document.getElementById('conv-deg');
+      const rEl = document.getElementById('conv-rad');
+      if (dEl) dEl.value = deg.toFixed(2);
+      if (rEl) rEl.value = rad.toFixed(4);
+    }
+    function convertFromRpm(val) {
+      const rpm = parseFloat(val);
+      if (isNaN(rpm)) return;
+      const w = rpm * (2 * Math.PI / 60);
+      const wEl = document.getElementById('conv-w');
+      if (wEl) wEl.value = w.toFixed(4);
+    }
+    function convertFromOmega(val) {
+      const w = parseFloat(val);
+      if (isNaN(w)) return;
+      const rpm = w * (60 / (2 * Math.PI));
+      const rEl = document.getElementById('conv-rpm');
+      if (rEl) rEl.value = rpm.toFixed(2);
+    }
+
+    // =========================================================
+    // LAB 2: CONSTANT ANGULAR ACCELERATION SVG CHART
+    // =========================================================
+    function loadAlphaPreset(w0, a, tf) {
+      const sw0 = document.getElementById('slider-ca-w0');
+      const sa = document.getElementById('slider-ca-a');
+      const st = document.getElementById('slider-ca-t');
+      if (sw0) sw0.value = w0;
+      if (sa) sa.value = a;
+      if (st) st.value = tf;
+      updateConstAlpha();
+    }
+
+    function updateConstAlpha() {
+      const sw0 = document.getElementById('slider-ca-w0');
+      const sa = document.getElementById('slider-ca-a');
+      const st = document.getElementById('slider-ca-t');
+      const w0 = sw0 ? parseFloat(sw0.value) : 2;
+      const a = sa ? parseFloat(sa.value) : 2;
+      const tf = st ? parseFloat(st.value) : 6;
+
+      const vw0 = document.getElementById('val-ca-w0');
+      const va = document.getElementById('val-ca-a');
+      const vt = document.getElementById('val-ca-t');
+      if (vw0) vw0.textContent = `${w0.toFixed(1)} rad/s`;
+      if (va) va.textContent = `${a.toFixed(1)} rad/s²`;
+      if (vt) vt.textContent = `${tf.toFixed(1)} s`;
+
+      const wf = w0 + a * tf;
+      const dTheta = w0 * tf + 0.5 * a * tf * tf;
+      const revs = dTheta / (2 * Math.PI);
+
+      const outWf = document.getElementById('out-ca-wf');
+      const outRpm = document.getElementById('out-ca-rpm');
+      const outTh = document.getElementById('out-ca-theta');
+      const outRev = document.getElementById('out-ca-rev');
+      const outState = document.getElementById('out-ca-state');
+      const outDir = document.getElementById('out-ca-dir');
+
+      if (outWf) outWf.textContent = `${wf.toFixed(1)} rad/s`;
+      if (outRpm) outRpm.textContent = `${(wf * 60 / (2 * Math.PI)).toFixed(1)} rpm`;
+      if (outTh) outTh.textContent = `${dTheta.toFixed(1)} rad`;
+      if (outRev) outRev.textContent = `${revs.toFixed(2)} revoluciones`;
+
+      let stateTxt = `Velocidad constante`;
+      if (Math.abs(a) > 0.05) {
+        if (Math.abs(wf) < 0.05) stateTxt = `Detenido en t_f`;
+        else if (w0 * wf < 0) stateTxt = `Invirtió sentido`;
+        else if (Math.abs(wf) > Math.abs(w0)) stateTxt = `Acelerando`;
+        else stateTxt = `Desacelerando`;
+      }
+      if (outState) outState.textContent = stateTxt;
+      if (outDir) outDir.textContent = wf >= 0 ? `Sentido antihorario (+)` : `Sentido horario (−)`;
+
+      // Build SVG plot
+      const svg = document.getElementById('svg-const-alpha');
+      if (!svg) return;
+      const W = 640, H = 280;
+      const padL = 48, padR = 78, padT = 24, padB = 34;
+      const pw = W - padL - padR;
+      const ph = H - padT - padB;
+
+      const N = 48;
+      const ptsTh = [];
+      const ptsW = [];
+      let minVal = 0, maxVal = 10;
+      for (let i = 0; i <= N; i++) {
+        const t = (i / N) * tf;
+        const wVal = w0 + a * t;
+        const thVal = w0 * t + 0.5 * a * t * t;
+        ptsW.push({ t, val: wVal });
+        ptsTh.push({ t, val: thVal });
+        if (wVal < minVal) minVal = wVal;
+        if (wVal > maxVal) maxVal = wVal;
+        if (thVal < minVal) minVal = thVal;
+        if (thVal > maxVal) maxVal = thVal;
+      }
+      if (maxVal === minVal) { maxVal += 5; minVal -= 5; }
+      const margin = (maxVal - minVal) * 0.12;
+      maxVal += margin;
+      minVal -= margin;
+      if (minVal > 0) minVal = 0;
+      if (maxVal < 0) maxVal = 0;
+
+      const xMap = (t) => padL + (t / tf) * pw;
+      const yMap = (v) => padT + ((maxVal - v) / (maxVal - minVal)) * ph;
+
+      let html = ``;
+      // Gridlines (4 horizontal)
+      for (let g = 0; g <= 4; g++) {
+        const v = minVal + (g / 4) * (maxVal - minVal);
+        const y = yMap(v);
+        html += `<line class="gridline" x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}"/>`;
+        html += `<text class="tick-label" x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end">${v.toFixed(0)}</text>`;
+      }
+      // Zero baseline
+      const yZero = yMap(0);
+      html += `<line class="baseline" x1="${padL}" y1="${yZero.toFixed(1)}" x2="${W - padR}" y2="${yZero.toFixed(1)}"/>`;
+
+      // X axis ticks
+      for (let k = 0; k <= 4; k++) {
+        const tTick = (k / 4) * tf;
+        const x = xMap(tTick);
+        html += `<text class="tick-label" x="${x.toFixed(1)}" y="${H - 10}" text-anchor="middle">${tTick.toFixed(1)} s</text>`;
+      }
+
+      // Paths
+      const dW = ptsW.map((p, idx) => `${idx === 0 ? 'M' : 'L'}${xMap(p.t).toFixed(1)},${yMap(p.val).toFixed(1)}`).join(' ');
+      const dTh = ptsTh.map((p, idx) => `${idx === 0 ? 'M' : 'L'}${xMap(p.t).toFixed(1)},${yMap(p.val).toFixed(1)}`).join(' ');
+
+      html += `<path class="series-compare" d="${dW}"/>`;
+      html += `<path class="series-story" d="${dTh}"/>`;
+
+      const endW = ptsW[ptsW.length - 1];
+      const endTh = ptsTh[ptsTh.length - 1];
+      const ex = xMap(tf);
+      const eyW = yMap(endW.val);
+      const eyTh = yMap(endTh.val);
+      // Prevent end label overlap
+      let lyW = eyW + 4;
+      let lyTh = eyTh + 4;
+      if (Math.abs(lyW - lyTh) < 16) {
+        if (lyTh <= lyW) { lyTh -= 8; lyW += 8; }
+        else { lyTh += 8; lyW -= 8; }
+      }
+
+      html += `<circle class="series-compare-end" cx="${ex.toFixed(1)}" cy="${eyW.toFixed(1)}" r="3.5"/>`;
+      html += `<text class="label-compare" x="${(ex + 8).toFixed(1)}" y="${lyW.toFixed(1)}">ω (${endW.val.toFixed(1)})</text>`;
+
+      html += `<circle class="series-story-end" cx="${ex.toFixed(1)}" cy="${eyTh.toFixed(1)}" r="4"/>`;
+      html += `<text class="label-story" x="${(ex + 8).toFixed(1)}" y="${lyTh.toFixed(1)}">θ (${endTh.val.toFixed(1)})</text>`;
+
+      svg.innerHTML = html;
+    }
+
+    // =========================================================
+    // LAB 3: LINEAR-ANGULAR COUPLING DISC
+    // =========================================================
+    const coupState = {
+      r1: 0.30,
+      r2: 0.80,
+      omega: 4.0,
+      alpha: 2.0,
+      angle: 0.5,
+      running: true
+    };
+
+    function updateCouplingParams() {
+      const sr = document.getElementById('slider-coup-r2');
+      const sw = document.getElementById('slider-coup-w');
+      const sa = document.getElementById('slider-coup-a');
+      if (sr) coupState.r2 = parseFloat(sr.value);
+      if (sw) coupState.omega = parseFloat(sw.value);
+      if (sa) coupState.alpha = parseFloat(sa.value);
+
+      const vr = document.getElementById('val-coup-r2');
+      const vw = document.getElementById('val-coup-w');
+      const va = document.getElementById('val-coup-a');
+      if (vr) vr.textContent = `${coupState.r2.toFixed(2)} m`;
+      if (vw) vw.textContent = `${coupState.omega.toFixed(1)} rad/s`;
+      if (va) va.textContent = `${coupState.alpha.toFixed(1)} rad/s²`;
+
+      const v2 = coupState.omega * coupState.r2;
+      const v1 = coupState.omega * coupState.r1;
+      const at2 = coupState.alpha * coupState.r2;
+      const an2 = coupState.omega * coupState.omega * coupState.r2;
+      const aTot = Math.hypot(at2, an2);
+      const phiDeg = Math.atan2(Math.abs(at2), an2) * 180 / Math.PI;
+
+      const ov = document.getElementById('out-coup-v');
+      const ov1 = document.getElementById('out-coup-v1');
+      const oat = document.getElementById('out-coup-at');
+      const oan = document.getElementById('out-coup-an');
+      const oatot = document.getElementById('out-coup-atot');
+      const oang = document.getElementById('out-coup-angle');
+
+      if (ov) ov.textContent = `${v2.toFixed(2)} m/s`;
+      if (ov1) ov1.textContent = `Ref. r_1=0.30 m: ${v1.toFixed(2)} m/s`;
+      if (oat) oat.textContent = `${at2.toFixed(2)} m/s²`;
+      if (oan) oan.textContent = `${an2.toFixed(2)} m/s²`;
+      if (oatot) oatot.textContent = `${aTot.toFixed(2)} m/s²`;
+      if (oang) oang.textContent = `φ_a = ${phiDeg.toFixed(1)}° respecto al radio`;
+    }
+
+    function toggleCouplingAnim() {
+      coupState.running = !coupState.running;
+      const btn = document.getElementById('btn-coup-toggle');
+      if (btn) btn.textContent = coupState.running ? `Pausar` : `Reanudar`;
+    }
+
+    function drawCouplingFrame(dt) {
+      const canvas = document.getElementById('canvas-coupling');
+      const fit = fitCanvas(canvas);
+      if (!fit) return;
+      const { ctx, w, h } = fit;
+
+      if (coupState.running) {
+        // Use scaled visual angular speed so high omega remains legible
+        coupState.angle -= coupState.omega * 0.35 * dt;
+      }
+
+      ctx.clearRect(0, 0, w, h);
+
+      const cx = w * 0.5;
+      const cy = h * 0.5;
+      const maxR = Math.min(w, h) * 0.38;
+
+      // Crosshair axes
+      ctx.strokeStyle = C.hairline;
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.moveTo(cx - maxR - 20, cy);
+      ctx.lineTo(cx + maxR + 20, cy);
+      ctx.moveTo(cx, cy - maxR - 20);
+      ctx.lineTo(cx, cy + maxR + 20);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Outer disc R = 1.00 m
+      ctx.fillStyle = C.surfaceLow;
+      ctx.strokeStyle = C.ink;
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.arc(cx, cy, maxR, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Reference circle r1 = 0.30 m
+      const r1Px = maxR * coupState.r1;
+      const r2Px = maxR * coupState.r2;
+      ctx.strokeStyle = C.context;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r1Px, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.strokeStyle = C.outline;
+      ctx.setLineDash([2, 3]);
+      ctx.beginPath();
+      ctx.arc(cx, cy, r2Px, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Radial line
+      const ux = Math.cos(coupState.angle);
+      const uy = Math.sin(coupState.angle);
+      // Counter-clockwise tangent in canvas (y downward): (+uy, -ux)
+      const tx = uy;
+      const ty = -ux;
+
+      ctx.strokeStyle = C.ink;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(cx + ux * r2Px, cy + uy * r2Px);
+      ctx.stroke();
+
+      // Point P1 (reference)
+      const p1x = cx + ux * r1Px;
+      const p1y = cy + uy * r1Px;
+      ctx.fillStyle = C.muted;
+      ctx.beginPath();
+      ctx.arc(p1x, p1y, 4, 0, Math.PI * 2);
+      ctx.fill();
+      drawArrow(ctx, p1x, p1y, p1x + tx * (coupState.omega * coupState.r1 * 9), p1y + ty * (coupState.omega * coupState.r1 * 9), C.context, 1.8, `v_1`, 4, 4);
+
+      // Point P2 (active)
+      const p2x = cx + ux * r2Px;
+      const p2y = cy + uy * r2Px;
+
+      // Velocity v2 (blue)
+      const vLen = Math.min(72, coupState.omega * coupState.r2 * 9);
+      drawArrow(ctx, p2x, p2y, p2x + tx * vLen, p2y + ty * vLen, C.blue, 2.5, `v_2`, 6, 4);
+
+      // Tangential accel at (orange)
+      const atVal = coupState.alpha * coupState.r2;
+      const atLen = Math.max(-55, Math.min(55, atVal * 8));
+      if (Math.abs(atLen) > 2) {
+        drawArrow(ctx, p2x, p2y, p2x + tx * atLen, p2y + ty * atLen, C.orange, 2.4, `a_t`, -18, -8);
+      }
+
+      // Normal accel an (green, inward -ux, -uy)
+      const anVal = coupState.omega * coupState.omega * coupState.r2;
+      const anLen = Math.min(r2Px * 0.9, anVal * 1.4 + 10);
+      drawArrow(ctx, p2x, p2y, p2x - ux * anLen, p2y - uy * anLen, C.green, 2.4, `a_n`, 6, 12);
+
+      // Resultant a (ink)
+      const axVec = tx * atLen - ux * anLen;
+      const ayVec = ty * atLen - uy * anLen;
+      drawArrow(ctx, p2x, p2y, p2x + axVec, p2y + ayVec, C.ink, 2.0, `a`, 5, 5);
+
+      ctx.fillStyle = C.orange;
+      ctx.beginPath();
+      ctx.arc(p2x, p2y, 5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = C.ink;
+      ctx.font = '600 11px "Roboto Mono", monospace';
+      ctx.fillText(`O`, cx - 14, cy + 14);
+    }
+
+    // =========================================================
+    // LAB 4: TORQUE & LEVER ARM SVG
+    // =========================================================
+    function setTorqueAngle(deg) {
+      const sp = document.getElementById('slider-tq-phi');
+      if (sp) sp.value = deg;
+      updateTorque();
+    }
+
+    function updateTorque() {
+      const sf = document.getElementById('slider-tq-f');
+      const sr = document.getElementById('slider-tq-r');
+      const sp = document.getElementById('slider-tq-phi');
+      const F = sf ? parseFloat(sf.value) : 100;
+      const r = sr ? parseFloat(sr.value) : 0.50;
+      const phiDeg = sp ? parseFloat(sp.value) : 60;
+
+      const vf = document.getElementById('val-tq-f');
+      const vr = document.getElementById('val-tq-r');
+      const vp = document.getElementById('val-tq-phi');
+      if (vf) vf.textContent = `${F.toFixed(0)} N`;
+      if (vr) vr.textContent = `${r.toFixed(2)} m`;
+      if (vp) vp.textContent = `${phiDeg}°`;
+
+      const phiRad = phiDeg * Math.PI / 180;
+      const sinP = Math.sin(phiRad);
+      const cosP = Math.cos(phiRad);
+      const tau = r * F * sinP;
+      const dPerp = Math.abs(r * sinP);
+      const Ft = F * sinP;
+      const Fr = F * cosP;
+
+      const oTau = document.getElementById('out-tq-tau');
+      const oSense = document.getElementById('out-tq-sense');
+      const oD = document.getElementById('out-tq-d');
+      const oFt = document.getElementById('out-tq-ft');
+      const oFr = document.getElementById('out-tq-fr');
+
+      if (oTau) oTau.textContent = `${tau >= 0 ? '+' : ''}${tau.toFixed(1)} N·m`;
+      if (oSense) {
+        if (Math.abs(tau) < 0.05) oSense.textContent = `Torca nula (línea pasa por O)`;
+        else oSense.textContent = tau > 0 ? `Giro antihorario (+)` : `Giro horario (−)`;
+      }
+      if (oD) oD.textContent = `${dPerp.toFixed(3)} m`;
+      if (oFt) oFt.textContent = `${Ft.toFixed(1)} N`;
+      if (oFr) oFr.textContent = `F_r = ${Fr.toFixed(1)} N (torca nula)`;
+
+      const svg = document.getElementById('svg-torque');
+      if (!svg) return;
+
+      // Left side: geometric lever diagram; Right side: tau vs phi mini plot
+      const ox = 110, oy = 175;
+      const pxPerM = 230;
+      const ax = ox + r * pxPerM;
+      const ay = oy;
+
+      const fScale = 0.45;
+      const fx = F * cosP * fScale;
+      const fy = -F * sinP * fScale; // SVG y is down, positive phi goes upward (CCW)
+
+      // Line of action projection from O onto line of F
+      const ux = cosP;
+      const uy = -sinP;
+      // Vector O to A is (r*pxPerM, 0). Projection onto u: (ax-ox)*ux
+      const proj = (ax - ox) * ux;
+      const px = ax - proj * ux;
+      const py = ay - proj * uy;
+
+      let html = `
+        <defs>
+          <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="${C.blue}"/>
+          </marker>
+          <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="${C.orange}"/>
+          </marker>
+          <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="${C.muted}"/>
+          </marker>
+        </defs>
+      `;
+
+      // Line of action dashed extension
+      html += `<line x1="${(ax - ux * 180).toFixed(1)}" y1="${(ay - uy * 180).toFixed(1)}" x2="${(ax + ux * 140).toFixed(1)}" y2="${(ay + uy * 140).toFixed(1)}" stroke="${C.context}" stroke-dasharray="3 3" stroke-width="1.2"/>`;
+
+      // Lever arm perpendicular segment O -> P
+      if (dPerp > 0.02) {
+        html += `<line x1="${ox}" y1="${oy}" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" stroke="${C.green}" stroke-width="2" stroke-dasharray="4 2"/>`;
+        html += `<text class="label-third" x="${((ox + px) / 2 - 14).toFixed(1)}" y="${((oy + py) / 2 + 14).toFixed(1)}">d⊥=${dPerp.toFixed(2)}m</text>`;
+      }
+
+      // Wrench / bar from O to A
+      html += `<rect x="${ox}" y="${oy - 5}" width="${(r * pxPerM).toFixed(1)}" height="10" fill="${C.surfaceLow}" stroke="${C.ink}" stroke-width="2"/>`;
+      html += `<circle cx="${ox}" cy="${oy}" r="6" fill="${C.ink}"/>`;
+      html += `<text class="label-ink" x="${ox - 16}" y="${oy + 18}">O</text>`;
+      html += `<text class="tick-label" x="${((ox + ax) / 2).toFixed(1)}" y="${oy + 22}" text-anchor="middle">r = ${r.toFixed(2)} m</text>`;
+
+      // Force components Fr & Ft
+      if (Math.abs(fx) > 3) {
+        html += `<line x1="${ax.toFixed(1)}" y1="${ay}" x2="${(ax + fx).toFixed(1)}" y2="${ay}" stroke="${C.muted}" stroke-width="1.6" marker-end="url(#arr-muted)"/>`;
+      }
+      if (Math.abs(fy) > 3) {
+        html += `<line x1="${ax.toFixed(1)}" y1="${ay}" x2="${ax.toFixed(1)}" y2="${(ay + fy).toFixed(1)}" stroke="${C.orange}" stroke-width="2" marker-end="url(#arr-orange)"/>`;
+        html += `<text class="label-story" x="${(ax + 8).toFixed(1)}" y="${(ay + fy * 0.6).toFixed(1)}">F_t</text>`;
+      }
+
+      // Main Force vector F
+      html += `<line x1="${ax.toFixed(1)}" y1="${ay}" x2="${(ax + fx).toFixed(1)}" y2="${(ay + fy).toFixed(1)}" stroke="${C.blue}" stroke-width="2.8" marker-end="url(#arr-blue)"/>`;
+      html += `<text class="label-compare" x="${(ax + fx + 8).toFixed(1)}" y="${(ay + fy).toFixed(1)}">F = ${F} N</text>`;
+
+      // Mini plot on right: tau(phi) from -180 to 180
+      const gx0 = 430, gy0 = 42, gw = 185, gh = 200;
+      const gMidY = gy0 + gh / 2;
+      const tauMax = Math.max(1, r * F);
+      const mapPhiX = (d) => gx0 + ((d + 180) / 360) * gw;
+      const mapTauY = (t) => gMidY - (t / tauMax) * (gh * 0.42);
+
+      html += `<text class="tick-label" x="${gx0}" y="24">TORCA τ(φ) [N·m]</text>`;
+      html += `<line class="gridline" x1="${gx0}" y1="${mapTauY(tauMax).toFixed(1)}" x2="${gx0 + gw}" y2="${mapTauY(tauMax).toFixed(1)}"/>`;
+      html += `<line class="gridline" x1="${gx0}" y1="${mapTauY(-tauMax).toFixed(1)}" x2="${gx0 + gw}" y2="${mapTauY(-tauMax).toFixed(1)}"/>`;
+      html += `<line class="baseline" x1="${gx0}" y1="${gMidY}" x2="${gx0 + gw}" y2="${gMidY}"/>`;
+
+      let curveD = ``;
+      for (let d = -180; d <= 180; d += 10) {
+        const tv = r * F * Math.sin(d * Math.PI / 180);
+        curveD += `${d === -180 ? 'M' : 'L'}${mapPhiX(d).toFixed(1)},${mapTauY(tv).toFixed(1)} `;
+      }
+      html += `<path class="series-story" d="${curveD}"/>`;
+      html += `<circle cx="${mapPhiX(phiDeg).toFixed(1)}" cy="${mapTauY(tau).toFixed(1)}" r="4.5" fill="${C.ink}"/>`;
+      html += `<text class="tick-label" x="${gx0}" y="${gy0 + gh + 12}">-180°</text>`;
+      html += `<text class="tick-label" x="${gx0 + gw / 2}" y="${gy0 + gh + 12}" text-anchor="middle">0°</text>`;
+      html += `<text class="tick-label" x="${gx0 + gw}" y="${gy0 + gh + 12}" text-anchor="end">180°</text>`;
+
+      svg.innerHTML = html;
+    }
+
+    // =========================================================
+    // LAB 5: INCLINED PLANE RACE & STEINER
+    // =========================================================
+    const raceState = {
+      betaDeg: 30,
+      running: false,
+      t: 0,
+      rampLen: 6.0, // meters
+      finished: false
+    };
+
+    function resetRace() {
+      const sb = document.getElementById('slider-race-angle');
+      if (sb) raceState.betaDeg = parseFloat(sb.value);
+      const vb = document.getElementById('val-race-angle');
+      if (vb) vb.textContent = `${raceState.betaDeg}°`;
+
+      raceState.running = false;
+      raceState.t = 0;
+      raceState.finished = false;
+
+      const g = 9.81;
+      const sinB = Math.sin(raceState.betaDeg * Math.PI / 180);
+      const aSph = (g * sinB) / (1 + 0.4);
+      const aCyl = (g * sinB) / (1 + 0.5);
+      const aHoop = (g * sinB) / (1 + 1.0);
+
+      const os = document.getElementById('out-race-sphere');
+      const oc = document.getElementById('out-race-cyl');
+      const oh = document.getElementById('out-race-hoop');
+      if (os) os.textContent = `a = ${aSph.toFixed(2)} m/s²`;
+      if (oc) oc.textContent = `a = ${aCyl.toFixed(2)} m/s²`;
+      if (oh) oh.textContent = `a = ${aHoop.toFixed(2)} m/s²`;
+    }
+
+    function startRace() {
+      if (raceState.finished) {
+        raceState.t = 0;
+        raceState.finished = false;
+      }
+      raceState.running = true;
+    }
+
+    function drawRaceFrame(dt) {
+      const canvas = document.getElementById('canvas-race');
+      const fit = fitCanvas(canvas);
+      if (!fit) return;
+      const { ctx, w, h } = fit;
+
+      const g = 9.81;
+      const beta = raceState.betaDeg * Math.PI / 180;
+      const sinB = Math.sin(beta);
+      const cosB = Math.cos(beta);
+
+      const bodies = [
+        { label: `Esfera (2/5)`, c: 0.4, color: C.green, yOff: 0 },
+        { label: `Cilindro (1/2)`, c: 0.5, color: C.blue, yOff: 0 },
+        { label: `Aro (1)`, c: 1.0, color: C.orange, yOff: 0 }
+      ];
+
+      if (raceState.running) {
+        raceState.t += dt;
+        const maxS = 0.5 * ((g * sinB) / (1 + 1.0)) * raceState.t * raceState.t;
+        if (maxS >= raceState.rampLen) {
+          raceState.running = false;
+          raceState.finished = true;
+        }
+      }
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Draw ramp triangle
+      const marginL = 56, marginR = 40, baseY = h - 36;
+      const maxRun = w - marginL - marginR;
+      const runPx = Math.min(maxRun, (h - 90) / Math.tan(beta));
+      const risePx = runPx * Math.tan(beta);
+      const topX = marginL;
+      const topY = baseY - risePx;
+      const botX = marginL + runPx;
+      const botY = baseY;
+
+      ctx.fillStyle = C.surfaceLow;
+      ctx.strokeStyle = C.ink;
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(topX, topY);
+      ctx.lineTo(botX, botY);
+      ctx.lineTo(topX, botY);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Angle label
+      ctx.font = '500 11px "Roboto Mono", monospace';
+      ctx.fillStyle = C.muted;
+      ctx.fillText(`β=${raceState.betaDeg}°`, botX - 68, botY - 8);
+
+      const pxPerM = Math.hypot(runPx, risePx) / raceState.rampLen;
+      const Rpx = 13;
+
+      // Draw 3 bodies offset slightly vertically in visual lanes or stacked clearly with distinct radii/rings
+      bodies.forEach(function(b, idx) {
+        const a = (g * sinB) / (1 + b.c);
+        const s = Math.min(raceState.rampLen, 0.5 * a * raceState.t * raceState.t);
+        const distPx = s * pxPerM;
+        const laneShift = (idx - 1) * 32; // slight parallel offset perpendicular to ramp? No, keep on ramp and stack bars on right!
+        const cx = topX + distPx * cosB + (Rpx + 2) * sinB;
+        const cy = topY + distPx * sinB - (Rpx + 2) * cosB - idx * 28;
+
+        // Faint lane line for idx > 0
+        if (idx > 0) {
+          ctx.strokeStyle = C.hairline;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(topX, topY - idx * 28);
+          ctx.lineTo(botX, botY - idx * 28);
+          ctx.stroke();
+        }
+
+        const rot = s / 0.25; // visual rotation
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(rot);
+
+        ctx.strokeStyle = b.color;
+        ctx.lineWidth = idx === 2 ? 4.5 : 2.2;
+        ctx.fillStyle = idx === 2 ? 'transparent' : C.bg;
+        ctx.beginPath();
+        ctx.arc(0, 0, Rpx, 0, Math.PI * 2);
+        if (idx !== 2) ctx.fill();
+        ctx.stroke();
+
+        // Spoke mark
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(Rpx - 2, 0);
+        ctx.stroke();
+        ctx.restore();
+
+        // Label next to body
+        ctx.font = '500 11px "Roboto Mono", monospace';
+        ctx.fillStyle = b.color;
+        ctx.fillText(b.label, cx + 18, cy + 4);
+      });
+    }
+
+    function updateSteiner() {
+      const sd = document.getElementById('slider-steiner-d');
+      const dRatio = sd ? parseFloat(sd.value) : 0.50;
+      const vd = document.getElementById('val-steiner-d');
+      if (vd) vd.textContent = `${dRatio.toFixed(2)} L`;
+
+      const m = 2, L = 1;
+      const Ig = (1 / 12) * m * L * L;
+      const Io = Ig + m * dRatio * dRatio * L * L;
+      const mult = Io / Ig;
+      const out = document.getElementById('out-steiner');
+      if (out) {
+        out.textContent = `Varilla (m=2 kg, L=1 m): I_G = ${Ig.toFixed(3)} kg·m² → I_O = ${Io.toFixed(3)} kg·m² (${mult.toFixed(1)}× mayor)`;
+      }
+    }
+
+    // =========================================================
+    // LAB 6: TORQUE DUE TO GRAVITY (PIVOTED ROD)
+    // =========================================================
+    const gravState = {
+      L: 1.20,
+      m: 5.0,
+      theta0Deg: 90,
+      theta: Math.PI / 2,
+      omega: 0,
+      running: false
+    };
+
+    function resetGrav() {
+      const sl = document.getElementById('slider-grav-l');
+      const sm = document.getElementById('slider-grav-m');
+      const st = document.getElementById('slider-grav-th');
+      if (sl) gravState.L = parseFloat(sl.value);
+      if (sm) gravState.m = parseFloat(sm.value);
+      if (st) gravState.theta0Deg = parseFloat(st.value);
+
+      const vl = document.getElementById('val-grav-l');
+      const vm = document.getElementById('val-grav-m');
+      const vt = document.getElementById('val-grav-th');
+      if (vl) vl.textContent = `${gravState.L.toFixed(2)} m`;
+      if (vm) vm.textContent = `${gravState.m.toFixed(1)} kg`;
+      if (vt) vt.textContent = `${gravState.theta0Deg}°`;
+
+      gravState.theta = gravState.theta0Deg * Math.PI / 180;
+      gravState.omega = 0;
+      gravState.running = false;
+      const btn = document.getElementById('btn-grav-play');
+      if (btn) btn.textContent = `Soltar barra`;
+      updateGravReadouts();
+    }
+
+    function toggleGrav() {
+      gravState.running = !gravState.running;
+      const btn = document.getElementById('btn-grav-play');
+      if (btn) btn.textContent = gravState.running ? `Pausar` : `Reanudar`;
+    }
+
+    function updateGravReadouts() {
+      const g = 9.81;
+      const Io = (1 / 3) * gravState.m * gravState.L * gravState.L;
+      const tau = gravState.m * g * (gravState.L / 2) * Math.sin(gravState.theta);
+      const alpha = -tau / Io;
+      const atTip = Math.abs(alpha) * gravState.L;
+      const period = 2 * Math.PI * Math.sqrt((2 * gravState.L) / (3 * g));
+      const deg = gravState.theta * 180 / Math.PI;
+
+      const oTau = document.getElementById('out-grav-tau');
+      const oAng = document.getElementById('out-grav-ang');
+      const oAlp = document.getElementById('out-grav-alpha');
+      const oAt = document.getElementById('out-grav-at');
+      const oG = document.getElementById('out-grav-g');
+      const oPer = document.getElementById('out-grav-period');
+
+      if (oTau) oTau.textContent = `${Math.abs(tau).toFixed(1)} N·m`;
+      if (oAng) oAng.textContent = `θ = ${deg.toFixed(1)}° respecto a vertical`;
+      if (oAlp) oAlp.textContent = `${Math.abs(alpha).toFixed(2)} rad/s²`;
+      if (oAt) oAt.textContent = `${atTip.toFixed(2)} m/s²`;
+      if (oG) oG.textContent = `${(atTip / g).toFixed(2)} g`;
+      if (oPer) oPer.textContent = `${period.toFixed(2)} s`;
+    }
+
+    function drawGravFrame(dt) {
+      const canvas = document.getElementById('canvas-gravity');
+      const fit = fitCanvas(canvas);
+      if (!fit) return;
+      const { ctx, w, h } = fit;
+
+      if (gravState.running) {
+        const g = 9.81;
+        // Sub-step RK2/Euler for smooth accurate pendulum physics
+        const sub = 4;
+        const hdt = dt / sub;
+        for (let i = 0; i < sub; i++) {
+          const alpha = -((3 * g) / (2 * gravState.L)) * Math.sin(gravState.theta);
+          gravState.omega += alpha * hdt;
+          gravState.theta += gravState.omega * hdt;
+        }
+        updateGravReadouts();
+      }
+
+      ctx.clearRect(0, 0, w, h);
+
+      const ox = w * 0.35;
+      const oy = 68;
+      const lenPx = Math.min(w * 0.45, h - 100) * (0.55 + 0.22 * gravState.L);
+
+      // Vertical reference line
+      ctx.strokeStyle = C.hairline;
+      ctx.setLineDash([3, 3]);
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(ox, oy);
+      ctx.lineTo(ox, oy + lenPx + 24);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Angle arc
+      if (Math.abs(gravState.theta) > 0.04) {
+        ctx.strokeStyle = C.muted;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        const startA = Math.PI / 2;
+        const endA = Math.PI / 2 - gravState.theta;
+        ctx.arc(ox, oy, 36, Math.min(startA, endA), Math.max(startA, endA));
+        ctx.stroke();
+      }
+
+      // Tip and G coordinates (theta = 0 is straight down)
+      const sinT = Math.sin(gravState.theta);
+      const cosT = Math.cos(gravState.theta);
+      const tipX = ox + lenPx * sinT;
+      const tipY = oy + lenPx * cosT;
+      const gx = ox + (lenPx * 0.5) * sinT;
+      const gy = oy + (lenPx * 0.5) * cosT;
+
+      // Rod
+      ctx.save();
+      ctx.translate(ox, oy);
+      ctx.rotate(-gravState.theta);
+      ctx.fillStyle = C.surfaceLow;
+      ctx.strokeStyle = C.ink;
+      ctx.lineWidth = 2;
+      ctx.fillRect(-5, 0, 10, lenPx);
+      ctx.strokeRect(-5, 0, 10, lenPx);
+      ctx.restore();
+
+      // Pivot O
+      ctx.fillStyle = C.ink;
+      ctx.beginPath();
+      ctx.arc(ox, oy, 5.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.font = '600 11px "Roboto Mono", monospace';
+      ctx.fillText(`O`, ox - 16, oy + 4);
+
+      // Center of gravity G + Weight vector W (blue)
+      ctx.fillStyle = C.orange;
+      ctx.beginPath();
+      ctx.arc(gx, gy, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = C.ink;
+      ctx.fillText(`G`, gx + 8, gy - 6);
+
+      const wLen = 30 + gravState.m * 3.5;
+      drawArrow(ctx, gx, gy, gx, gy + wLen, C.blue, 2.4, `W = mg`, 6, 4);
+
+      // Tangential component W*sin(theta) perpendicular to rod
+      const wtLen = wLen * Math.abs(sinT);
+      if (wtLen > 3) {
+        const dir = gravState.theta >= 0 ? -1 : 1;
+        const tx = dir * cosT;
+        const ty = -dir * sinT;
+        drawArrow(ctx, gx, gy, gx + tx * wtLen, gy + ty * wtLen, C.orange, 2.0, `W·senθ`, -48, 12);
+      }
+
+      // Tip tangential acceleration comparison
+      const alphaMag = Math.abs((3 * 9.81) / (2 * gravState.L) * Math.sin(gravState.theta));
+      if (alphaMag > 0.2) {
+        const dir = gravState.theta >= 0 ? -1 : 1;
+        const tx = dir * cosT;
+        const ty = -dir * sinT;
+        const aLen = Math.min(60, alphaMag * gravState.L * 3.2);
+        drawArrow(ctx, tipX, tipY, tipX + tx * aLen, tipY + ty * aLen, C.green, 2.2, `a_punta`, 6, 12);
+      }
+    }
+
+    // =========================================================
+    // WORKED EXAMPLES & QUIZ
+    // =========================================================
+    function toggleSolution(id, btn) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const isHidden = el.classList.toggle('hidden');
+      if (btn) {
+        btn.textContent = isHidden ? `Mostrar desarrollo` : `Ocultar desarrollo`;
+      }
+    }
+
+    const quizAnswers = [
+      {
+        correct: 1,
+        ok: `Correcto: todo el cuerpo rígido comparte ω y α, mientras que v = ωr, a_t = αr y a_n = ω²r son linealmente proporcionales a r.`,
+        err: `Revisa: en un cuerpo rígido ω y α son iguales en todos los puntos, y tanto v como a_t y a_n crecen proporcionalmente con r (no r²).`
+      },
+      {
+        correct: 1,
+        ok: `Correcto: en C la velocidad de traslación (+v_G) y la de rotación (−ωR = −v_G) se anulan; en B se suman para dar 2v_G = 6 m/s.`,
+        err: `Recuerda: el punto de contacto C es el centro instantáneo de rotación (v_C = 0) y en la cima B las velocidades se suman (2v_G = 6 m/s).`
+      },
+      {
+        correct: 2,
+        ok: `Correcto: τ = r F sen(30°) = 0.40 m × 50 N × 0.5 = 10.0 N·m.`,
+        err: `Calcula τ = r·F·sen(φ) = 0.40 × 50 × sen(30°). Como sen(30°) = 0.5, la torca es 10.0 N·m.`
+      },
+      {
+        correct: 2,
+        ok: `Correcto: a = g·sen(β)/(1 + c). Con c = 2/5 (esfera) < 1/2 (cilindro) < 1 (aro), la esfera retiene mayor proporción de energía en traslación y llega primero.`,
+        err: `El orden depende de c = I_G/(mR²), no de la masa ni del radio: menor inercia relativa (esfera, c=0.4) implica mayor aceleración lineal.`
+      },
+      {
+        correct: 1,
+        ok: `Correcto: α₀ = mg(L/2) / (⅓mL²) = 3g/(2L), por lo que a_punta = L·α₀ = 1.5 g.`,
+        err: `Aplica Στ_O = I_O·α con I_O = (1/3)mL² y τ_g = mg(L/2): resulta α₀ = 3g/(2L), luego a_punta = L·α₀ = 1.5 g.`
+      }
+    ];
+    const quizScoreState = [false, false, false, false, false];
+
+    function answerQuiz(qIdx, optIdx, btn) {
+      const qBox = document.querySelector(`.quiz-q[data-q="${qIdx}"]`);
+      const fb = document.getElementById(`qfb-${qIdx}`);
+      const data = quizAnswers[qIdx];
+      if (!qBox || !fb || !data) return;
+
+      qBox.querySelectorAll('.quiz-opt').forEach(function(b) {
+        b.classList.remove('is-correct', 'is-wrong');
+      });
+
+      if (optIdx === data.correct) {
+        if (btn) btn.classList.add('is-correct');
+        fb.textContent = data.ok;
+        fb.className = 'quiz-feedback ok';
+        quizScoreState[qIdx] = true;
+      } else {
+        if (btn) btn.classList.add('is-wrong');
+        fb.textContent = data.err;
+        fb.className = 'quiz-feedback err';
+        quizScoreState[qIdx] = false;
+      }
+      updateQuizTally();
+    }
+
+    function updateQuizTally() {
+      const count = quizScoreState.filter(Boolean).length;
+      const line = document.getElementById('quiz-score-line');
+      if (line) line.textContent = `Progreso: ${count} de 5 preguntas respondidas correctamente.`;
+    }
+
+    function resetQuiz() {
+      for (let i = 0; i < quizScoreState.length; i++) {
+        quizScoreState[i] = false;
+        const fb = document.getElementById(`qfb-${i}`);
+        if (fb) {
+          fb.textContent = ``;
+          fb.className = 'quiz-feedback';
+        }
+      }
+      document.querySelectorAll('.quiz-opt').forEach(function(b) {
+        b.classList.remove('is-correct', 'is-wrong');
+      });
+      updateQuizTally();
+    }
+
+    // =========================================================
+    // UNIFIED ANIMATION LOOP (SINGLE RAF OWNER)
+    // =========================================================
+    let rafId = 0;
+    let lastTs = 0;
+
+    function tick(ts) {
+      if (!lastTs) lastTs = ts;
+      const dt = Math.min(0.05, (ts - lastTs) / 1000);
+      lastTs = ts;
+
+      drawRollFrame(dt);
+      drawCouplingFrame(dt);
+      drawRaceFrame(dt);
+      drawGravFrame(dt);
+
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function initAllLabs() {
+      updateRollParams();
+      updateConstAlpha();
+      updateCouplingParams();
+      updateTorque();
+      resetRace();
+      updateSteiner();
+      resetGrav();
+
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(tick);
+    }
+  </script>
+</body>
+</html>
